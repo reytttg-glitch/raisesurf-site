@@ -1,7 +1,9 @@
-# RAISE SURF 情報ページ 更新手順（定期実行用）
+# RAISE SURF サイト 更新手順（定期実行用）
 
-このフォルダ（raise_kit.zip の中身）だけでページを作り直せます。
+公開先：GitHub Pages（リポジトリ reytttg-glitch/raisesurf-site の main 直下）
+公開ファイル：index.html（トップ）、search.html（投稿検索）、img/、robots.txt、sitemap.xml、.nojekyll
 
+## _kit/ の中身
 - `posts.json`：掲載中の投稿（1件 = k, d, c, b, t, e, v, by, u, x）
   - k: 投稿のショートコード（URLの /p/ か /reel/ の後ろ）
   - d: 投稿日 YYYY-MM-DD
@@ -11,18 +13,19 @@
   - e: キャンペーン等の終了日 YYYY-MM-DD（本文に明記がある場合だけ。なければ空文字）
   - v: リールなら true
   - by: 投稿者が raisesurf 以外ならそのID、raisesurf なら空文字
-  - u: 投稿URL（https://www.instagram.com/raisesurf/p/XXXX/ の形）
+  - u: 投稿URL
   - x: キャプション本文（ハッシュタグと「NEW ARRIVALS」の飾り行を除いたもの）
-- `img/<k>.jpg`：投稿の写真（長辺600px程度のJPEG）
-- `img/brand/`：ブランドロゴ、`img/r_*.jpg`：ライダー、`img/andy.jpg`、`img/logo.jpg`
-- `template.html`：ページの型
-- `build.py`：1年より古い投稿と画像を消して、`out/` にページを作る
+- `template.html`（トップ）、`template_search.html`（検索ページ）、`parts.html`（ヘッダー・メニュー・フッター・投稿詳細）、`site.css`、`site.js`（共通）
+- `build.py`：1年より古い投稿と画像を消し、`out/site/` に公開一式、`out/RAISE_SURF_最新情報.html`（画像埋め込みの単体ファイル）を作る。WebPも自動生成。
+
+画像（リポジトリ直下の img/）
+- `img/<k>.jpg`：投稿の写真（長辺600px程度のJPEG）。`<k>.webp` はビルドで自動生成
+- 固定の写真：r_*.jpg（ライダー）、about.jpg、andy.jpg、andy_2.jpg、logo.jpg、story_*.jpg、school_*.jpg、custom_*.jpg、brand/
 
 ## 手順
-1. 新しい投稿を集める（Instagram @raisesurf のプロフィール上部のグリッドから、posts.json にない k の投稿だけ）。
-   画像はグリッドの img の src（再生マークの入っていない元画像）を使う。キャプションと日付は投稿ページの og:description から取る。
-2. 新しい投稿を上の形式で posts.json に追加し、写真を img/<k>.jpg に保存する。
+1. 作業フォルダに _kit/ の全ファイルと、リポジトリ直下の img/ 一式をコピーする。
+2. 新しい投稿（posts.json にない k）を上の形式で posts.json に追加し、写真を img/<k>.jpg に保存する。
 3. `python3 build.py` を実行する。
-4. `out/RAISE_SURF_最新情報.html` をデスクトップの RAISE フォルダに上書き保存する。
-5. 公開ページ（artifact slug 2b7ff428-84ee-4ef9-93c6-801d7223e5d0）を `out/site` の中身（index.html と img/ 以下すべて）で mode "replace" で再公開する。
-6. このフォルダを raise_kit.zip にまとめ直して、デスクトップの RAISE\_kit に上書き保存する（out/ は含めない）。
+4. リポジトリ直下の index.html・search.html・robots.txt・sitemap.xml・img/ を out/site/ のもので置き換える（img/ は丸ごと入れ替え）。_kit/posts.json を作業フォルダのものに置き換える。
+5. commit して push する。
+6. out/RAISE_SURF_最新情報.html をデスクトップの RAISE フォルダに上書き保存する。
