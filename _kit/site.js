@@ -18,7 +18,8 @@ const src=p=>OFF?(OFF[p.k]||''):`img/${p.k}.jpg`;
 const fimg=n=>OFF?(OFF['@'+n]||''):`img/${n}.jpg`;
 const fsrc=n=>OFF?'':`<source type="image/webp" srcset="img/${n}.webp">`;
 /* <picture> with WebP + JPEG fallback (the offline build swaps in embedded JPEGs) */
-const pic=(p,alt='',lazy=true,cls='ld')=>OFF?`<img class="${cls}" src="${src(p)}" alt="${esc(alt)}"${lazy?' loading="lazy"':''} decoding="async">`:`<picture><source type="image/webp" srcset="img/${p.k}.webp"><img class="${cls}" src="img/${p.k}.jpg" alt="${esc(alt)}" width="600" height="600"${lazy?' loading="lazy"':''} decoding="async"></picture>`;
+const SZ_CARD='(max-width:760px) 46vw, 320px',SZ_BIG='(max-width:760px) 100vw, 56vw';
+const pic=(p,alt='',lazy=true,cls='ld',sz=SZ_CARD)=>{if(OFF)return `<img class="${cls}" src="${src(p)}" alt="${esc(alt)}"${lazy?' loading="lazy"':''} decoding="async">`;const w=p.iw||600;const ss=w>520?`img/${p.k}-480.webp 480w, img/${p.k}.webp ${w}w`:`img/${p.k}.webp ${w}w`;return `<picture><source type="image/webp" srcset="${ss}" sizes="${sz}"><img class="${cls}" src="img/${p.k}.jpg" alt="${esc(alt)}" width="600" height="600"${lazy?' loading="lazy"':''} decoding="async"></picture>`};
 const cut=(s,n)=>{const a=Array.from(s);return a.length>n?a.slice(0,n).join('')+'…':s};
 const ex=p=>{const L=p.x.split('\n').map(s=>s.trim()).filter(Boolean);const w=p.t.split(/[\s　（）()]+/).filter(s=>s.length>2);return((L.length>1&&w.some(x=>L[0].includes(x)))?L.slice(1):L).join(' ').replace(/\s+/g,' ')};
 const live=p=>p.e&&new Date(p.e)>=today;
@@ -29,9 +30,16 @@ const bc={};P.forEach(p=>{if(p.b)bc[p.b]=(bc[p.b]||0)+1});
 const BRANDS=Object.keys(bc).sort((a,b)=>bc[b]-bc[a]||a.localeCompare(b));
 const searchURL=o=>{const u=new URLSearchParams();Object.entries(o).forEach(([k,v])=>v&&u.set(k,v));const q=u.toString();return 'search.html'+(q?'?'+q:'')};
 
-/* open status — 月〜土 12:00–21:00 / 日・祝 15:00–20:00（祝日・臨時休業は営業スケジュール投稿で案内） */
+/* open status — 月〜土 12:00–21:00 / 日・祝 15:00–20:00（臨時休業・連休は営業スケジュール投稿で案内） */
+/* 日本の祝日（振替休日・国民の休日を含む） */
+const jpHol=(()=>{const b=(y,m,d)=>{const w=new Date(y,m-1,d).getDay(),n=Math.floor((d-1)/7)+1,k=y-1980,v=Math.floor(20.8431+.242194*k-Math.floor(k/4)),a=Math.floor(23.2488+.242194*k-Math.floor(k/4));
+ const f={'1-1':1,'2-11':1,'2-23':1,'4-29':1,'5-3':1,'5-4':1,'5-5':1,'8-11':1,'11-3':1,'11-23':1};if(f[m+'-'+d])return true;if(m===3&&d===v||m===9&&d===a)return true;
+ if(w===1&&((m===1&&n===2)||(m===7&&n===3)||(m===9&&n===3)||(m===10&&n===2)))return true;return false};
+ const ymd=t=>[t.getFullYear(),t.getMonth()+1,t.getDate()];const sh=(t,i)=>new Date(t.getFullYear(),t.getMonth(),t.getDate()+i);
+ return t=>{if(b(...ymd(t)))return true;let p=sh(t,-1);while(b(...ymd(p))){if(p.getDay()===0)return true;p=sh(p,-1)}
+  return t.getDay()!==0&&b(...ymd(sh(t,-1)))&&b(...ymd(sh(t,1)))}})();
 const HOURS={0:[15,20],1:[12,21],2:[12,21],3:[12,21],4:[12,21],5:[12,21],6:[12,21]};
-function shopNow(){const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Tokyo'}));const[o,c]=HOURS[d.getDay()];const h=d.getHours()+d.getMinutes()/60;const open=h>=o&&h<c;return{open,d,o,c,label:open?`OPEN NOW · ${c}:00まで`:(h<o?`本日 ${o}:00 OPEN`:'本日の営業は終了'),short:open?'営業中':(h<o?`${o}:00 OPEN`:'CLOSED')}}
+function shopNow(){const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Tokyo'}));const hol=jpHol(d);const dow=hol?0:d.getDay();const[o,c]=HOURS[dow];const h=d.getHours()+d.getMinutes()/60;const open=h>=o&&h<c;return{open,d,o,c,hol,dow,label:open?`OPEN NOW · ${c}:00まで`:(h<o?`本日 ${o}:00 OPEN`:'本日の営業は終了'),short:open?'営業中':(h<o?`${o}:00 OPEN`:'CLOSED')}}
 const SCHED=P.find(p=>/営業スケジュール/.test(p.t));
 
 /* header */

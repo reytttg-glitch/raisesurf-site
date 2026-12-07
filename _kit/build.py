@@ -20,7 +20,11 @@ for p in removed:
         if os.path.exists(P('img',p['k']+ext)): os.remove(P('img',p['k']+ext))
 keep.sort(key=lambda p:p['d'],reverse=True)
 json.dump(keep,open(P('posts.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=0)
-data=json.dumps(keep,ensure_ascii=False,separators=(',',':')).replace('</','<\\/').replace('�','')
+# 画像の実寸幅（srcset の幅指定に使う。posts.json には保存しない）
+def _w(k):
+    try: return Image.open(P('img',k+'.jpg')).width
+    except Exception: return 0
+data=json.dumps([dict(p,iw=_w(p['k'])) for p in keep],ensure_ascii=False,separators=(',',':')).replace('</','<\\/').replace('�','')
 upd=f'{today.year}年{today.month}月{today.day}日'
 
 parts={}
@@ -36,6 +40,7 @@ def page(tpl,search=False):
     return t
 top=page('template.html');srch=page('template_search.html',True)
 
+KEYS={p['k'] for p in keep}
 site=P('out','site');shutil.rmtree(P('out'),ignore_errors=True);os.makedirs(site)
 shutil.copytree(P('img'),os.path.join(site,'img'))
 for root,_,fs in os.walk(os.path.join(site,'img')):
@@ -43,6 +48,8 @@ for root,_,fs in os.walk(os.path.join(site,'img')):
         if f.endswith('.jpg'):
             im=Image.open(os.path.join(root,f)).convert('RGB')
             im.save(os.path.join(root,f[:-4]+'.webp'),'WEBP',quality=74,method=6)
+            if f[:-4] in KEYS and im.width>520:  # 一覧カード用の軽い版
+                im.resize((480,round(im.height*480/im.width)),Image.LANCZOS).save(os.path.join(root,f[:-4]+'-480.webp'),'WEBP',quality=72,method=6)
 open(os.path.join(site,'index.html'),'w',encoding='utf-8').write(top)
 open(os.path.join(site,'search.html'),'w',encoding='utf-8').write(srch)
 open(os.path.join(site,'robots.txt'),'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n')
@@ -50,9 +57,15 @@ open(os.path.join(site,'sitemap.xml'),'w').write(f'<?xml version="1.0" encoding=
 open(os.path.join(site,'.nojekyll'),'w').write('')
 
 # offline single file (top page, images embedded)
-def b64(rel):
-    ext='png' if rel.endswith('png') else 'jpeg'
-    return f'data:image/{ext};base64,'+base64.b64encode(open(P(rel),'rb').read()).decode()
+import io
+def b64(rel,maxw=None):
+    if maxw is None: maxw=1280 if os.path.basename(rel).startswith(('r_','shaper','about','story_','school_','custom_')) else 640
+    if rel.endswith('png'):
+        return 'data:image/png;base64,'+base64.b64encode(open(P(rel),'rb').read()).decode()
+    im=Image.open(P(rel)).convert('RGB')  # 単体ファイルは軽さ優先で縮小して埋め込む
+    if im.width>maxw: im=im.resize((maxw,round(im.height*maxw/im.width)),Image.LANCZOS)
+    b=io.BytesIO();im.save(b,'JPEG',quality=78,optimize=True)
+    return 'data:image/jpeg;base64,'+base64.b64encode(b.getvalue()).decode()
 s=re.sub(r'<source type="image/webp" srcset="[^"]+">','',top)
 s=re.sub(r'<link rel="preload"[^>]*>\n','',s)
 s=re.sub(r'src="(img/[\w/.-]+\.(?:jpg|png))"',lambda m:'src="'+b64(m.group(1))+'"',s)

@@ -19,7 +19,8 @@
 - `build.py`：1年より古い投稿と画像を消し、`out/site/` に公開一式、`out/RAISE_SURF_最新情報.html`（画像埋め込みの単体ファイル）を作る。WebPも自動生成。
 
 画像（リポジトリ直下の img/）
-- `img/<k>.jpg`：投稿の写真（長辺600px程度のJPEG）。`<k>.webp` はビルドで自動生成
+- `img/<k>.jpg`：投稿の写真（幅960px・高さ1200pxに収まるJPEG、品質80程度。元画像が小さければそのまま）。`<k>.webp` と一覧用の `<k>-480.webp` はビルドで自動生成
+  - 写真はプロフィールのグリッドの img の src（原寸に近い高解像度）から取る
 - 固定の写真：r_*.jpg（ライダー）、about.jpg、andy.jpg、andy_2.jpg、logo.jpg、story_*.jpg、school_*.jpg、custom_*.jpg、brand/
 
 ## 手順

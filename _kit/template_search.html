@@ -25,7 +25,7 @@
 .q button{all:unset;cursor:pointer;font:400 12px/1 var(--mono);letter-spacing:.12em;color:#a9a59c;padding:10px 0}
 .q button:hover{color:#fff}
 .sugg{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.sugg button{all:unset;cursor:pointer;font:400 12px/1 var(--mono);letter-spacing:.06em;padding:9px 12px;border:1px solid #ffffff33;transition:background .2s,border-color .2s}
+.sugg button{all:unset;cursor:pointer;font:400 12px/1 var(--mono);letter-spacing:.06em;padding:13px 14px;border:1px solid #ffffff33;transition:background .2s,border-color .2s}
 .sugg button:hover{background:#fff;color:var(--ink)}
 .sugg span{font:400 11px/30px var(--mono);letter-spacing:.14em;color:#77746d;margin-right:6px}
 @media(max-width:700px){.ah .row{grid-template-columns:1fr}.ah .cnt{text-align:left}.q svg{width:22px;height:22px}}
@@ -120,7 +120,11 @@
  const SUG=['セミドライ','オーダー','ビーチクリーン','RAISE CUP','スクール','キャンペーン'];
  $('sugg').insertAdjacentHTML('beforeend',SUG.filter(w=>P.some(p=>(p.t+p.x).includes(w))).map(w=>`<button data-q="${esc(w)}">${esc(w)}</button>`).join(''));
  window.CTXS_EXTRA={grid:()=>list};
- const filtered=()=>{const q=st.q.trim().toLowerCase();const L=P.filter(p=>(!st.c||p.c===st.c)&&(!st.b||p.b===st.b)&&(!q||(p.t+' '+p.x+' '+p.b+' '+p.c+' '+(p.by?'@'+p.by:'')).toLowerCase().includes(q)));return st.s==='old'?L.reverse():L};
+ /* 検索語の表記ゆれ吸収：全角/半角・大文字/小文字・ひらがな/カタカナ・小書き仮名（ウェット/ウエット）・長音/記号/空白。スペース区切りはAND検索 */
+ const SM={'ァ':'ア','ィ':'イ','ゥ':'ウ','ェ':'エ','ォ':'オ','ャ':'ヤ','ュ':'ユ','ョ':'ヨ','ッ':'ツ','ヮ':'ワ','ヵ':'カ','ヶ':'ケ'};
+ const nz=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96)).replace(/[ァィゥェォャュョッヮヵヶ]/g,c=>SM[c]).replace(/[\sー\-‐・'’.,、。!！?？「」『』（）()]/g,'');
+ P.forEach(p=>{p._s=nz([p.t,p.x,p.b,p.c,EN[p.c]||'',p.by?'@'+p.by:''].join(' '))});
+ const filtered=()=>{const qs=st.q.normalize('NFKC').split(/\s+/).map(nz).filter(Boolean);const L=P.filter(p=>(!st.c||p.c===st.c)&&(!st.b||p.b===st.b)&&qs.every(q=>p._s.includes(q)));return st.s==='old'?L.reverse():L};
  const sync=()=>{const u=new URLSearchParams();['c','b','q'].forEach(k=>st[k]&&u.set(k,st[k]));if(st.s!=='new')u.set('s',st.s);const qs=u.toString();history.replaceState(null,'',location.pathname+(qs?'?'+qs:''));
   document.title=(st.b||st.c||st.q?`${[st.b,st.c,st.q&&`「${st.q}」`].filter(Boolean).join('・')}の投稿｜`:'投稿をさがす｜')+'RAISE SURF'};
  function render(){

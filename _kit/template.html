@@ -9,8 +9,11 @@
 <meta property="og:description" content="京葉線 蘇我駅から徒歩5分。カスタムオーダー、サーフィンスクール、チームライダー、最新入荷。">
 <meta property="og:url" content="https://reytttg-glitch.github.io/raisesurf-site/">
 <meta property="og:image" content="https://reytttg-glitch.github.io/raisesurf-site/img/r_mitsu.jpg">
+<meta property="og:image:width" content="1206">
+<meta property="og:image:height" content="673">
+<meta property="og:image:alt" content="RAISE SURF チームライダーのライディング">
 <link rel="preload" as="image" href="img/r_mitsu.webp" type="image/webp" fetchpriority="high">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SportingGoodsStore","name":"RAISE SURF","url":"https://reytttg-glitch.github.io/raisesurf-site/","image":"https://reytttg-glitch.github.io/raisesurf-site/img/about.jpg","logo":"https://reytttg-glitch.github.io/raisesurf-site/img/logo.jpg","description":"千葉・蘇我のサーフショップ。京葉線 蘇我駅から徒歩5分。","address":{"@type":"PostalAddress","addressLocality":"千葉市","addressRegion":"千葉県","addressCountry":"JP"},"hasMap":"https://maps.app.goo.gl/u7Rg5p1ma2siDhhj6","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"12:00","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"15:00","closes":"20:00"}],"sameAs":["https://www.instagram.com/raisesurf/"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SportingGoodsStore","name":"RAISE SURF","url":"https://reytttg-glitch.github.io/raisesurf-site/","image":"https://reytttg-glitch.github.io/raisesurf-site/img/about.jpg","logo":"https://reytttg-glitch.github.io/raisesurf-site/img/logo.jpg","description":"千葉・蘇我のサーフショップ。京葉線 蘇我駅から徒歩5分。","address":{"@type":"PostalAddress","addressLocality":"千葉市","addressRegion":"千葉県","addressCountry":"JP"},"hasMap":"https://maps.app.goo.gl/u7Rg5p1ma2siDhhj6","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"12:00","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Sunday","PublicHolidays"],"opens":"15:00","closes":"20:00"}],"sameAs":["https://www.instagram.com/raisesurf/"]}</script>
 <style>
 /*CSS*/
 /* ================= HERO (film) ================= */
@@ -41,7 +44,7 @@
 .cred span{display:block;margin-top:8px;font:400 12.5px/1 var(--mono);opacity:.85}
 .cred:hover b{color:var(--red)}
 .reel{display:flex;gap:8px;align-items:center}
-.reel button{all:unset;cursor:pointer;width:54px;height:30px;display:flex;flex-direction:column;justify-content:center;gap:7px}
+.reel button{all:unset;cursor:pointer;width:54px;height:44px;display:flex;flex-direction:column;justify-content:center;gap:7px}
 .reel button i{display:block;height:2px;background:#ffffff4d;position:relative;overflow:hidden}
 .reel button i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
 .reel button.done i::after{transform:scaleX(1)}
@@ -90,7 +93,7 @@
 @media(prefers-reduced-motion:reduce){.tick .row{animation:none}}
 /* ================= sections ================= */
 .sec{padding:clamp(80px,11vw,176px) 0;position:relative}
-.dark{background:var(--ink);color:#fff}
+.dark{background:var(--ink);color:#fff;--mute:#a19d95}
 .tone{background:var(--paper2)}
 .white{background:#fff}
 /* NOW ON */
@@ -266,7 +269,7 @@
 .rr[aria-selected=true] b,.rr:hover b{color:#fff}
 .rr:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .rinfo{margin-top:auto;padding-top:28px}
-.rinfo .ig{display:inline-flex;align-items:center;gap:10px;font:400 13px/1 var(--mono);text-decoration:none;border-bottom:1.5px solid #fff;padding-bottom:6px}
+.rinfo .ig{display:inline-flex;align-items:center;gap:10px;font:400 13px/1 var(--mono);text-decoration:none;border-bottom:1.5px solid #fff;padding:14px 0 6px}
 .rinfo .ig:hover{color:var(--red);border-color:var(--red)}
 .rinfo h4{margin:28px 0 12px;font:400 11px/1 var(--mono);letter-spacing:.16em;color:#a9a59c;text-transform:uppercase}
 .rposts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -294,7 +297,7 @@
 .bwrap{margin-top:clamp(80px,10vw,160px)}
 .btabs{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none;margin:-8px 0 28px}
 .btabs::-webkit-scrollbar{display:none}
-.btabs button{all:unset;cursor:pointer;flex:none;font:400 13px/1 var(--mono);letter-spacing:.14em;color:var(--mute);padding:12px 0;border-bottom:2px solid transparent}
+.btabs button{all:unset;cursor:pointer;flex:none;font:400 13px/1 var(--mono);letter-spacing:.14em;color:var(--mute);padding:14px 6px;margin:0 -6px;border-bottom:2px solid transparent}
 .btabs button[aria-pressed=true]{color:var(--ink);border-color:var(--red)}
 .btabs button:focus-visible{outline-offset:2px}
 .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
@@ -309,7 +312,7 @@
 .bt:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
 .wall.clip .bt:nth-child(n+13){display:none}
 .wmore{display:flex;justify-content:center;margin-top:28px}
-@media(max-width:560px){.wall{grid-template-columns:repeat(3,minmax(0,1fr))}.bt{padding:10px}.bt .lg img{max-height:52px}.bt .lg .tx{font-size:15px}.bt .nm{font-size:9.5px}.wall.clip .bt:nth-child(n+10){display:none}}
+@media(max-width:560px){.wall{grid-template-columns:repeat(3,minmax(0,1fr))}.bt{padding:10px}.bt .lg img{max-height:52px}.bt .lg .tx{font-size:15px}.bt .nm{font-size:10.5px}.wall.clip .bt:nth-child(n+10){display:none}}
 /* ================= EVENTS ================= */
 .evf{all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,72px);align-items:end;width:100%;box-sizing:border-box}
 .evf .frame{aspect-ratio:16/11}
@@ -330,7 +333,7 @@
 .evl button:hover strong{color:var(--red)}
 .evl button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 @media(max-width:860px){.evf{grid-template-columns:1fr;align-items:start}.evf .dt{font-size:88px}}
-@media(max-width:700px){.evl button{grid-template-columns:62px minmax(0,1fr) 84px;gap:14px;padding:16px 0}.evl .d{font-size:24px}.evl .d small{font-size:9.5px}.evl p{display:none}.evl strong{font-size:14.5px}}
+@media(max-width:700px){.evl button{grid-template-columns:62px minmax(0,1fr) 84px;gap:14px;padding:16px 0}.evl .d{font-size:24px}.evl .d small{font-size:10.5px}.evl p{display:none}.evl strong{font-size:14.5px}}
 /* ================= VISIT ================= */
 .visit-s{background:var(--ink);color:#fff}
 .vg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,112px);align-items:start}
@@ -348,8 +351,8 @@
 .hours td{text-align:right;font:400 clamp(30px,3.4vw,50px)/1 var(--disp);letter-spacing:.02em;white-space:nowrap;color:#a9a59c}
 .hours tr.today th,.hours tr.today td{color:#fff}
 .hours tr.today th::after{content:"TODAY";display:inline-block;margin-left:12px;background:var(--red);color:#fff;font:400 10px/1 var(--mono);letter-spacing:.14em;padding:5px 7px;vertical-align:2px}
-.vnote{margin:14px 0 0;font-size:13px;color:#8f8b82}
-.vnote button{all:unset;cursor:pointer;color:#fff;border-bottom:1px solid;font-weight:700}
+.vnote{margin:14px 0 0;font-size:13px;color:#a19d95}
+.vnote button{all:unset;cursor:pointer;color:#fff;border-bottom:1px solid;font-weight:700;padding:10px 0 2px;line-height:1.4}
 .vrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;margin-top:36px;padding-top:24px;border-top:1px solid #ffffff26}
 .vrow dt{font:400 11px/1.9 var(--mono);letter-spacing:.14em;color:#8f8b82;text-transform:uppercase}
 .vrow dd{margin:0;font-size:15px;line-height:1.9;color:#ece9e2}
@@ -555,7 +558,7 @@
 
 /* ---------- latest ---------- */
 {const d=new Date();$('issue').textContent=`Issue ${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}`;
- const c=P[0];$('cover').outerHTML=`<button class="cover hov" data-i="${c.i}" data-ctx="latest"><span class="frame">${pic(c,c.t,false)}</span><span class="no" aria-hidden="true">01</span><span class="cap"><span class="lbl">Cover story</span><span>${meta(c)}<h3>${esc(c.t)}</h3><p>${esc(ex(c))}</p><span class="rd">READ →</span></span></span></button>`;
+ const c=P[0];$('cover').outerHTML=`<button class="cover hov" data-i="${c.i}" data-ctx="latest"><span class="frame">${pic(c,c.t,false,'ld',SZ_BIG)}</span><span class="no" aria-hidden="true">01</span><span class="cap"><span class="lbl">Cover story</span><span>${meta(c)}<h3>${esc(c.t)}</h3><p>${esc(ex(c))}</p><span class="rd">READ →</span></span></span></button>`;
  $('toc').innerHTML=P.slice(1,5).map((p,j)=>`<button class="ti hov" data-i="${p.i}" data-ctx="latest"><span class="n">${String(j+2).padStart(2,'0')}</span><span>${meta(p)}<h3>${esc(p.t)}</h3></span><span class="frame">${pic(p)}</span></button>`).join('');
  $('moreRail').innerHTML=P.slice(5,12).map(p=>card(p,'latest')).join('')+`<a class="card" href="search.html" style="text-decoration:none"><span class="frame" style="display:grid;place-items:center;background:var(--ink);color:#fff;aspect-ratio:4/5"><span style="font:400 clamp(28px,2.6vw,40px)/.95 var(--disp);text-align:center">ALL<br>POSTS<br>→</span></span><span class="meta"><span>${P.length} POSTS</span></span><h3>すべての投稿をさがす</h3></a>`;}
 
@@ -595,12 +598,12 @@
 
 /* ---------- events ---------- */
 {const ev=P.filter(p=>p.c==='イベント・大会');const f=ev.find(p=>p.k==='Dd38wG4H5mP')||ev[0];const rest=ev.filter(p=>p!==f).slice(0,6);
- if(f){const[y,m,d]=f.d.split('-');$('evf').innerHTML=`<button class="evf hov" data-i="${f.i}" data-ctx="ev"><span class="frame">${pic(f,f.t)}</span><span><span class="dt"><small>Featured — ${y}</small>${m}.${d}</span><h3>${esc(f.t)}</h3><p>${esc(cut(ex(f),110))}</p></span></button>`}
+ if(f){const[y,m,d]=f.d.split('-');$('evf').innerHTML=`<button class="evf hov" data-i="${f.i}" data-ctx="ev"><span class="frame">${pic(f,f.t,true,'ld',SZ_BIG)}</span><span><span class="dt"><small>Featured — ${y}</small>${m}.${d}</span><h3>${esc(f.t)}</h3><p>${esc(cut(ex(f),110))}</p></span></button>`}
  $('evl').innerHTML=rest.map(p=>{const[y,m,d]=p.d.split('-');return `<li><button class="hov" data-i="${p.i}" data-ctx="ev"><span class="d"><small>${y}</small>${m}.${d}</span><span><strong>${esc(p.t)}</strong><p>${esc(cut(ex(p),80))}</p></span><span class="frame">${pic(p)}</span></button></li>`}).join('');}
 
 /* ---------- visit + instagram ---------- */
 {const s=shopNow();const vs=$('vStatus');vs.classList.toggle('closed',!s.open);vs.querySelector('span').textContent=s.open?`Open now — ${s.c}:00まで`:(s.label);
- document.querySelectorAll('#hours tr').forEach(tr=>{if(tr.dataset.d.split(',').includes(String(s.d.getDay())))tr.classList.add('today')});
+ document.querySelectorAll('#hours tr').forEach(tr=>{if(tr.dataset.d.split(',').includes(String(s.dow)))tr.classList.add('today')});
  if(SCHED){const b=$('schedBtn');b.hidden=false;b.dataset.i=SCHED.i;b.dataset.ctx='all';b.textContent=`${SCHED.t}を見る`}
  $('igg').innerHTML=P.filter(p=>!p.by).slice(0,6).map(p=>`<a href="${esc(p.u)}" aria-label="Instagramで見る：${esc(p.t)}"><span class="frame">${pic(p)}</span></a>`).join('');}
 

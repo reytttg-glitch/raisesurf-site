@@ -3,7 +3,7 @@
    COLOUR : 墨黒 #0b0b0b / 紙白 #f6f4ef / ロゴ赤 #d71920
    TYPE   : Anton（見出し）/ Instrument Serif Italic（英文のアクセント）/ Noto Sans JP（本文・palt）/ DM Mono（メタ情報） */
 :root{color-scheme:light;
---paper:#f6f4ef;--paper2:#ebe7dd;--ink:#0b0b0b;--ink2:#161616;--sub:#57554f;--mute:#8a877f;--line:#d6d1c6;--red:#d71920;--red2:#b3121a;
+--paper:#f6f4ef;--paper2:#ebe7dd;--ink:#0b0b0b;--ink2:#161616;--sub:#57554f;--mute:#6c6961;--line:#d6d1c6;--red:#d71920;--red2:#b3121a;
 --hd:72px;--hdv:72px;--gut:clamp(18px,4vw,64px);--ease:cubic-bezier(.22,.7,.2,1);--ease2:cubic-bezier(.7,0,.2,1);
 --disp:Anton,"Anton",Impact,sans-serif;--serif:"Instrument Serif",Georgia,serif;--mono:"DM Mono",ui-monospace,Menlo,Consolas,monospace;
 --jp:"Noto Sans JP","Noto Sans CJK JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif}
