@@ -221,6 +221,16 @@
 .shp figcaption b{font:400 clamp(34px,4vw,64px)/.9 var(--disp);text-transform:uppercase;letter-spacing:.01em;font-weight:400}
 .shp figcaption span{font-size:14px;line-height:1.9;color:var(--sub);word-break:auto-phrase;text-wrap:pretty}
 .shp figcaption a{color:inherit;text-underline-offset:3px}
+.shp-n{display:block;font:400 12px/1.4 var(--mono);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:8px}
+/* mobile: keep photos from dominating the screen */
+@media(max-width:760px){
+ .cover .frame{aspect-ratio:4/3}
+ .mos .a .frame{aspect-ratio:4/3}.mos .a .frame img{object-position:50% 25%}
+ .sc-ph .frame.main{aspect-ratio:4/3}
+ .cu .i1 figure .frame,.cu .i2 figure .frame{aspect-ratio:4/3}
+ .andy .ph{grid-template-columns:1fr 1fr}.andy .ph .frame{aspect-ratio:1}
+ .tm .stage{aspect-ratio:1}
+}
 @media(max-width:760px){.shp .frame{aspect-ratio:4/3}.shp figcaption{grid-template-columns:1fr}.shp figcaption b br{display:none}}
 .cu{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(16px,2vw,32px)}
 .cu article{display:flex;flex-direction:column}
@@ -452,7 +462,7 @@
 
 <section class="sec custom" id="custom"><div class="wrap">
  <div class="cu-head"><div><span class="k">Service 02</span><h2>Custom<br>Order<span class="it">made to fit.</span></h2></div><p>サーフボードは長さ・幅・厚さから、ウエットスーツは採寸から。自分の体とサーフィンに合わせた一本、一着をお店で相談できます。オーダーキャンペーンの時期はInstagramでお知らせしています。</p></div>
- <figure class="shp"><span class="frame wipe"><picture><source type="image/webp" srcset="img/shaper.webp"><img src="img/shaper.jpg" alt="シェイピングルームでサーフボードを手で削るシェイパー" width="1206" height="789" loading="lazy"></picture></span><figcaption><b>Shaped<br> by hand.</b><span>RAISE SURFBOARDSは、シェイパー <a href="https://www.instagram.com/shaped_by_kazuhisa_ogawa/">@shaped_by_kazuhisa_ogawa</a> によるフルハンドシェイプ。</span></figcaption></figure>
+ <figure class="shp"><span class="frame wipe"><picture><source type="image/webp" srcset="img/shaper.webp"><img src="img/shaper.jpg" alt="シェイピングルームでサーフボードを手で削るシェイパー Kazuhisa Ogawa" width="1206" height="789" loading="lazy"></picture></span><figcaption><b>Shaped<br> by hand.</b><span><em class="shp-n">Shaper — Kazuhisa Ogawa</em>RAISE SURFBOARDSは、シェイパー <a href="https://www.instagram.com/shaped_by_kazuhisa_ogawa/">@shaped_by_kazuhisa_ogawa</a> によるフルハンドシェイプ。</span></figcaption></figure>
  <div class="cu">
   <article class="i1"><figure style="margin:0"><span class="frame wipe"><picture><source type="image/webp" srcset="img/custom_board.webp"><img src="img/custom_board.jpg" alt="カスタムオーダーされたフィッシュテールのサーフボード" width="480" height="600" loading="lazy"></picture></span><figcaption>MID BIG FISH 7'2 — 2026.11 カスタムオーダー</figcaption></figure><h3><small>01</small>Surfboards</h3><p>RAISE SURFBOARDSのカスタムオーダー（シェイパー @shaped_by_kazuhisa_ogawa によるフルハンドシェイプ）。CHANNEL ISLANDS など取り扱いブランドのオーダーも相談できます。</p></article>
   <article class="i2"><figure style="margin:0"><span class="frame wipe"><picture><source type="image/webp" srcset="img/custom_wet.webp"><img src="img/custom_wet.jpg" alt="フルオーダーのウエットスーツを試着するサーファー" width="450" height="600" loading="lazy"></picture></span><figcaption>ROCKHOPPER KEY ZIP MODEL — 2026.04</figcaption></figure><h3><small>02</small>Wetsuits</h3><p>採寸してのフルオーダー。ROCKHOPPER・SPE-X・4DIMENSIONS・RAISE WETSUITS などを扱っています。</p></article>
