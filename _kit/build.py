@@ -72,7 +72,7 @@ s=re.sub(r'src="(img/[\w/.-]+\.(?:jpg|png))"',lambda m:'src="'+b64(m.group(1))+'
 m={p['k']:b64(f"img/{p['k']}.jpg") for p in keep if os.path.exists(P('img',p['k']+'.jpg'))}
 for n in ['r_mitsu','r_airi','r_rei','r_yugo']: m['@'+n]=b64(f'img/{n}.jpg')
 s=s.replace('<script id="data"','<script>window.__IMG='+json.dumps(m)+'</script>\n<script id="data"',1)
-s=re.sub(r'"(img/brand/[\w.-]+\.(?:png|jpg))"',lambda mm:'"'+b64(mm.group(1))+'"',s)
+s=re.sub(r'"(img/brand/[\w./-]+\.(?:png|jpg))"',lambda mm:'"'+b64(mm.group(1))+'"',s)
 s=s.replace('href="search.html','href="'+SITE+'search.html').replace("'search.html'","'"+SITE+"search.html'").replace('href="index.html#','href="#').replace('href="index.html"','href="#top"')
 open(P('out','RAISE_SURF_最新情報.html'),'w',encoding='utf-8').write(s)
 print(f'posts={len(keep)} removed={len(removed)} updated={upd} leftover_refs={len(re.findall(chr(34)+"img/",s))}')

@@ -1,7 +1,9 @@
 /* shared: data, helpers, header, menu, modal, reveal */
 const CUT=new Date();CUT.setFullYear(CUT.getFullYear()-1);
 const P=JSON.parse(document.getElementById('data').textContent).filter(p=>new Date(p.d)>=CUT).sort((a,b)=>b.d.localeCompare(a.d)).map((p,i)=>({...p,i}));
-const LOGO={"ROCKHOPPER":"img/brand/rockhopper.png","OBEY":"img/brand/obey.png","POLER":"img/brand/poler.png","O'NEILL":"img/brand/oneill.png","4DIMENSIONS":"img/brand/4dimensions.png","SPE-X":"img/brand/spex.png","CHANNEL ISLANDS":"img/brand/channelislands.png","FCS":"img/brand/fcs.png","Db":"img/brand/db.png","POST GENERAL":"img/brand/postgeneral.png","FREEWATERS":"img/brand/freewaters.png","SEXWAX":"img/brand/sexwax.png","AGILITY":"img/brand/agility.png","DECANT":"img/brand/decant.png","STANCE":"img/brand/stance.png","OPTIMISTIC":"img/brand/optimistic.png","RAINBOW SANDALS":"img/brand/rainbowsandals.png","CREATURES":"img/brand/creatures.png","MEVIUS":"img/brand/mevius.png","VIRTURE":"img/brand/virture.png","RAISE SURFBOARDS":"img/brand/raiseboard.png","RAISE WETSUITS":"img/brand/raiseboard.png","RAISE ORIGINAL":"img/brand/raise.jpg"};
+const LOGO={"ROCKHOPPER": "img/brand/n/rockhopper.png", "OBEY": "img/brand/n/obey.png", "POLER": "img/brand/n/poler.png", "O'NEILL": "img/brand/n/oneill.png", "4DIMENSIONS": "img/brand/n/4dimensions.png", "SPE-X": "img/brand/n/spex.png", "CHANNEL ISLANDS": "img/brand/n/channelislands.png", "FCS": "img/brand/n/fcs.png", "Db": "img/brand/n/db.png", "POST GENERAL": "img/brand/n/postgeneral.png", "FREEWATERS": "img/brand/n/freewaters.png", "SEXWAX": "img/brand/n/sexwax.png", "AGILITY": "img/brand/n/agility.png", "DECANT": "img/brand/n/decant.png", "STANCE": "img/brand/n/stance.png", "OPTIMISTIC": "img/brand/n/optimistic.png", "RAINBOW SANDALS": "img/brand/n/rainbowsandals.png", "CREATURES": "img/brand/n/creatures.png", "MEVIUS": "img/brand/n/mevius.png", "VIRTURE": "img/brand/n/virture.png", "RAISE SURFBOARDS": "img/brand/n/raiseboard.png", "RAISE WETSUITS": "img/brand/n/raiseboard.png", "RAISE ORIGINAL": "img/brand/n/raise.png"};
+/* ロゴの表示幅（%）：tools/logos.py が面積と濃さから自動計算。個別調整は tools/logos.py の SCALE で */
+const LOGOW={"ROCKHOPPER": 44.5, "OBEY": 70.5, "POLER": 49.7, "O'NEILL": 82.4, "4DIMENSIONS": 45.0, "SPE-X": 88.0, "CHANNEL ISLANDS": 42.6, "FCS": 66.9, "Db": 88.0, "POST GENERAL": 57.9, "FREEWATERS": 44.6, "SEXWAX": 43.6, "AGILITY": 74.5, "DECANT": 88.0, "STANCE": 38.7, "OPTIMISTIC": 88.0, "RAINBOW SANDALS": 62.6, "CREATURES": 48.9, "MEVIUS": 88.0, "VIRTURE": 68.6, "RAISE SURFBOARDS": 39.2, "RAISE WETSUITS": 39.2, "RAISE ORIGINAL": 48.0};
 const PAD=new Set(['ROCKHOPPER','RAISE SURFBOARDS','RAISE WETSUITS']);
 const CATS=[['ウエットスーツ','WETSUITS'],['サーフボード','SURFBOARDS'],['アパレル','APPAREL'],['ギア・雑貨','GEAR & GOODS'],['イベント・大会','EVENTS'],['スクール・ライダー','SCHOOL & RIDERS'],['お知らせ','NEWS']];
 const EN=Object.fromEntries(CATS);
@@ -23,10 +25,13 @@ const pic=(p,alt='',lazy=true,cls='ld',sz=SZ_CARD)=>{if(OFF)return `<img class="
 const cut=(s,n)=>{const a=Array.from(s);return a.length>n?a.slice(0,n).join('')+'…':s};
 const ex=p=>{const L=p.x.split('\n').map(s=>s.trim()).filter(Boolean);const w=p.t.split(/[\s　（）()]+/).filter(s=>s.length>2);return((L.length>1&&w.some(x=>L[0].includes(x)))?L.slice(1):L).join(' ').replace(/\s+/g,' ')};
 const live=p=>p.e&&new Date(p.e)>=today;
+const ended=p=>p.e&&new Date(p.e)<today;
+/* 1投稿に複数ブランドがある場合は bs（配列）に追加ブランドを入れる */
+const hasB=(p,b)=>p.b===b||(p.bs||[]).includes(b);
 const days=p=>Math.round((new Date(p.e)-today)/864e5);
 const meta=(p,n)=>`<span class="meta">${n?`<span>${n}</span>`:''}<span>${esc(md(p.d))}</span>${p.b?`<b>${esc(p.b)}</b>`:''}<span>${esc(EN[p.c]||p.c)}</span></span>`;
-const card=(p,ctx='grid')=>`<button class="card hov" data-i="${p.i}" data-ctx="${ctx}"><span class="frame">${pic(p)}${live(p)?'<span class="flag">NOW ON</span>':p.v?'<span class="flag v">VIDEO</span>':''}</span>${meta(p)}<h3>${esc(p.t)}</h3></button>`;
-const bc={};P.forEach(p=>{if(p.b)bc[p.b]=(bc[p.b]||0)+1});
+const card=(p,ctx='grid')=>`<button class="card hov" data-i="${p.i}" data-ctx="${ctx}"><span class="frame">${pic(p)}${live(p)?'<span class="flag">NOW ON</span>':ended(p)?'<span class="flag end">終了</span>':p.v?'<span class="flag v">VIDEO</span>':''}</span>${meta(p)}<h3>${esc(p.t)}</h3></button>`;
+const bc={};P.forEach(p=>{[p.b,...(p.bs||[])].filter(Boolean).forEach(b=>bc[b]=(bc[b]||0)+1)});
 const BRANDS=Object.keys(bc).sort((a,b)=>bc[b]-bc[a]||a.localeCompare(b));
 const searchURL=o=>{const u=new URLSearchParams();Object.entries(o).forEach(([k,v])=>v&&u.set(k,v));const q=u.toString();return 'search.html'+(q?'?'+q:'')};
 
@@ -65,7 +70,7 @@ let CTX=[],CUR=-1;
 const CTXS={latest:()=>P.slice(0,12),now:()=>P.filter(live),ev:()=>P.filter(p=>p.c==='イベント・大会'),all:()=>P};
 function openPost(i,c){const f=(window.CTXS_EXTRA&&window.CTXS_EXTRA[c])||CTXS[c]||CTXS.all;CTX=f();if(!CTX.some(p=>p.i===i))CTX=P;CUR=CTX.findIndex(p=>p.i===i);showPost();const d=$('dlg');if(!d.open){d.showModal?d.showModal():d.setAttribute('open','')}document.body.style.overflow='hidden'}
 function showPost(){const p=CTX[CUR];if(!p)return;const im=$('dImg');im.src=src(p);im.alt=p.t;$('dT').textContent=p.t;$('dX').textContent=p.x;$('dLink').href=p.u;
- $('dMeta').innerHTML=`<span>${esc(dot(p.d))}</span>${p.b?`<b>${esc(p.b)}</b>`:''}<span>${esc(EN[p.c]||p.c)}</span>${p.by?`<span>@${esc(p.by)}</span>`:''}`;
+ $('dMeta').innerHTML=`<span>${esc(dot(p.d))}</span>${p.b?`<b>${esc(p.b)}</b>`:''}<span>${esc(EN[p.c]||p.c)}</span>${p.by?`<span>@${esc(p.by)}</span>`:''}${p.e?`<span class="per${live(p)?' on':''}">${live(p)?'期間':'終了'}：〜${esc(dot(p.e))}</span>`:''}${p.v?'<span>VIDEO · Instagramで再生</span>':''}`;
  $('dB').innerHTML=p.b?`<a class="chip" href="${searchURL({b:p.b})}">${esc(p.b)} の投稿をすべて見る →</a>`:'';
  $('dCount').textContent=`${String(CUR+1).padStart(2,'0')} / ${String(CTX.length).padStart(2,'0')}`;
  $('dPrev').hidden=CUR<=0;$('dNext').hidden=CUR>=CTX.length-1;document.querySelector('.mt').scrollTop=0}
@@ -90,3 +95,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(!t
 function reveal(sel){if(!('IntersectionObserver' in window)||RM)return;const io=window.__io||(window.__io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'}));
  document.querySelectorAll(sel).forEach((el,i)=>{if(el.classList.contains('rv')||el.dataset.rv)return;if(!el.classList.contains('wipe')&&!el.classList.contains('lines'))el.classList.add('rv');el.dataset.rv=1;if(!el.style.transitionDelay)el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)})}
 document.querySelectorAll('.y').forEach(e=>e.textContent=new Date().getFullYear());
+/* トップへ戻る */
+{const t=document.createElement('a');t.href='#top';t.className='totop';t.setAttribute('aria-label','ページの先頭へ戻る');t.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';document.body.appendChild(t);
+ t.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:RM?'auto':'smooth'});(document.querySelector('.logo')||document.body).focus({preventScroll:true})});
+ const up=()=>t.classList.toggle('show',scrollY>innerHeight*1.6);addEventListener('scroll',up,{passive:true});up();}
+/* メニュー：Tabキーのフォーカスをメニュー内に閉じ込める */
+{const m=$('menu');m.addEventListener('keydown',e=>{if(e.key!=='Tab'||!m.classList.contains('open'))return;const f=[...m.querySelectorAll('a,button')];const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});}

@@ -21,6 +21,16 @@ a{color:inherit}img{display:block;max-width:100%;height:auto}picture{display:con
 .skip{position:fixed;left:12px;top:-60px;z-index:200;background:var(--red);color:#fff;padding:12px 18px;font-weight:700;text-decoration:none;transition:top .2s}
 .skip:focus{top:12px}
 .wrap{max-width:1440px;margin:0 auto;padding:0 var(--gut)}
+@media(min-width:1760px){.wrap{max-width:1600px}}
+/* ページ間の移動：対応ブラウザでは画面がなめらかに切り替わる */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.32s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+.totop{position:fixed;right:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);z-index:55;width:48px;height:48px;display:grid;place-items:center;background:var(--ink);color:#fff;text-decoration:none;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .3s,transform .3s,visibility 0s .3s,background .2s}
+.totop.show{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .3s,background .2s}
+.totop:hover{background:var(--red)}.totop svg{width:20px;height:20px}
+.totop:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media(max-width:760px){.totop{bottom:calc(76px + env(safe-area-inset-bottom));width:44px;height:44px}}
 .it{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0;text-transform:none}
 .mono{font-family:var(--mono);letter-spacing:.04em}
 .k{display:inline-flex;align-items:center;gap:12px;font:400 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
@@ -112,6 +122,8 @@ img.ld{opacity:0}
 .hov:hover .frame img{transform:scale(1.04)}
 .flag{position:absolute;left:0;top:0;z-index:2;background:var(--red);color:#fff;font:400 10.5px/1 var(--mono);letter-spacing:.14em;padding:7px 9px}
 .flag.v{background:#0b0b0bcc}
+.flag.end{background:#f6f4ef;color:var(--ink)}
+#dMeta .per{color:var(--sub)}#dMeta .per.on{color:var(--red)}
 
 /* card (archive + rails) */
 .card{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:12px}

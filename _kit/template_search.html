@@ -46,7 +46,7 @@
 /* brand panel */
 .bp{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px clamp(24px,3vw,48px);align-items:center;padding:clamp(28px,3.4vw,48px) 0;border-bottom:1px solid var(--line)}
 .bp .lg{width:clamp(96px,9vw,136px);aspect-ratio:1;background:#fff;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line)}
-.bp .lg img{max-width:76%;max-height:76%;object-fit:contain}.bp .lg img.ph{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:cover}
+.bp .lg img{width:min(calc(var(--w,60%) * 1.3),84%);height:auto;max-height:76%;object-fit:contain}
 .bp .lg .tx{font:400 18px/1 var(--disp);text-align:center;padding:8px}
 .bp h2{margin:10px 0 0;font:400 clamp(44px,5.6vw,88px)/.88 var(--disp);text-transform:uppercase}
 .bp .mix{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font:400 12px/1.6 var(--mono);color:var(--sub)}
@@ -60,7 +60,7 @@
 .status .lb{font:400 11px/1 var(--mono);letter-spacing:.14em}
 .status .pill{all:unset;cursor:pointer;font-weight:700;color:var(--ink);border-bottom:2px solid var(--red);padding-bottom:1px}
 .status .pill::after{content:" ×";color:var(--red)}
-.status .clr{all:unset;cursor:pointer;font-size:13px;font-weight:700;color:var(--red);margin-left:auto}
+.status .clr{all:unset;cursor:pointer;font-size:13px;font-weight:700;color:var(--red);margin-left:auto;padding:12px 0}
 .mon{display:flex;align-items:baseline;gap:18px;margin:clamp(40px,4vw,64px) 0 22px;padding-top:14px;border-top:2px solid var(--ink)}
 .mon b{font:400 clamp(32px,3.4vw,52px)/1 var(--disp)}
 .mon span{font:400 12px/1 var(--mono);letter-spacing:.12em;color:var(--mute)}
@@ -114,8 +114,8 @@
 <script>
 /*JS*/
 {const PAGE=24;let shown=PAGE,list=[];
- const U=new URLSearchParams(location.search);const st={c:U.get('c')||'',b:U.get('b')||'',q:U.get('q')||'',s:U.get('s')||'new'};
- if(st.b&&!bc[st.b])st.b='';if(st.c&&!CATS.some(x=>x[0]===st.c))st.c='';
+ const fromURL=()=>{const U=new URLSearchParams(location.search);const o={c:U.get('c')||'',b:U.get('b')||'',q:U.get('q')||'',s:U.get('s')==='old'?'old':'new'};if(o.b&&!bc[o.b])o.b='';if(o.c&&!CATS.some(x=>x[0]===o.c))o.c='';return o};
+ const st=fromURL();let first=true,push=false;
  $('total').textContent=P.length;
  const SUG=['セミドライ','オーダー','ビーチクリーン','RAISE CUP','スクール','キャンペーン'];
  $('sugg').insertAdjacentHTML('beforeend',SUG.filter(w=>P.some(p=>(p.t+p.x).includes(w))).map(w=>`<button data-q="${esc(w)}">${esc(w)}</button>`).join(''));
@@ -124,38 +124,39 @@
  const SM={'ァ':'ア','ィ':'イ','ゥ':'ウ','ェ':'エ','ォ':'オ','ャ':'ヤ','ュ':'ユ','ョ':'ヨ','ッ':'ツ','ヮ':'ワ','ヵ':'カ','ヶ':'ケ'};
  const nz=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96)).replace(/[ァィゥェォャュョッヮヵヶ]/g,c=>SM[c]).replace(/[\sー\-‐・'’.,、。!！?？「」『』（）()]/g,'');
  P.forEach(p=>{p._s=nz([p.t,p.x,p.b,p.c,EN[p.c]||'',p.by?'@'+p.by:''].join(' '))});
- const filtered=()=>{const qs=st.q.normalize('NFKC').split(/\s+/).map(nz).filter(Boolean);const L=P.filter(p=>(!st.c||p.c===st.c)&&(!st.b||p.b===st.b)&&qs.every(q=>p._s.includes(q)));return st.s==='old'?L.reverse():L};
- const sync=()=>{const u=new URLSearchParams();['c','b','q'].forEach(k=>st[k]&&u.set(k,st[k]));if(st.s!=='new')u.set('s',st.s);const qs=u.toString();history.replaceState(null,'',location.pathname+(qs?'?'+qs:''));
+ const filtered=()=>{const qs=st.q.normalize('NFKC').split(/\s+/).map(nz).filter(Boolean);const L=P.filter(p=>(!st.c||p.c===st.c)&&(!st.b||hasB(p,st.b))&&qs.every(q=>p._s.includes(q)));return st.s==='old'?L.reverse():L};
+ const sync=()=>{const u=new URLSearchParams();['c','b','q'].forEach(k=>st[k]&&u.set(k,st[k]));if(st.s!=='new')u.set('s',st.s);const qs=u.toString();const url=location.pathname+(qs?'?'+qs:'');if(url!==location.pathname+location.search)history[push?'pushState':'replaceState'](null,'',url);push=false;
   document.title=(st.b||st.c||st.q?`${[st.b,st.c,st.q&&`「${st.q}」`].filter(Boolean).join('・')}の投稿｜`:'投稿をさがす｜')+'RAISE SURF'};
  function render(){
-  const base=P.filter(p=>!st.b||p.b===st.b);
+  const base=P.filter(p=>!st.b||hasB(p,st.b));
   $('chips').innerHTML=[['','すべて',base.length],...CATS.map(([c])=>[c,c,base.filter(p=>p.c===c).length])].filter((x,i)=>i===0||x[2]).map(([v,l,n])=>`<button class="tab" data-c="${esc(v)}" aria-pressed="${st.c===v}">${esc(l)}<small>${n}</small></button>`).join('');
   $('bsel').innerHTML=`<option value="">すべてのブランド</option>`+BRANDS.map(b=>`<option value="${esc(b)}"${st.b===b?' selected':''}>${esc(b)}（${bc[b]}）</option>`).join('');
   $('sort').value=st.s;if($('q').value!==st.q)$('q').value=st.q;$('qx').hidden=!st.q;
   /* brand panel */
-  if(st.b){const ps=P.filter(p=>p.b===st.b);const cnt={};ps.forEach(p=>cnt[p.c]=(cnt[p.c]||0)+1);const lg=LOGO[st.b];
-   $('bp').innerHTML=`<div class="bp"><span class="lg">${lg?`<img src="${lg}" alt=""${lg.endsWith('.jpg')?' class="ph"':''}>`:`<span class="tx">${esc(st.b)}</span>`}</span><div><span class="k">Brand</span><h2>${esc(st.b)}</h2><div class="mix">${Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<span>${esc(c)} <b>${n}</b></span>`).join('')}</div></div><div class="side"><b>${ps.length}</b>POSTS<br>LATEST ${esc(dot(ps[0].d))}</div></div>`}else $('bp').innerHTML='';
+  if(st.b){const ps=P.filter(p=>hasB(p,st.b));const cnt={};ps.forEach(p=>cnt[p.c]=(cnt[p.c]||0)+1);const lg=LOGO[st.b];
+   $('bp').innerHTML=`<div class="bp"><span class="lg">${lg?`<img src="${lg}" alt="" style="--w:${LOGOW[st.b]||60}%">`:`<span class="tx">${esc(st.b)}</span>`}</span><div><span class="k">Brand</span><h2>${esc(st.b)}</h2><div class="mix">${Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<span>${esc(c)} <b>${n}</b></span>`).join('')}</div></div><div class="side"><b>${ps.length}</b>POSTS<br>LATEST ${esc(dot(ps[0].d))}</div></div>`}else $('bp').innerHTML='';
   list=filtered();
   const groups=[];list.slice(0,shown).forEach(p=>{const m=p.d.slice(0,7);let g=groups[groups.length-1];if(!g||g.m!==m)groups.push(g={m,ps:[]});g.ps.push(p)});
   $('out').innerHTML=groups.map(g=>{const[y,m]=g.m.split('-');const n=list.filter(p=>p.d.startsWith(g.m)).length;return `<div class="mon"><b>${y}.${m}</b><span>${n} POSTS</span></div><div class="grid">${g.ps.map(p=>card(p,'grid')).join('')}</div>`}).join('');
   const on=st.c||st.b||st.q.trim();
   $('status').innerHTML=`<b>${list.length}</b><span class="lb">POSTS</span>${st.c?`<button class="pill" data-rm="c" aria-label="${esc(st.c)}の絞り込みを外す">${esc(st.c)}</button>`:''}${st.b?`<button class="pill" data-rm="b" aria-label="${esc(st.b)}の絞り込みを外す">${esc(st.b)}</button>`:''}${st.q.trim()?`<button class="pill" data-rm="q" aria-label="キーワードを外す">「${esc(st.q.trim())}」</button>`:''}${on?'<button class="clr" id="clr">条件をクリア</button>':''}`;
   $('empty').hidden=!!list.length;$('moreBtn').hidden=list.length<=shown;sync();
-  reveal('.mon,.card');}
- const set=(o,top)=>{Object.assign(st,o);shown=PAGE;render();if(top){const y=$('fbar').getBoundingClientRect().top+scrollY-1;if(scrollY>y)scrollTo({top:y,behavior:RM?'auto':'smooth'})}};
+  if(first){reveal('.mon,.card');first=false}}
+ const set=(o,top,hist=true)=>{Object.assign(st,o);shown=PAGE;push=hist;render();if(top){const y=$('fbar').getBoundingClientRect().top+scrollY-1;if(scrollY>y)scrollTo({top:y,behavior:RM?'auto':'smooth'})}};
  document.addEventListener('click',e=>{const t=e.target.closest('[data-c],[data-rm],#clr,[data-q]');if(!t)return;
   if(t.id==='clr')return set({c:'',b:'',q:''},true);
   if(t.dataset.rm)return set({[t.dataset.rm]:''});
   if(t.dataset.q!==undefined)return set({q:t.dataset.q},true);
   if(t.dataset.c!==undefined)set({c:t.dataset.c},true)});
- let qt=0;$('q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>set({q:e.target.value}),180)});
+ let qt=0;$('q').addEventListener('input',e=>{clearTimeout(qt);const was=!st.q.trim();qt=setTimeout(()=>set({q:e.target.value},false,was),180)});
  $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('q').blur();set({q:$('q').value},true)}});
  $('qx').addEventListener('click',()=>{set({q:''});$('q').focus()});
- $('bsel').addEventListener('change',e=>set({b:e.target.value,c:''},true));
+ $('bsel').addEventListener('change',e=>{const v=e.target.value;const keep=st.c&&P.some(p=>p.c===st.c&&(!v||hasB(p,v)));set({b:v,c:keep?st.c:''},true)});
  $('sort').addEventListener('change',e=>set({s:e.target.value}));
  $('reset').addEventListener('click',()=>set({c:'',b:'',q:''}));
  $('moreBtn').addEventListener('click',()=>{shown+=PAGE;render()});
  render();
+ addEventListener('popstate',()=>{Object.assign(st,fromURL());shown=PAGE;render()});
  const fb=$('fbar');addEventListener('scroll',()=>fb.style.boxShadow=fb.getBoundingClientRect().top<=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdv'))+1?'0 6px 20px #0000000f':'',{passive:true});}
 reveal('.ah .wrap>*');
 </script>
