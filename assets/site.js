@@ -5,8 +5,9 @@ const RS_FAIL=!Array.isArray(window.RS_DATA);
 const P=(window.RS_DATA||[]).filter(p=>new Date(p.d)>=CUT).sort((a,b)=>b.d.localeCompare(a.d)).map((p,i)=>({...p,i}));
 const LOGO={"ROCKHOPPER": "img/brand/n/rockhopper.png", "OBEY": "img/brand/n/obey.png", "POLER": "img/brand/n/poler.png", "O'NEILL": "img/brand/n/oneill.png", "4DIMENSIONS": "img/brand/n/4dimensions.png", "SPE-X": "img/brand/n/spex.png", "CHANNEL ISLANDS": "img/brand/n/channelislands.png", "FCS": "img/brand/n/fcs.png", "Db": "img/brand/n/db.png", "POST GENERAL": "img/brand/n/postgeneral.png", "FREEWATERS": "img/brand/n/freewaters.png", "SEXWAX": "img/brand/n/sexwax.png", "AGILITY": "img/brand/n/agility.png", "DECANT": "img/brand/n/decant.png", "STANCE": "img/brand/n/stance.png", "OPTIMISTIC": "img/brand/n/optimistic.png", "RAINBOW SANDALS": "img/brand/n/rainbowsandals.png", "CREATURES": "img/brand/n/creatures.png", "MEVIUS": "img/brand/n/mevius.png", "VIRTURE": "img/brand/n/virture.png", "RAISE SURFBOARDS": "img/brand/n/raiseboard.png", "RAISE WETSUITS": "img/brand/n/raiseboard.png", "RAISE ORIGINAL": "img/brand/n/raise.png"};
 /* ロゴの表示幅（%）：tools/logos.py が面積と濃さから自動計算。個別調整は tools/logos.py の SCALE で */
-const LOGOW={"ROCKHOPPER": 44.5, "OBEY": 70.5, "POLER": 49.7, "O'NEILL": 82.4, "4DIMENSIONS": 45.0, "SPE-X": 88.0, "CHANNEL ISLANDS": 42.6, "FCS": 66.9, "Db": 88.0, "POST GENERAL": 57.9, "FREEWATERS": 44.6, "SEXWAX": 43.6, "AGILITY": 74.5, "DECANT": 88.0, "STANCE": 38.7, "OPTIMISTIC": 88.0, "RAINBOW SANDALS": 62.6, "CREATURES": 48.9, "MEVIUS": 88.0, "VIRTURE": 68.6, "RAISE SURFBOARDS": 39.2, "RAISE WETSUITS": 39.2, "RAISE ORIGINAL": 48.0};
-const PAD=new Set(['ROCKHOPPER','RAISE SURFBOARDS','RAISE WETSUITS']);
+const LOGOW={"ROCKHOPPER": 48.3, "OBEY": 61.9, "POLER": 48.9, "O'NEILL": 80.7, "4DIMENSIONS": 41.8, "SPE-X": 88.0, "CHANNEL ISLANDS": 39.0, "FCS": 62.4, "Db": 70.4, "POST GENERAL": 46.6, "FREEWATERS": 43.3, "SEXWAX": 42.6, "AGILITY": 72.7, "DECANT": 88.0, "STANCE": 36.5, "OPTIMISTIC": 88.0, "RAINBOW SANDALS": 60.9, "CREATURES": 48.4, "MEVIUS": 81.0, "VIRTURE": 60.7, "RAISE SURFBOARDS": 39.1, "RAISE WETSUITS": 39.1, "RAISE ORIGINAL": 48.0};
+/* ホバー時に本来の色で見せるロゴ（tools/logos.py が自動更新） */
+const LOGOC={"FREEWATERS": "img/brand/c/freewaters.png", "RAINBOW SANDALS": "img/brand/c/rainbowsandals.png"};
 const CATS=[['ウエットスーツ','WETSUITS'],['サーフボード','SURFBOARDS'],['アパレル','APPAREL'],['ギア・雑貨','GEAR & GOODS'],['イベント・大会','EVENTS'],['スクール・ライダー','SCHOOL & RIDERS'],['お知らせ','NEWS']];
 const EN=Object.fromEntries(CATS);
 const RIDERS=[['MITSUYOSHI','mitsuyoshi.nakamura.5','r_mitsu','42% 50%'],['AIRI','airi_surf_','r_airi','62% 40%'],['RAY','ray.surf','r_rei','58% 45%'],['YUGO','yuugo2459','r_yugo','50% 25%']];
@@ -14,6 +15,8 @@ const IG='https://www.instagram.com/raisesurf/',MAP='https://maps.app.goo.gl/u7R
 const esc=x=>String(x).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const $=id=>document.getElementById(id);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* 一度見たページ（ブラウザの戻る・再訪問）：<head> の判定で html.seen が付く。導入・スクロール表示のアニメーションを省略 */
+const SEEN=document.documentElement.classList.contains('seen');
 const today=new Date();today.setHours(0,0,0,0);
 const md=s=>{const[,m,d]=s.split('-');return `${m}.${d}`};
 const dot=s=>s.replace(/-/g,'.');
@@ -50,7 +53,7 @@ function shopNow(){const d=new Date(new Date().toLocaleString('en-US',{timeZone:
 const SCHED=P.find(p=>/営業スケジュール/.test(p.t));
 
 /* header */
-{const hd=$('hd'),solidAfter=hd.dataset.solid?0:1;if(!solidAfter)hd.classList.add('solid');let ly=scrollY,tk=0;const hero=document.querySelector('[data-hero]');const abar=$('abar');
+{const hd=$('hd'),solidAfter=hd.dataset.solid?0:1;if(!solidAfter)hd.classList.add('solid');if(hd.dataset.light)hd.classList.add('onlight');let ly=scrollY,tk=0;const hero=document.querySelector('[data-hero]');const abar=$('abar');
  const v=$('visitBtn');if(v){const s=shopNow();v.classList.toggle('closed',!s.open);v.querySelector('span').textContent=s.open?'営業中・来店':'来店・アクセス'}
  const upd=()=>{tk=0;const y=scrollY,H=hd.offsetHeight;const past=hero?hero.getBoundingClientRect().bottom<H:y>8;
   if(solidAfter)hd.classList.toggle('solid',past);hd.classList.toggle('compact',y>40);
@@ -86,6 +89,16 @@ document.addEventListener('keydown',e=>{if(!$('dlg').open)return;if(e.key==='Arr
 {let sx=0,sy=0;const m=document.querySelector('.mimg');m.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});m.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))(dx<0?$('dNext'):$('dPrev')).click()},{passive:true})}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(!t)return;e.preventDefault();openPost(+t.dataset.i,t.dataset.ctx)});
 
+/* 写真の拡大：data-zoom を付けた写真と、投稿詳細の写真をクリックすると画面いっぱいに表示 */
+{const z=$('zm'),zi=$('zImg');let back=null;
+ const open=(s,alt)=>{if(!z||!s)return;back=document.activeElement;zi.src=s;zi.alt=alt||'';z.showModal?z.showModal():z.setAttribute('open','');document.body.style.overflow='hidden'};
+ const close=()=>{if(z.open)z.close()};
+ if(z){z.addEventListener('click',close);z.addEventListener('close',()=>{if(!$('dlg').open)document.body.style.overflow='';zi.removeAttribute('src');if(back)back.focus({preventScroll:true})});}
+ document.addEventListener('click',e=>{const f=e.target.closest('[data-zoom]');if(!f||e.target.closest('a'))return;e.preventDefault();const im=f.querySelector('img');open(OFF&&im?im.src:f.dataset.zoom,im&&im.alt)});
+ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-zoom]')){e.preventDefault();e.target.click()}});
+ document.querySelectorAll('[data-zoom]').forEach(f=>{f.tabIndex=0;f.setAttribute('role','button');if(!f.getAttribute('aria-label'))f.setAttribute('aria-label','写真を拡大する')});
+ const dz=()=>{const p=CTX[CUR];if(p)open(src(p),p.t)};$('dImg').addEventListener('click',dz);if($('dZoom'))$('dZoom').addEventListener('click',dz);}
+
 /* image fit (flyers / tall images are shown whole) + fade-in */
 {const fit=i=>{if(!i.naturalWidth)return;i.classList.remove('ld');const r=i.naturalWidth/i.naturalHeight;if(i.closest('.card,.fitme'))i.classList.toggle('fit',r<.7||r>1.05)};
  document.addEventListener('load',e=>{const t=e.target;if(t.tagName==='IMG'&&t.classList.contains('ld'))fit(t)},true);
@@ -94,8 +107,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(!t
  new MutationObserver(sweep).observe(document.body,{childList:true,subtree:true});sweep();}
 
 /* reveal */
-function reveal(sel){if(!('IntersectionObserver' in window)||RM)return;const io=window.__io||(window.__io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'}));
- document.querySelectorAll(sel).forEach((el,i)=>{if(el.classList.contains('rv')||el.dataset.rv)return;if(!el.classList.contains('wipe')&&!el.classList.contains('lines'))el.classList.add('rv');el.dataset.rv=1;if(!el.style.transitionDelay)el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)})}
+function reveal(sel){if(!('IntersectionObserver' in window)||RM||SEEN)return;const io=window.__io||(window.__io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'}));
+ document.querySelectorAll(sel).forEach((el,i)=>{if(el.classList.contains('rv')||el.dataset.rv)return;if(!el.classList.contains('wipe')&&!el.classList.contains('lines'))el.classList.add('rv');el.dataset.rv=1;if(!el.style.transitionDelay)el.style.transitionDelay=(i%4)*50+'ms';io.observe(el)})}
 document.querySelectorAll('.y').forEach(e=>e.textContent=new Date().getFullYear());
 /* トップへ戻る */
 {const t=document.createElement('a');t.href='#top';t.className='totop';t.setAttribute('aria-label','ページの先頭へ戻る');t.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';document.body.appendChild(t);
@@ -149,11 +162,13 @@ if($('stage')){const st=$('stage'),ro=$('roster');let k=0;
  const set=j=>{k=j;const r=RIDERS[j];st.querySelectorAll('.pic').forEach((p,i)=>p.classList.toggle('on',i===j));$('sBig').textContent=r[0];$('sNo').textContent=`${String(j+1).padStart(2,'0')} / 04`;
   ro.querySelectorAll('.rr').forEach((b,i)=>b.setAttribute('aria-selected',i===j));
   const rp=P.filter(p=>p.x.includes('@'+r[1])||p.by===r[1]);window.__RP=rp;
-  $('rinfo').innerHTML=`<a class="ig" href="https://www.instagram.com/${r[1]}/">@${esc(r[1])} ↗</a><h4>Latest appearances — ${rp.length} posts</h4>${rp.length?`<div class="rposts">${rp.slice(0,3).map(p=>`<button data-i="${p.i}" data-ctx="rider" aria-label="${esc(p.t)}"><span class="frame">${pic(p)}</span></button>`).join('')}</div><a class="arw" href="${searchURL({q:'@'+r[1]})}">${r[0]} の投稿をすべて見る<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>`:'<p class="none">直近1年の投稿には登場していません。</p>'}`};
+  $('rinfo')&&($('rinfo').innerHTML=`<a class="ig" href="https://www.instagram.com/${r[1]}/">@${esc(r[1])} ↗</a><h4>Latest appearances — ${rp.length} posts</h4>${rp.length?`<div class="rposts">${rp.slice(0,3).map(p=>`<button data-i="${p.i}" data-ctx="rider" aria-label="${esc(p.t)}"><span class="frame">${pic(p)}</span></button>`).join('')}</div><a class="arw" href="${searchURL({q:'@'+r[1]})}">${r[0]} の投稿をすべて見る<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>`:'<p class="none">直近1年の投稿には登場していません。</p>'}`)};
  ro.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)set(+b.dataset.r)});
  ro.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft'&&e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;e.preventDefault();const n=(k+(e.key==='ArrowRight'||e.key==='ArrowDown'?1:-1)+4)%4;set(n);$('rt'+n).focus()});
  ro.addEventListener('mouseover',e=>{const b=e.target.closest('[data-r]');if(b&&matchMedia('(hover:hover)').matches&&+b.dataset.r!==k)set(+b.dataset.r)});
- set(0);}
+ set(0);
+ /* ファーストビューの番号から選ぶ */
+ document.querySelectorAll('[data-rider]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();set(+a.dataset.rider);$('team').scrollIntoView({behavior:RM?'auto':'smooth'})}));}
 
 /* ---------- index + brands ---------- */
 {const PICK={'ウエットスーツ':'DYjSGockfDX','サーフボード':'DWDgE78AALM','アパレル':'DZJ6XcgkTz7','ギア・雑貨':'DdBNsQhH_ZQ','イベント・大会':'Dd2lYdPH-3n','スクール・ライダー':'DYZj9m6RezT','お知らせ':''};
@@ -166,8 +181,9 @@ if($('stage')){const st=$('stage'),ro=$('roster');let k=0;
  const G={'ウエットスーツ':[],'サーフボード':[],'アパレル':[],'ギア・雑貨':[]};const GE={'ウエットスーツ':'WETSUITS','サーフボード':'SURFBOARDS','アパレル':'APPAREL','ギア・雑貨':'GEAR'};
  BRANDS.forEach(b=>{if(b==='RAISE SURF')return;const cnt={};P.filter(p=>hasB(p,b)).forEach(p=>cnt[p.c]=(cnt[p.c]||0)+1);const top=Object.keys(cnt).sort((a,c)=>cnt[c]-cnt[a]).find(c=>G[c])||'ギア・雑貨';G[top].push(b)});
  const groups=Object.entries(G).filter(([,v])=>v.length);let cur='';
- const item=b=>{const lg=LOGO[b];return `<a class="bt" href="${searchURL({b})}" aria-label="${esc(b)}（${bc[b]}件の投稿）"><span class="lg">${lg?`<img loading="lazy" src="${lg}" alt="" style="--w:${LOGOW[b]||60}%">`:`<span class="tx">${esc(b)}</span>`}</span><span class="nm"><span>${esc(b)}</span><span>${bc[b]}</span></span></a>`};
+ const item=b=>{const lg=LOGO[b],c=LOGOC[b],w=`--w:${LOGOW[b]||60}%`;return `<a class="bt${c?' hc':''}" href="${searchURL({b})}" aria-label="${esc(b)}（${bc[b]}件の投稿）"><span class="lg">${lg?`<img loading="lazy" src="${lg}" alt="" style="${w}">${c?`<img class="c" loading="lazy" src="${c}" alt="" style="${w}">`:''}`:`<span class="tx">${esc(b)}</span>`}</span><span class="nm"><span>${esc(b)}</span><span>${bc[b]}</span></span></a>`};
  const draw=()=>{$('btabs').innerHTML=[['','ALL'],...groups.map(([g])=>[g,GE[g]])].map(([g,l])=>`<button data-bg="${esc(g)}" aria-pressed="${cur===g}">${l}</button>`).join('');const L=cur?G[cur]:groups.flatMap(([,v])=>v);$('wall').innerHTML=L.map(item).join('');};
+ if($('nB')){$('nB').textContent=BRANDS.filter(b=>b!=='RAISE SURF').length;$('nC').textContent=CATS.filter(([c])=>P.some(p=>p.c===c)).length;$('nP').textContent=P.length}
  if($('bhome')){const L=groups.flatMap(([,v])=>v).sort((a,c)=>bc[c]-bc[a]).slice(0,12);$('bhome').innerHTML=L.map(item).join('')}
  if($('wall')){draw();$('btabs').addEventListener('click',e=>{const t=e.target.closest('[data-bg]');if(!t)return;cur=t.dataset.bg;draw()});
  }}
@@ -188,5 +204,5 @@ if($('igg')){$('igg').innerHTML=P.filter(p=>!p.by).slice(0,6).map(p=>`<a href="$
 document.querySelectorAll('[data-rail-prev],[data-rail-next]').forEach(b=>b.addEventListener('click',()=>{const r=$(b.dataset.railPrev||b.dataset.railNext);r.scrollBy({left:(b.dataset.railPrev?-1:1)*r.clientWidth*.75,behavior:RM?'auto':'smooth'})}));
 document.querySelectorAll('[data-prog]').forEach(f=>{const r=$(f.dataset.prog),i=f.querySelector('i');const up=()=>{const sw=r.scrollWidth,cw=r.clientWidth;f.hidden=sw<=cw+4;if(f.hidden)return;const w=cw/sw;i.style.width=w*100+'%';i.style.transform=`translateX(${r.scrollLeft/(sw-cw)*(1/w-1)*100}%)`};r.addEventListener('scroll',up,{passive:true});addEventListener('resize',up);setTimeout(up,200)});
 
-reveal('.sh,.cover,.ti,.rail>*,.mos figure,.chap li,.andy,.sc-txt>*,.cu article,.cu-head>*,.tm,.idx li,.bt,.evf,.evl li,.vg>div>*,.igg a,.cp,.st-head p');
+reveal('.sh,.bh,.cover,.ti,.rail>*,.mos figure,.chap li,.andy,.sc-txt>*,.cu article,.tm,.idx li,.bt,.evf,.evl li,.vg>div>*,.igg a,.cp,.st-head p,.lc,.sv,.bd figure,.cus>div,.goods,.pg>*');
 reveal('.wipe');reveal('.lines');

@@ -43,11 +43,23 @@ ASSET_JS=f'<script src="assets/posts.js?v={ver(POSTS)}"></script>\n<script src="
 PAGES=[('index.html','template.html','home'),('search.html','template_search.html','news'),('about.html','tpl_about.html','about'),
  ('school.html','tpl_school.html','school'),('custom.html','tpl_custom.html','custom'),('brands.html','tpl_brands.html','brands'),
  ('team.html','tpl_team.html','team'),('events.html','tpl_events.html','events'),('access.html','tpl_access.html','access')]
+# ページ下部の「次に見るページ」（各ページから関連の深い2ページへ。全ページ一覧はフッターにある）
+PG={'news':('search.html','News','投稿をさがす','story_cup2'),'about':('about.html','About','RAISE SURFについて','story_shop'),
+ 'school':('school.html','Surf School','サーフスクール','school_1'),'custom':('custom.html','Custom Order','カスタムオーダー','shaper'),
+ 'brands':('brands.html','Brands','取り扱いブランド','custom_line'),'team':('team.html','Team Raise','チームライダー','r_airi'),
+ 'events':('events.html','Events','イベント・大会','story_cup'),'access':('access.html','Access','営業時間・アクセス','about')}
+NEXT={'school':['custom','access'],'custom':['brands','school'],'brands':['news','custom'],'team':['events','about'],
+ 'events':['team','news'],'about':['team','access'],'access':['school','about'],'news':['brands','events']}
+ARW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>'
+def nxt(pid):
+    if pid not in NEXT: return ''
+    a=''.join(f'<a class="nxa hov" href="{PG[n][0]}"><span class="frame"><picture><source type="image/webp" srcset="img/{PG[n][3]}.webp"><img src="img/{PG[n][3]}.jpg" alt="" loading="lazy"></picture></span><span class="t"><small>Next {i+1:02d}</small><b>{PG[n][1]}</b><span>{PG[n][2]}</span></span>{ARW}</a>' for i,n in enumerate(NEXT[pid]))
+    return f'<nav class="nx" aria-label="次に見るページ"><div class="wrap"><div class="nxg">{a}</div></div></nav>'
+LIGHT={'school','brands'}  # ファーストビューが明るいページ（ヘッダーを墨色で表示）
 def page(tpl,pid):
     t=open(P(tpl),encoding='utf-8').read()
-    hdr=parts['header'].replace('__HDATTR__',' data-solid="1"' if pid=='news' else '').replace(f'data-p="{pid}"',f'data-p="{pid}" aria-current="page"')
-    rel=re.sub(r'<a class="rl" href="[^"]+" data-rel="'+pid+'">.*?</a>','',parts['related'])
-    t=t.replace('<!--HEAD-->',parts['head']).replace('<!--HEADER-->',hdr).replace('<!--RELATED-->',rel).replace('<!--FOOTER-->',parts['footer'])
+    hdr=parts['header'].replace('__HDATTR__',' data-solid="1"' if pid=='news' else (' data-light="1"' if pid in LIGHT else '')).replace(f'data-p="{pid}"',f'data-p="{pid}" aria-current="page"')
+    t=t.replace('<!--HEAD-->',parts['head']).replace('<!--HEADER-->',hdr).replace('<!--RELATED-->',nxt(pid)).replace('<!--FOOTER-->',parts['footer'])
     t=t.replace('<!--CSS-->',ASSET_CSS).replace('<!--ASSETS-->',ASSET_JS).replace('__UPDATED__',upd)
     return t
 OUTP={o:page(t,pid) for o,t,pid in PAGES}

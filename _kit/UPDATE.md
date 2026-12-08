@@ -16,7 +16,9 @@
   - u: 投稿URL
   - x: キャプション本文（ハッシュタグと「NEW ARRIVALS」の飾り行を除いたもの）
   - bs:（任意）1投稿に複数ブランドが写っている場合の追加ブランド名の配列。例 ["O'NEILL","FCS"]。ブランド一覧・検索の件数に含まれる
-- `template.html`（トップ）、`template_search.html`（検索ページ）、`tpl_*.html`（各ページ）、`parts.html`（ヘッダー・メニュー・関連リンク・フッター・投稿詳細）、`site.css`・`sections.css`・`pages.css`・`search.css`、`site.js`・`sections.js`（共通）
+- `template.html`（トップ）、`template_search.html`（検索ページ）、`tpl_*.html`（各ページ）、`parts.html`（ヘッダー・メニュー・フッター・投稿詳細・写真の拡大表示）
+  - ページ下部の「次に見るページ」（2件）は build.py の NEXT で指定。全ページの一覧はフッターにある
+  - 写真に `data-zoom="img/xxx.jpg"` を付けるとクリックで拡大表示できる、`site.css`・`sections.css`・`pages.css`・`search.css`、`site.js`・`sections.js`（共通）
 - `build.py`：1年より古い投稿と画像を消し、`out/site/` に公開一式、`out/RAISE_SURF_最新情報.html`（画像埋め込みの単体ファイル）を作る。WebPも自動生成。
 
 画像（リポジトリ直下の img/）
@@ -32,8 +34,13 @@
 5. commit して push する。
 6. out/RAISE_SURF_最新情報.html をデスクトップの RAISE フォルダに上書き保存する。
 
+## アニメーションの基準（site.css 冒頭）
+- タイトル .8s／スクロール表示 .55〜.65s／写真のマスク .8s／ホバー .2〜.3s／メニュー .32〜.36s／ページ遷移 .3s
+- 一度見たページ（ブラウザの戻る・同じタブでの再訪問）は html.seen が付き、導入アニメーションとスクロール表示を省略
+
 ## ブランドロゴ
-- 元画像：img/brand/*.png|jpg（Instagramのアイコン画像）。表示用：img/brand/n/*.png（余白除去・背景透過・単色化済み）
+- 元画像：img/brand/*.png|jpg（Instagramのアイコン画像）。表示用：img/brand/n/*.png（余白除去・背景透過・単色化済み）、img/brand/c/*.png（ホバー時に見せるカラー版。HOVER_COLOR のブランドのみ）
+- スマホのブランド一覧は3列（2列と比較し、ロゴの判別しやすさと縦の長さのバランスで3列を採用）
 - 新しいブランドのロゴを追加するとき：元画像を img/brand/ に置き、_kit/tools/logos.py の BR に「ブランド名: (ファイル名, mode, 個別スケール)」を1行追加して `python3 tools/logos.py` を実行する（site.js の LOGO と LOGOW が自動更新される）
   - mode：ink＝単色（基本）、color＝色を残す、dark＝グラデーション背景上の暗い文字
   - 個別スケール：1.0が自動計算どおり。大きく見えるロゴは 0.9、小さく見えるロゴは 1.1 のように調整
