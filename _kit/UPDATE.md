@@ -1,7 +1,7 @@
 # RAISE SURF サイト 更新手順（定期実行用）
 
 公開先：GitHub Pages（リポジトリ reytttg-glitch/raisesurf-site の main 直下）
-公開ファイル：index.html（トップ）、search.html（投稿検索）、img/、robots.txt、sitemap.xml、.nojekyll
+公開ファイル：index.html（トップ）、search.html（投稿検索）、about/school/custom/brands/team/events/access.html、assets/（共通CSS・JS・投稿データ）、img/、robots.txt、sitemap.xml、.nojekyll
 
 ## _kit/ の中身
 - `posts.json`：掲載中の投稿（1件 = k, d, c, b, t, e, v, by, u, x）
@@ -16,7 +16,7 @@
   - u: 投稿URL
   - x: キャプション本文（ハッシュタグと「NEW ARRIVALS」の飾り行を除いたもの）
   - bs:（任意）1投稿に複数ブランドが写っている場合の追加ブランド名の配列。例 ["O'NEILL","FCS"]。ブランド一覧・検索の件数に含まれる
-- `template.html`（トップ）、`template_search.html`（検索ページ）、`parts.html`（ヘッダー・メニュー・フッター・投稿詳細）、`site.css`、`site.js`（共通）
+- `template.html`（トップ）、`template_search.html`（検索ページ）、`tpl_*.html`（各ページ）、`parts.html`（ヘッダー・メニュー・関連リンク・フッター・投稿詳細）、`site.css`・`sections.css`・`pages.css`・`search.css`、`site.js`・`sections.js`（共通）
 - `build.py`：1年より古い投稿と画像を消し、`out/site/` に公開一式、`out/RAISE_SURF_最新情報.html`（画像埋め込みの単体ファイル）を作る。WebPも自動生成。
 
 画像（リポジトリ直下の img/）
@@ -28,7 +28,7 @@
 1. 作業フォルダに _kit/ の全ファイルと、リポジトリ直下の img/ 一式をコピーする。
 2. 新しい投稿（posts.json にない k）を上の形式で posts.json に追加し、写真を img/<k>.jpg に保存する。
 3. `python3 build.py` を実行する。
-4. リポジトリ直下の index.html・search.html・robots.txt・sitemap.xml・img/ を out/site/ のもので置き換える（img/ は丸ごと入れ替え）。_kit/posts.json を作業フォルダのものに置き換える。
+4. リポジトリ直下の *.html（9ページ）・assets/・robots.txt・sitemap.xml・img/ を out/site/ のもので置き換える（assets/ と img/ は丸ごと入れ替え）。_kit/posts.json を作業フォルダのものに置き換える。
 5. commit して push する。
 6. out/RAISE_SURF_最新情報.html をデスクトップの RAISE フォルダに上書き保存する。
 
