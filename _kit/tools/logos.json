@@ -1,0 +1,140 @@
+{
+ "ROCKHOPPER": {
+  "src": "img/brand/n/rockhopper.png",
+  "w": 44.5,
+  "r": 0.855,
+  "cov": 0.258
+ },
+ "OBEY": {
+  "src": "img/brand/n/obey.png",
+  "w": 70.5,
+  "r": 3.6,
+  "cov": 0.617
+ },
+ "POLER": {
+  "src": "img/brand/n/poler.png",
+  "w": 49.7,
+  "r": 1.095,
+  "cov": 0.48
+ },
+ "O'NEILL": {
+  "src": "img/brand/n/oneill.png",
+  "w": 82.4,
+  "r": 2.975,
+  "cov": 0.269
+ },
+ "4DIMENSIONS": {
+  "src": "img/brand/n/4dimensions.png",
+  "w": 45.0,
+  "r": 1.4,
+  "cov": 0.611
+ },
+ "SPE-X": {
+  "src": "img/brand/n/spex.png",
+  "w": 88.0,
+  "r": 5.217,
+  "cov": 0.461
+ },
+ "CHANNEL ISLANDS": {
+  "src": "img/brand/n/channelislands.png",
+  "w": 42.6,
+  "r": 1.025,
+  "cov": 0.554
+ },
+ "FCS": {
+  "src": "img/brand/n/fcs.png",
+  "w": 66.9,
+  "r": 3.364,
+  "cov": 0.689
+ },
+ "Db": {
+  "src": "img/brand/n/db.png",
+  "w": 88.0,
+  "r": 4.8,
+  "cov": 0.227
+ },
+ "POST GENERAL": {
+  "src": "img/brand/n/postgeneral.png",
+  "w": 57.9,
+  "r": 1.495,
+  "cov": 0.282
+ },
+ "FREEWATERS": {
+  "src": "img/brand/n/freewaters.png",
+  "w": 44.6,
+  "r": 1.005,
+  "cov": 0.405
+ },
+ "SEXWAX": {
+  "src": "img/brand/n/sexwax.png",
+  "w": 43.6,
+  "r": 1.0,
+  "cov": 0.453
+ },
+ "AGILITY": {
+  "src": "img/brand/n/agility.png",
+  "w": 74.5,
+  "r": 2.483,
+  "cov": 0.285
+ },
+ "DECANT": {
+  "src": "img/brand/n/decant.png",
+  "w": 88.0,
+  "r": 15.0,
+  "cov": 0.313
+ },
+ "STANCE": {
+  "src": "img/brand/n/stance.png",
+  "w": 38.7,
+  "r": 1.0,
+  "cov": 0.665
+ },
+ "OPTIMISTIC": {
+  "src": "img/brand/n/optimistic.png",
+  "w": 88.0,
+  "r": 5.902,
+  "cov": 0.216
+ },
+ "RAINBOW SANDALS": {
+  "src": "img/brand/n/rainbowsandals.png",
+  "w": 62.6,
+  "r": 1.775,
+  "cov": 0.296
+ },
+ "CREATURES": {
+  "src": "img/brand/n/creatures.png",
+  "w": 48.9,
+  "r": 1.21,
+  "cov": 0.303
+ },
+ "MEVIUS": {
+  "src": "img/brand/n/mevius.png",
+  "w": 88.0,
+  "r": 3.913,
+  "cov": 0.198
+ },
+ "VIRTURE": {
+  "src": "img/brand/n/virture.png",
+  "w": 68.6,
+  "r": 2.951,
+  "cov": 0.744
+ },
+ "RAISE SURFBOARDS": {
+  "src": "img/brand/n/raiseboard.png",
+  "w": 39.2,
+  "r": 0.88,
+  "cov": 0.578
+ },
+ "RAISE WETSUITS": {
+  "src": "img/brand/n/raiseboard.png",
+  "w": 39.2,
+  "r": 0.88,
+  "cov": 0.578
+ },
+ "RAISE ORIGINAL": {
+  "src": "img/brand/n/raise.png",
+  "w": 48.0,
+  "r": 1.0,
+  "cov": 0.262
+ }
+}

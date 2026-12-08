@@ -15,6 +15,7 @@
   - by: 投稿者が raisesurf 以外ならそのID、raisesurf なら空文字
   - u: 投稿URL
   - x: キャプション本文（ハッシュタグと「NEW ARRIVALS」の飾り行を除いたもの）
+  - bs:（任意）1投稿に複数ブランドが写っている場合の追加ブランド名の配列。例 ["O'NEILL","FCS"]。ブランド一覧・検索の件数に含まれる
 - `template.html`（トップ）、`template_search.html`（検索ページ）、`parts.html`（ヘッダー・メニュー・フッター・投稿詳細）、`site.css`、`site.js`（共通）
 - `build.py`：1年より古い投稿と画像を消し、`out/site/` に公開一式、`out/RAISE_SURF_最新情報.html`（画像埋め込みの単体ファイル）を作る。WebPも自動生成。
 
@@ -30,3 +31,10 @@
 4. リポジトリ直下の index.html・search.html・robots.txt・sitemap.xml・img/ を out/site/ のもので置き換える（img/ は丸ごと入れ替え）。_kit/posts.json を作業フォルダのものに置き換える。
 5. commit して push する。
 6. out/RAISE_SURF_最新情報.html をデスクトップの RAISE フォルダに上書き保存する。
+
+## ブランドロゴ
+- 元画像：img/brand/*.png|jpg（Instagramのアイコン画像）。表示用：img/brand/n/*.png（余白除去・背景透過・単色化済み）
+- 新しいブランドのロゴを追加するとき：元画像を img/brand/ に置き、_kit/tools/logos.py の BR に「ブランド名: (ファイル名, mode, 個別スケール)」を1行追加して `python3 tools/logos.py` を実行する（site.js の LOGO と LOGOW が自動更新される）
+  - mode：ink＝単色（基本）、color＝色を残す、dark＝グラデーション背景上の暗い文字
+  - 個別スケール：1.0が自動計算どおり。大きく見えるロゴは 0.9、小さく見えるロゴは 1.1 のように調整
+- ロゴ画像がないブランドは、ブランド名の文字で表示される
