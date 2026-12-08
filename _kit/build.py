@@ -13,6 +13,7 @@ SITE='https://reytttg-glitch.github.io/raisesurf-site/'
 today=datetime.date.today()
 cut=today.replace(year=today.year-1)
 posts=json.load(open(P('posts.json'),encoding='utf-8'))
+_seen=set();posts=[p for p in posts if not (p['k'] in _seen or _seen.add(p['k']))]  # 重複投稿を除外
 keep=[p for p in posts if datetime.date.fromisoformat(p['d'])>=cut]
 removed=[p for p in posts if p not in keep]
 for p in removed:
@@ -30,15 +31,27 @@ upd=f'{today.year}年{today.month}月{today.day}日'
 parts={}
 _s=re.split(r'<!--@(\w+)-->\n',open(P('parts.html'),encoding='utf-8').read())
 for i in range(1,len(_s),2): parts[_s[i]]=_s[i+1]
-css=open(P('site.css'),encoding='utf-8').read()
-js=open(P('site.js'),encoding='utf-8').read()
-def page(tpl,search=False):
+# 共通アセット（全ページで共有・ブラウザにキャッシュされる）
+import hashlib
+CSS=''.join(open(P(f),encoding='utf-8').read()+'\n' for f in ('site.css','sections.css','pages.css','search.css'))
+JS=open(P('site.js'),encoding='utf-8').read()+'\n'+open(P('sections.js'),encoding='utf-8').read()
+POSTS='window.RS_DATA='+data+';'
+ver=lambda t:hashlib.md5(t.encode()).hexdigest()[:8]
+ASSET_CSS=f'<link rel="stylesheet" href="assets/site.css?v={ver(CSS)}">'
+ASSET_JS=f'<script src="assets/posts.js?v={ver(POSTS)}"></script>\n<script src="assets/site.js?v={ver(JS)}"></script>'
+# ページ一覧（出力ファイル, テンプレート, ページID）
+PAGES=[('index.html','template.html','home'),('search.html','template_search.html','news'),('about.html','tpl_about.html','about'),
+ ('school.html','tpl_school.html','school'),('custom.html','tpl_custom.html','custom'),('brands.html','tpl_brands.html','brands'),
+ ('team.html','tpl_team.html','team'),('events.html','tpl_events.html','events'),('access.html','tpl_access.html','access')]
+def page(tpl,pid):
     t=open(P(tpl),encoding='utf-8').read()
-    hdr=parts['header'].replace('__HDATTR__',' data-solid="1"' if search else '').replace('__SEARCHCUR__',' aria-current="page"' if search else '')
-    t=t.replace('<!--HEAD-->',parts['head']).replace('<!--HEADER-->',hdr).replace('<!--FOOTER-->',parts['footer'])
-    t=t.replace('/*CSS*/',css).replace('/*JS*/',js).replace('__DATA__',data).replace('__UPDATED__',upd)
+    hdr=parts['header'].replace('__HDATTR__',' data-solid="1"' if pid=='news' else '').replace(f'data-p="{pid}"',f'data-p="{pid}" aria-current="page"')
+    rel=re.sub(r'<a class="rl" href="[^"]+" data-rel="'+pid+'">.*?</a>','',parts['related'])
+    t=t.replace('<!--HEAD-->',parts['head']).replace('<!--HEADER-->',hdr).replace('<!--RELATED-->',rel).replace('<!--FOOTER-->',parts['footer'])
+    t=t.replace('<!--CSS-->',ASSET_CSS).replace('<!--ASSETS-->',ASSET_JS).replace('__UPDATED__',upd)
     return t
-top=page('template.html');srch=page('template_search.html',True)
+OUTP={o:page(t,pid) for o,t,pid in PAGES}
+top=OUTP['index.html']
 
 KEYS={p['k'] for p in keep}
 site=P('out','site');shutil.rmtree(P('out'),ignore_errors=True);os.makedirs(site)
@@ -50,10 +63,13 @@ for root,_,fs in os.walk(os.path.join(site,'img')):
             im.save(os.path.join(root,f[:-4]+'.webp'),'WEBP',quality=74,method=6)
             if f[:-4] in KEYS and im.width>520:  # 一覧カード用の軽い版
                 im.resize((480,round(im.height*480/im.width)),Image.LANCZOS).save(os.path.join(root,f[:-4]+'-480.webp'),'WEBP',quality=72,method=6)
-open(os.path.join(site,'index.html'),'w',encoding='utf-8').write(top)
-open(os.path.join(site,'search.html'),'w',encoding='utf-8').write(srch)
+for o,t in OUTP.items(): open(os.path.join(site,o),'w',encoding='utf-8').write(t)
+os.makedirs(os.path.join(site,'assets'))
+open(os.path.join(site,'assets','site.css'),'w',encoding='utf-8').write(CSS)
+open(os.path.join(site,'assets','site.js'),'w',encoding='utf-8').write(JS)
+open(os.path.join(site,'assets','posts.js'),'w',encoding='utf-8').write(POSTS)
 open(os.path.join(site,'robots.txt'),'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n')
-open(os.path.join(site,'sitemap.xml'),'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{SITE}</loc><lastmod>{today}</lastmod></url><url><loc>{SITE}search.html</loc><lastmod>{today}</lastmod></url></urlset>\n')
+open(os.path.join(site,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{"" if o=="index.html" else o}</loc><lastmod>{today}</lastmod></url>' for o,_,_ in PAGES)+'</urlset>\n')
 open(os.path.join(site,'.nojekyll'),'w').write('')
 
 # offline single file (top page, images embedded)
@@ -66,13 +82,15 @@ def b64(rel,maxw=None):
     if im.width>maxw: im=im.resize((maxw,round(im.height*maxw/im.width)),Image.LANCZOS)
     b=io.BytesIO();im.save(b,'JPEG',quality=78,optimize=True)
     return 'data:image/jpeg;base64,'+base64.b64encode(b.getvalue()).decode()
-s=re.sub(r'<source type="image/webp" srcset="[^"]+">','',top)
+s=top.replace(ASSET_CSS,'<style>'+CSS+'</style>').replace(ASSET_JS,'<script>'+POSTS+'</script>\n<script>'+JS+'</script>')
+s=re.sub(r'<source type="image/webp" srcset="[^"]+">','',s)
 s=re.sub(r'<link rel="preload"[^>]*>\n','',s)
 s=re.sub(r'src="(img/[\w/.-]+\.(?:jpg|png))"',lambda m:'src="'+b64(m.group(1))+'"',s)
 m={p['k']:b64(f"img/{p['k']}.jpg") for p in keep if os.path.exists(P('img',p['k']+'.jpg'))}
 for n in ['r_mitsu','r_airi','r_rei','r_yugo']: m['@'+n]=b64(f'img/{n}.jpg')
-s=s.replace('<script id="data"','<script>window.__IMG='+json.dumps(m)+'</script>\n<script id="data"',1)
+s=s.replace('<script>'+POSTS,'<script>window.__IMG='+json.dumps(m)+';'+POSTS,1)
 s=re.sub(r'"(img/brand/[\w./-]+\.(?:png|jpg))"',lambda mm:'"'+b64(mm.group(1))+'"',s)
+for o,_,_ in PAGES[1:]: s=s.replace(f'href="{o}',f'href="{SITE}{o}').replace(f"'{o}",f"'{SITE}{o}")
 s=s.replace('href="search.html','href="'+SITE+'search.html').replace("'search.html'","'"+SITE+"search.html'").replace('href="index.html#','href="#').replace('href="index.html"','href="#top"')
 open(P('out','RAISE_SURF_最新情報.html'),'w',encoding='utf-8').write(s)
 print(f'posts={len(keep)} removed={len(removed)} updated={upd} leftover_refs={len(re.findall(chr(34)+"img/",s))}')
