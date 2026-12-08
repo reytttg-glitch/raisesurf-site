@@ -45,6 +45,16 @@ a{color:inherit}img{display:block;max-width:100%;height:auto}picture{display:con
 .skip{position:fixed;left:12px;top:-60px;z-index:200;background:var(--red);color:#fff;padding:12px 18px;font-weight:700;text-decoration:none;transition:top .2s}
 .skip:focus{top:12px}
 .wrap{max-width:1440px;margin:0 auto;padding:0 var(--gut)}
+@media(min-width:1760px){.wrap{max-width:1600px}}
+/* ページ間の移動：対応ブラウザでは画面がなめらかに切り替わる */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.32s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+.totop{position:fixed;right:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);z-index:55;width:48px;height:48px;display:grid;place-items:center;background:var(--ink);color:#fff;text-decoration:none;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .3s,transform .3s,visibility 0s .3s,background .2s}
+.totop.show{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .3s,background .2s}
+.totop:hover{background:var(--red)}.totop svg{width:20px;height:20px}
+.totop:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media(max-width:760px){.totop{bottom:calc(76px + env(safe-area-inset-bottom));width:44px;height:44px}}
 .it{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0;text-transform:none}
 .mono{font-family:var(--mono);letter-spacing:.04em}
 .k{display:inline-flex;align-items:center;gap:12px;font:400 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
@@ -136,6 +146,8 @@ img.ld{opacity:0}
 .hov:hover .frame img{transform:scale(1.04)}
 .flag{position:absolute;left:0;top:0;z-index:2;background:var(--red);color:#fff;font:400 10.5px/1 var(--mono);letter-spacing:.14em;padding:7px 9px}
 .flag.v{background:#0b0b0bcc}
+.flag.end{background:#f6f4ef;color:var(--ink)}
+#dMeta .per{color:var(--sub)}#dMeta .per.on{color:var(--red)}
 
 /* card (archive + rails) */
 .card{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:12px}
@@ -239,7 +251,7 @@ dialog::backdrop{background:#000000e0}
 /* brand panel */
 .bp{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px clamp(24px,3vw,48px);align-items:center;padding:clamp(28px,3.4vw,48px) 0;border-bottom:1px solid var(--line)}
 .bp .lg{width:clamp(96px,9vw,136px);aspect-ratio:1;background:#fff;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line)}
-.bp .lg img{max-width:76%;max-height:76%;object-fit:contain}.bp .lg img.ph{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:cover}
+.bp .lg img{width:min(calc(var(--w,60%) * 1.3),84%);height:auto;max-height:76%;object-fit:contain}
 .bp .lg .tx{font:400 18px/1 var(--disp);text-align:center;padding:8px}
 .bp h2{margin:10px 0 0;font:400 clamp(44px,5.6vw,88px)/.88 var(--disp);text-transform:uppercase}
 .bp .mix{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font:400 12px/1.6 var(--mono);color:var(--sub)}
@@ -253,7 +265,7 @@ dialog::backdrop{background:#000000e0}
 .status .lb{font:400 11px/1 var(--mono);letter-spacing:.14em}
 .status .pill{all:unset;cursor:pointer;font-weight:700;color:var(--ink);border-bottom:2px solid var(--red);padding-bottom:1px}
 .status .pill::after{content:" ×";color:var(--red)}
-.status .clr{all:unset;cursor:pointer;font-size:13px;font-weight:700;color:var(--red);margin-left:auto}
+.status .clr{all:unset;cursor:pointer;font-size:13px;font-weight:700;color:var(--red);margin-left:auto;padding:12px 0}
 .mon{display:flex;align-items:baseline;gap:18px;margin:clamp(40px,4vw,64px) 0 22px;padding-top:14px;border-top:2px solid var(--ink)}
 .mon b{font:400 clamp(32px,3.4vw,52px)/1 var(--disp)}
 .mon span{font:400 12px/1 var(--mono);letter-spacing:.12em;color:var(--mute)}
@@ -338,7 +350,7 @@ dialog::backdrop{background:#000000e0}
   <div><h4>Follow</h4><a href="https://www.instagram.com/raisesurf/">@raisesurf ↗</a><a href="https://www.instagram.com/andy_raisesurf/">@andy_raisesurf ↗</a><a href="https://maps.app.goo.gl/u7Rg5p1ma2siDhhj6">Googleマップ ↗</a></div>
  </div>
  <p class="word" aria-hidden="true">RAISE SURF</p>
- <div class="fbot"><span>© <span class="y"></span> RAISE SURF</span><span>最終更新：2026年12月7日　Instagramの直近1年分の投稿を掲載しています（1年を過ぎた投稿は自動で非表示）。価格・在庫・期間は店頭またはInstagramでご確認ください。</span></div>
+ <div class="fbot"><span>© <span class="y"></span> RAISE SURF</span><span>最終更新：2026年12月8日　Instagramの直近1年分の投稿を掲載しています（1年を過ぎた投稿は自動で非表示）。価格・在庫・期間は店頭またはInstagramでご確認ください。</span></div>
 </div></footer>
 <nav class="abar" id="abar" aria-label="クイックアクセス">
  <a href="https://maps.app.goo.gl/u7Rg5p1ma2siDhhj6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>マップ</a>
@@ -356,7 +368,9 @@ dialog::backdrop{background:#000000e0}
 /* shared: data, helpers, header, menu, modal, reveal */
 const CUT=new Date();CUT.setFullYear(CUT.getFullYear()-1);
 const P=JSON.parse(document.getElementById('data').textContent).filter(p=>new Date(p.d)>=CUT).sort((a,b)=>b.d.localeCompare(a.d)).map((p,i)=>({...p,i}));
-const LOGO={"ROCKHOPPER":"img/brand/rockhopper.png","OBEY":"img/brand/obey.png","POLER":"img/brand/poler.png","O'NEILL":"img/brand/oneill.png","4DIMENSIONS":"img/brand/4dimensions.png","SPE-X":"img/brand/spex.png","CHANNEL ISLANDS":"img/brand/channelislands.png","FCS":"img/brand/fcs.png","Db":"img/brand/db.png","POST GENERAL":"img/brand/postgeneral.png","FREEWATERS":"img/brand/freewaters.png","SEXWAX":"img/brand/sexwax.png","AGILITY":"img/brand/agility.png","DECANT":"img/brand/decant.png","STANCE":"img/brand/stance.png","OPTIMISTIC":"img/brand/optimistic.png","RAINBOW SANDALS":"img/brand/rainbowsandals.png","CREATURES":"img/brand/creatures.png","MEVIUS":"img/brand/mevius.png","VIRTURE":"img/brand/virture.png","RAISE SURFBOARDS":"img/brand/raiseboard.png","RAISE WETSUITS":"img/brand/raiseboard.png","RAISE ORIGINAL":"img/brand/raise.jpg"};
+const LOGO={"ROCKHOPPER": "img/brand/n/rockhopper.png", "OBEY": "img/brand/n/obey.png", "POLER": "img/brand/n/poler.png", "O'NEILL": "img/brand/n/oneill.png", "4DIMENSIONS": "img/brand/n/4dimensions.png", "SPE-X": "img/brand/n/spex.png", "CHANNEL ISLANDS": "img/brand/n/channelislands.png", "FCS": "img/brand/n/fcs.png", "Db": "img/brand/n/db.png", "POST GENERAL": "img/brand/n/postgeneral.png", "FREEWATERS": "img/brand/n/freewaters.png", "SEXWAX": "img/brand/n/sexwax.png", "AGILITY": "img/brand/n/agility.png", "DECANT": "img/brand/n/decant.png", "STANCE": "img/brand/n/stance.png", "OPTIMISTIC": "img/brand/n/optimistic.png", "RAINBOW SANDALS": "img/brand/n/rainbowsandals.png", "CREATURES": "img/brand/n/creatures.png", "MEVIUS": "img/brand/n/mevius.png", "VIRTURE": "img/brand/n/virture.png", "RAISE SURFBOARDS": "img/brand/n/raiseboard.png", "RAISE WETSUITS": "img/brand/n/raiseboard.png", "RAISE ORIGINAL": "img/brand/n/raise.png"};
+/* ロゴの表示幅（%）：tools/logos.py が面積と濃さから自動計算。個別調整は tools/logos.py の SCALE で */
+const LOGOW={"ROCKHOPPER": 44.5, "OBEY": 70.5, "POLER": 49.7, "O'NEILL": 82.4, "4DIMENSIONS": 45.0, "SPE-X": 88.0, "CHANNEL ISLANDS": 42.6, "FCS": 66.9, "Db": 88.0, "POST GENERAL": 57.9, "FREEWATERS": 44.6, "SEXWAX": 43.6, "AGILITY": 74.5, "DECANT": 88.0, "STANCE": 38.7, "OPTIMISTIC": 88.0, "RAINBOW SANDALS": 62.6, "CREATURES": 48.9, "MEVIUS": 88.0, "VIRTURE": 68.6, "RAISE SURFBOARDS": 39.2, "RAISE WETSUITS": 39.2, "RAISE ORIGINAL": 48.0};
 const PAD=new Set(['ROCKHOPPER','RAISE SURFBOARDS','RAISE WETSUITS']);
 const CATS=[['ウエットスーツ','WETSUITS'],['サーフボード','SURFBOARDS'],['アパレル','APPAREL'],['ギア・雑貨','GEAR & GOODS'],['イベント・大会','EVENTS'],['スクール・ライダー','SCHOOL & RIDERS'],['お知らせ','NEWS']];
 const EN=Object.fromEntries(CATS);
@@ -378,10 +392,13 @@ const pic=(p,alt='',lazy=true,cls='ld',sz=SZ_CARD)=>{if(OFF)return `<img class="
 const cut=(s,n)=>{const a=Array.from(s);return a.length>n?a.slice(0,n).join('')+'…':s};
 const ex=p=>{const L=p.x.split('\n').map(s=>s.trim()).filter(Boolean);const w=p.t.split(/[\s　（）()]+/).filter(s=>s.length>2);return((L.length>1&&w.some(x=>L[0].includes(x)))?L.slice(1):L).join(' ').replace(/\s+/g,' ')};
 const live=p=>p.e&&new Date(p.e)>=today;
+const ended=p=>p.e&&new Date(p.e)<today;
+/* 1投稿に複数ブランドがある場合は bs（配列）に追加ブランドを入れる */
+const hasB=(p,b)=>p.b===b||(p.bs||[]).includes(b);
 const days=p=>Math.round((new Date(p.e)-today)/864e5);
 const meta=(p,n)=>`<span class="meta">${n?`<span>${n}</span>`:''}<span>${esc(md(p.d))}</span>${p.b?`<b>${esc(p.b)}</b>`:''}<span>${esc(EN[p.c]||p.c)}</span></span>`;
-const card=(p,ctx='grid')=>`<button class="card hov" data-i="${p.i}" data-ctx="${ctx}"><span class="frame">${pic(p)}${live(p)?'<span class="flag">NOW ON</span>':p.v?'<span class="flag v">VIDEO</span>':''}</span>${meta(p)}<h3>${esc(p.t)}</h3></button>`;
-const bc={};P.forEach(p=>{if(p.b)bc[p.b]=(bc[p.b]||0)+1});
+const card=(p,ctx='grid')=>`<button class="card hov" data-i="${p.i}" data-ctx="${ctx}"><span class="frame">${pic(p)}${live(p)?'<span class="flag">NOW ON</span>':ended(p)?'<span class="flag end">終了</span>':p.v?'<span class="flag v">VIDEO</span>':''}</span>${meta(p)}<h3>${esc(p.t)}</h3></button>`;
+const bc={};P.forEach(p=>{[p.b,...(p.bs||[])].filter(Boolean).forEach(b=>bc[b]=(bc[b]||0)+1)});
 const BRANDS=Object.keys(bc).sort((a,b)=>bc[b]-bc[a]||a.localeCompare(b));
 const searchURL=o=>{const u=new URLSearchParams();Object.entries(o).forEach(([k,v])=>v&&u.set(k,v));const q=u.toString();return 'search.html'+(q?'?'+q:'')};
 
@@ -420,7 +437,7 @@ let CTX=[],CUR=-1;
 const CTXS={latest:()=>P.slice(0,12),now:()=>P.filter(live),ev:()=>P.filter(p=>p.c==='イベント・大会'),all:()=>P};
 function openPost(i,c){const f=(window.CTXS_EXTRA&&window.CTXS_EXTRA[c])||CTXS[c]||CTXS.all;CTX=f();if(!CTX.some(p=>p.i===i))CTX=P;CUR=CTX.findIndex(p=>p.i===i);showPost();const d=$('dlg');if(!d.open){d.showModal?d.showModal():d.setAttribute('open','')}document.body.style.overflow='hidden'}
 function showPost(){const p=CTX[CUR];if(!p)return;const im=$('dImg');im.src=src(p);im.alt=p.t;$('dT').textContent=p.t;$('dX').textContent=p.x;$('dLink').href=p.u;
- $('dMeta').innerHTML=`<span>${esc(dot(p.d))}</span>${p.b?`<b>${esc(p.b)}</b>`:''}<span>${esc(EN[p.c]||p.c)}</span>${p.by?`<span>@${esc(p.by)}</span>`:''}`;
+ $('dMeta').innerHTML=`<span>${esc(dot(p.d))}</span>${p.b?`<b>${esc(p.b)}</b>`:''}<span>${esc(EN[p.c]||p.c)}</span>${p.by?`<span>@${esc(p.by)}</span>`:''}${p.e?`<span class="per${live(p)?' on':''}">${live(p)?'期間':'終了'}：〜${esc(dot(p.e))}</span>`:''}${p.v?'<span>VIDEO · Instagramで再生</span>':''}`;
  $('dB').innerHTML=p.b?`<a class="chip" href="${searchURL({b:p.b})}">${esc(p.b)} の投稿をすべて見る →</a>`:'';
  $('dCount').textContent=`${String(CUR+1).padStart(2,'0')} / ${String(CTX.length).padStart(2,'0')}`;
  $('dPrev').hidden=CUR<=0;$('dNext').hidden=CUR>=CTX.length-1;document.querySelector('.mt').scrollTop=0}
@@ -445,10 +462,16 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(!t
 function reveal(sel){if(!('IntersectionObserver' in window)||RM)return;const io=window.__io||(window.__io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'}));
  document.querySelectorAll(sel).forEach((el,i)=>{if(el.classList.contains('rv')||el.dataset.rv)return;if(!el.classList.contains('wipe')&&!el.classList.contains('lines'))el.classList.add('rv');el.dataset.rv=1;if(!el.style.transitionDelay)el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)})}
 document.querySelectorAll('.y').forEach(e=>e.textContent=new Date().getFullYear());
+/* トップへ戻る */
+{const t=document.createElement('a');t.href='#top';t.className='totop';t.setAttribute('aria-label','ページの先頭へ戻る');t.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';document.body.appendChild(t);
+ t.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:RM?'auto':'smooth'});(document.querySelector('.logo')||document.body).focus({preventScroll:true})});
+ const up=()=>t.classList.toggle('show',scrollY>innerHeight*1.6);addEventListener('scroll',up,{passive:true});up();}
+/* メニュー：Tabキーのフォーカスをメニュー内に閉じ込める */
+{const m=$('menu');m.addEventListener('keydown',e=>{if(e.key!=='Tab'||!m.classList.contains('open'))return;const f=[...m.querySelectorAll('a,button')];const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});}
 
 {const PAGE=24;let shown=PAGE,list=[];
- const U=new URLSearchParams(location.search);const st={c:U.get('c')||'',b:U.get('b')||'',q:U.get('q')||'',s:U.get('s')||'new'};
- if(st.b&&!bc[st.b])st.b='';if(st.c&&!CATS.some(x=>x[0]===st.c))st.c='';
+ const fromURL=()=>{const U=new URLSearchParams(location.search);const o={c:U.get('c')||'',b:U.get('b')||'',q:U.get('q')||'',s:U.get('s')==='old'?'old':'new'};if(o.b&&!bc[o.b])o.b='';if(o.c&&!CATS.some(x=>x[0]===o.c))o.c='';return o};
+ const st=fromURL();let first=true,push=false;
  $('total').textContent=P.length;
  const SUG=['セミドライ','オーダー','ビーチクリーン','RAISE CUP','スクール','キャンペーン'];
  $('sugg').insertAdjacentHTML('beforeend',SUG.filter(w=>P.some(p=>(p.t+p.x).includes(w))).map(w=>`<button data-q="${esc(w)}">${esc(w)}</button>`).join(''));
@@ -457,38 +480,39 @@ document.querySelectorAll('.y').forEach(e=>e.textContent=new Date().getFullYear(
  const SM={'ァ':'ア','ィ':'イ','ゥ':'ウ','ェ':'エ','ォ':'オ','ャ':'ヤ','ュ':'ユ','ョ':'ヨ','ッ':'ツ','ヮ':'ワ','ヵ':'カ','ヶ':'ケ'};
  const nz=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96)).replace(/[ァィゥェォャュョッヮヵヶ]/g,c=>SM[c]).replace(/[\sー\-‐・'’.,、。!！?？「」『』（）()]/g,'');
  P.forEach(p=>{p._s=nz([p.t,p.x,p.b,p.c,EN[p.c]||'',p.by?'@'+p.by:''].join(' '))});
- const filtered=()=>{const qs=st.q.normalize('NFKC').split(/\s+/).map(nz).filter(Boolean);const L=P.filter(p=>(!st.c||p.c===st.c)&&(!st.b||p.b===st.b)&&qs.every(q=>p._s.includes(q)));return st.s==='old'?L.reverse():L};
- const sync=()=>{const u=new URLSearchParams();['c','b','q'].forEach(k=>st[k]&&u.set(k,st[k]));if(st.s!=='new')u.set('s',st.s);const qs=u.toString();history.replaceState(null,'',location.pathname+(qs?'?'+qs:''));
+ const filtered=()=>{const qs=st.q.normalize('NFKC').split(/\s+/).map(nz).filter(Boolean);const L=P.filter(p=>(!st.c||p.c===st.c)&&(!st.b||hasB(p,st.b))&&qs.every(q=>p._s.includes(q)));return st.s==='old'?L.reverse():L};
+ const sync=()=>{const u=new URLSearchParams();['c','b','q'].forEach(k=>st[k]&&u.set(k,st[k]));if(st.s!=='new')u.set('s',st.s);const qs=u.toString();const url=location.pathname+(qs?'?'+qs:'');if(url!==location.pathname+location.search)history[push?'pushState':'replaceState'](null,'',url);push=false;
   document.title=(st.b||st.c||st.q?`${[st.b,st.c,st.q&&`「${st.q}」`].filter(Boolean).join('・')}の投稿｜`:'投稿をさがす｜')+'RAISE SURF'};
  function render(){
-  const base=P.filter(p=>!st.b||p.b===st.b);
+  const base=P.filter(p=>!st.b||hasB(p,st.b));
   $('chips').innerHTML=[['','すべて',base.length],...CATS.map(([c])=>[c,c,base.filter(p=>p.c===c).length])].filter((x,i)=>i===0||x[2]).map(([v,l,n])=>`<button class="tab" data-c="${esc(v)}" aria-pressed="${st.c===v}">${esc(l)}<small>${n}</small></button>`).join('');
   $('bsel').innerHTML=`<option value="">すべてのブランド</option>`+BRANDS.map(b=>`<option value="${esc(b)}"${st.b===b?' selected':''}>${esc(b)}（${bc[b]}）</option>`).join('');
   $('sort').value=st.s;if($('q').value!==st.q)$('q').value=st.q;$('qx').hidden=!st.q;
   /* brand panel */
-  if(st.b){const ps=P.filter(p=>p.b===st.b);const cnt={};ps.forEach(p=>cnt[p.c]=(cnt[p.c]||0)+1);const lg=LOGO[st.b];
-   $('bp').innerHTML=`<div class="bp"><span class="lg">${lg?`<img src="${lg}" alt=""${lg.endsWith('.jpg')?' class="ph"':''}>`:`<span class="tx">${esc(st.b)}</span>`}</span><div><span class="k">Brand</span><h2>${esc(st.b)}</h2><div class="mix">${Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<span>${esc(c)} <b>${n}</b></span>`).join('')}</div></div><div class="side"><b>${ps.length}</b>POSTS<br>LATEST ${esc(dot(ps[0].d))}</div></div>`}else $('bp').innerHTML='';
+  if(st.b){const ps=P.filter(p=>hasB(p,st.b));const cnt={};ps.forEach(p=>cnt[p.c]=(cnt[p.c]||0)+1);const lg=LOGO[st.b];
+   $('bp').innerHTML=`<div class="bp"><span class="lg">${lg?`<img src="${lg}" alt="" style="--w:${LOGOW[st.b]||60}%">`:`<span class="tx">${esc(st.b)}</span>`}</span><div><span class="k">Brand</span><h2>${esc(st.b)}</h2><div class="mix">${Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<span>${esc(c)} <b>${n}</b></span>`).join('')}</div></div><div class="side"><b>${ps.length}</b>POSTS<br>LATEST ${esc(dot(ps[0].d))}</div></div>`}else $('bp').innerHTML='';
   list=filtered();
   const groups=[];list.slice(0,shown).forEach(p=>{const m=p.d.slice(0,7);let g=groups[groups.length-1];if(!g||g.m!==m)groups.push(g={m,ps:[]});g.ps.push(p)});
   $('out').innerHTML=groups.map(g=>{const[y,m]=g.m.split('-');const n=list.filter(p=>p.d.startsWith(g.m)).length;return `<div class="mon"><b>${y}.${m}</b><span>${n} POSTS</span></div><div class="grid">${g.ps.map(p=>card(p,'grid')).join('')}</div>`}).join('');
   const on=st.c||st.b||st.q.trim();
   $('status').innerHTML=`<b>${list.length}</b><span class="lb">POSTS</span>${st.c?`<button class="pill" data-rm="c" aria-label="${esc(st.c)}の絞り込みを外す">${esc(st.c)}</button>`:''}${st.b?`<button class="pill" data-rm="b" aria-label="${esc(st.b)}の絞り込みを外す">${esc(st.b)}</button>`:''}${st.q.trim()?`<button class="pill" data-rm="q" aria-label="キーワードを外す">「${esc(st.q.trim())}」</button>`:''}${on?'<button class="clr" id="clr">条件をクリア</button>':''}`;
   $('empty').hidden=!!list.length;$('moreBtn').hidden=list.length<=shown;sync();
-  reveal('.mon,.card');}
- const set=(o,top)=>{Object.assign(st,o);shown=PAGE;render();if(top){const y=$('fbar').getBoundingClientRect().top+scrollY-1;if(scrollY>y)scrollTo({top:y,behavior:RM?'auto':'smooth'})}};
+  if(first){reveal('.mon,.card');first=false}}
+ const set=(o,top,hist=true)=>{Object.assign(st,o);shown=PAGE;push=hist;render();if(top){const y=$('fbar').getBoundingClientRect().top+scrollY-1;if(scrollY>y)scrollTo({top:y,behavior:RM?'auto':'smooth'})}};
  document.addEventListener('click',e=>{const t=e.target.closest('[data-c],[data-rm],#clr,[data-q]');if(!t)return;
   if(t.id==='clr')return set({c:'',b:'',q:''},true);
   if(t.dataset.rm)return set({[t.dataset.rm]:''});
   if(t.dataset.q!==undefined)return set({q:t.dataset.q},true);
   if(t.dataset.c!==undefined)set({c:t.dataset.c},true)});
- let qt=0;$('q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>set({q:e.target.value}),180)});
+ let qt=0;$('q').addEventListener('input',e=>{clearTimeout(qt);const was=!st.q.trim();qt=setTimeout(()=>set({q:e.target.value},false,was),180)});
  $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('q').blur();set({q:$('q').value},true)}});
  $('qx').addEventListener('click',()=>{set({q:''});$('q').focus()});
- $('bsel').addEventListener('change',e=>set({b:e.target.value,c:''},true));
+ $('bsel').addEventListener('change',e=>{const v=e.target.value;const keep=st.c&&P.some(p=>p.c===st.c&&(!v||hasB(p,v)));set({b:v,c:keep?st.c:''},true)});
  $('sort').addEventListener('change',e=>set({s:e.target.value}));
  $('reset').addEventListener('click',()=>set({c:'',b:'',q:''}));
  $('moreBtn').addEventListener('click',()=>{shown+=PAGE;render()});
  render();
+ addEventListener('popstate',()=>{Object.assign(st,fromURL());shown=PAGE;render()});
  const fb=$('fbar');addEventListener('scroll',()=>fb.style.boxShadow=fb.getBoundingClientRect().top<=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdv'))+1?'0 6px 20px #0000000f':'',{passive:true});}
 reveal('.ah .wrap>*');
 </script>

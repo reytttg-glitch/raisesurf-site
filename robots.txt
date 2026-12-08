@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-Disallow: /raisesurf-site/preview/
 Sitemap: https://reytttg-glitch.github.io/raisesurf-site/sitemap.xml
