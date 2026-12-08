@@ -1,6 +1,8 @@
 /* shared: data, helpers, header, menu, modal, reveal */
 const CUT=new Date();CUT.setFullYear(CUT.getFullYear()-1);
-const P=JSON.parse(document.getElementById('data').textContent).filter(p=>new Date(p.d)>=CUT).sort((a,b)=>b.d.localeCompare(a.d)).map((p,i)=>({...p,i}));
+/* 投稿データ：assets/posts.js（window.RS_DATA）。読み込めなかった場合は RS_FAIL=true */
+const RS_FAIL=!Array.isArray(window.RS_DATA);
+const P=(window.RS_DATA||[]).filter(p=>new Date(p.d)>=CUT).sort((a,b)=>b.d.localeCompare(a.d)).map((p,i)=>({...p,i}));
 const LOGO={"ROCKHOPPER": "img/brand/n/rockhopper.png", "OBEY": "img/brand/n/obey.png", "POLER": "img/brand/n/poler.png", "O'NEILL": "img/brand/n/oneill.png", "4DIMENSIONS": "img/brand/n/4dimensions.png", "SPE-X": "img/brand/n/spex.png", "CHANNEL ISLANDS": "img/brand/n/channelislands.png", "FCS": "img/brand/n/fcs.png", "Db": "img/brand/n/db.png", "POST GENERAL": "img/brand/n/postgeneral.png", "FREEWATERS": "img/brand/n/freewaters.png", "SEXWAX": "img/brand/n/sexwax.png", "AGILITY": "img/brand/n/agility.png", "DECANT": "img/brand/n/decant.png", "STANCE": "img/brand/n/stance.png", "OPTIMISTIC": "img/brand/n/optimistic.png", "RAINBOW SANDALS": "img/brand/n/rainbowsandals.png", "CREATURES": "img/brand/n/creatures.png", "MEVIUS": "img/brand/n/mevius.png", "VIRTURE": "img/brand/n/virture.png", "RAISE SURFBOARDS": "img/brand/n/raiseboard.png", "RAISE WETSUITS": "img/brand/n/raiseboard.png", "RAISE ORIGINAL": "img/brand/n/raise.png"};
 /* ロゴの表示幅（%）：tools/logos.py が面積と濃さから自動計算。個別調整は tools/logos.py の SCALE で */
 const LOGOW={"ROCKHOPPER": 44.5, "OBEY": 70.5, "POLER": 49.7, "O'NEILL": 82.4, "4DIMENSIONS": 45.0, "SPE-X": 88.0, "CHANNEL ISLANDS": 42.6, "FCS": 66.9, "Db": 88.0, "POST GENERAL": 57.9, "FREEWATERS": 44.6, "SEXWAX": 43.6, "AGILITY": 74.5, "DECANT": 88.0, "STANCE": 38.7, "OPTIMISTIC": 88.0, "RAINBOW SANDALS": 62.6, "CREATURES": 48.9, "MEVIUS": 88.0, "VIRTURE": 68.6, "RAISE SURFBOARDS": 39.2, "RAISE WETSUITS": 39.2, "RAISE ORIGINAL": 48.0};
@@ -51,7 +53,7 @@ const SCHED=P.find(p=>/営業スケジュール/.test(p.t));
 {const hd=$('hd'),solidAfter=hd.dataset.solid?0:1;if(!solidAfter)hd.classList.add('solid');let ly=scrollY,tk=0;const hero=document.querySelector('[data-hero]');const abar=$('abar');
  const v=$('visitBtn');if(v){const s=shopNow();v.classList.toggle('closed',!s.open);v.querySelector('span').textContent=s.open?'営業中・来店':'来店・アクセス'}
  const upd=()=>{tk=0;const y=scrollY,H=hd.offsetHeight;const past=hero?hero.getBoundingClientRect().bottom<H:y>8;
-  if(solidAfter)hd.classList.toggle('solid',past);
+  if(solidAfter)hd.classList.toggle('solid',past);hd.classList.toggle('compact',y>40);
   const menuOpen=$('menu').classList.contains('open');
   if(y>ly+4&&y>innerHeight*.9&&!menuOpen)hd.classList.add('hide');else if(y<ly-4||y<innerHeight*.5)hd.classList.remove('hide');
   document.documentElement.style.setProperty('--hdv',hd.classList.contains('hide')?'0px':H+'px');ly=y;
@@ -101,3 +103,6 @@ document.querySelectorAll('.y').forEach(e=>e.textContent=new Date().getFullYear(
  const up=()=>t.classList.toggle('show',scrollY>innerHeight*1.6);addEventListener('scroll',up,{passive:true});up();}
 /* メニュー：Tabキーのフォーカスをメニュー内に閉じ込める */
 {const m=$('menu');m.addEventListener('keydown',e=>{if(e.key!=='Tab'||!m.classList.contains('open'))return;const f=[...m.querySelectorAll('a,button')];const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});}
+
+/* パララックス（控えめ）：data-par を付けた画像を、スクロールに合わせて少しだけ動かす */
+if(!RM&&matchMedia('(min-width:761px)').matches){const els=[...document.querySelectorAll('[data-par]')];if(els.length){let tk=0;const run=()=>{tk=0;const h=innerHeight;els.forEach(el=>{const r=el.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>h)return;const k=((r.top+r.height/2)-h/2)/h;el.style.transform=`translate3d(0,${(k*-(+el.dataset.par||40)).toFixed(1)}px,0) scale(1.08)`})};addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(run)},{passive:true});run()}}
