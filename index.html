@@ -26,598 +26,33 @@
 <meta property="og:image:alt" content="RAISE SURF チームライダーのライディング">
 <link rel="preload" as="image" href="img/r_mitsu.webp" type="image/webp" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportingGoodsStore","name":"RAISE SURF","url":"https://reytttg-glitch.github.io/raisesurf-site/","image":"https://reytttg-glitch.github.io/raisesurf-site/img/about.jpg","logo":"https://reytttg-glitch.github.io/raisesurf-site/img/logo.jpg","description":"千葉・蘇我のサーフショップ。京葉線 蘇我駅から徒歩5分。","address":{"@type":"PostalAddress","addressLocality":"千葉市","addressRegion":"千葉県","addressCountry":"JP"},"hasMap":"https://maps.app.goo.gl/u7Rg5p1ma2siDhhj6","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"12:00","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Sunday","PublicHolidays"],"opens":"15:00","closes":"20:00"}],"sameAs":["https://www.instagram.com/raisesurf/"]}</script>
-<style>
-/* RAISE SURF — brand site
-   VOICE  : 千葉・蘇我のローカルショップ × サーフカルチャー誌。写真が主役、文字は誌面のように組む
-   COLOUR : 墨黒 #0b0b0b / 紙白 #f6f4ef / ロゴ赤 #d71920
-   TYPE   : Anton（見出し）/ Instrument Serif Italic（英文のアクセント）/ Noto Sans JP（本文・palt）/ DM Mono（メタ情報） */
-:root{color-scheme:light;
---paper:#f6f4ef;--paper2:#ebe7dd;--ink:#0b0b0b;--ink2:#161616;--sub:#57554f;--mute:#6c6961;--line:#d6d1c6;--red:#d71920;--red2:#b3121a;
---hd:72px;--hdv:72px;--gut:clamp(18px,4vw,64px);--ease:cubic-bezier(.22,.7,.2,1);--ease2:cubic-bezier(.7,0,.2,1);
---disp:Anton,"Anton",Impact,sans-serif;--serif:"Instrument Serif",Georgia,serif;--mono:"DM Mono",ui-monospace,Menlo,Consolas,monospace;
---jp:"Noto Sans JP","Noto Sans CJK JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif}
-@view-transition{navigation:auto}
-::view-transition-old(root){animation:vt-out .35s var(--ease2) both}
-::view-transition-new(root){animation:vt-in .55s var(--ease) both}
-@keyframes vt-out{to{opacity:0;transform:translateY(-12px)}}
-@keyframes vt-in{from{opacity:0;transform:translateY(16px)}}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdv) + 8px);-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.85 var(--jp);font-feature-settings:"palt";letter-spacing:.02em;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
-a{color:inherit}img{display:block;max-width:100%;height:auto}picture{display:contents}button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--red);outline-offset:3px}
-.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip{position:fixed;left:12px;top:-60px;z-index:200;background:var(--red);color:#fff;padding:12px 18px;font-weight:700;text-decoration:none;transition:top .2s}
-.skip:focus{top:12px}
-.wrap{max-width:1440px;margin:0 auto;padding:0 var(--gut)}
-@media(min-width:1760px){.wrap{max-width:1600px}}
-/* ページ間の移動：対応ブラウザでは画面がなめらかに切り替わる */
-@view-transition{navigation:auto}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.32s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
-@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
-.totop{position:fixed;right:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);z-index:55;width:48px;height:48px;display:grid;place-items:center;background:var(--ink);color:#fff;text-decoration:none;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .3s,transform .3s,visibility 0s .3s,background .2s}
-.totop.show{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .3s,background .2s}
-.totop:hover{background:var(--red)}.totop svg{width:20px;height:20px}
-.totop:focus-visible{outline:2px solid var(--red);outline-offset:3px}
-@media(max-width:760px){.totop{bottom:calc(76px + env(safe-area-inset-bottom));width:44px;height:44px}}
-.it{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0;text-transform:none}
-.mono{font-family:var(--mono);letter-spacing:.04em}
-.k{display:inline-flex;align-items:center;gap:12px;font:400 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
-.k::before{content:"";width:22px;height:2px;background:currentColor}
-.dark .k,.k.w{color:#fff}.dark .k::before{background:var(--red)}
-
-/* ---------- section head ---------- */
-.sh{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:20px 48px;margin-bottom:clamp(36px,5vw,72px)}
-.sh h2{margin:18px 0 0;font:400 clamp(52px,8.4vw,136px)/.84 var(--disp);letter-spacing:-.005em;text-transform:uppercase}
-.sh h2 .it{font-size:.62em;letter-spacing:-.01em;margin-left:.08em;color:var(--red)}
-.sh .ja{display:block;margin-top:18px;font-size:clamp(14px,1.2vw,16px);font-weight:700;letter-spacing:.1em}
-.sh .aside{max-width:25em;font-size:14px;line-height:1.9;color:var(--sub);text-wrap:pretty;word-break:auto-phrase}
-.dark .sh .aside{color:#a9a59c}
-@media(max-width:760px){.sh h2 .it{display:block;margin:.3em 0 0;font-size:.5em}.sh{grid-template-columns:1fr;gap:16px;margin-bottom:32px}.sh h2{margin-top:14px}.sh .ja{margin-top:12px}.sh .aside{font-size:13.5px}}
-
-/* ---------- buttons / links ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 28px;background:var(--red);color:#fff;font:700 15px/1.2 var(--jp);letter-spacing:.08em;text-decoration:none;border:0;cursor:pointer;position:relative;overflow:hidden;isolation:isolate;transition:color .35s var(--ease)}
-.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
-.btn:hover::before{transform:scaleX(1);transform-origin:left}
-.btn.ink{background:var(--ink)}.btn.ink::before{background:var(--red)}
-.btn.ghost{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}.btn.ghost::before{background:currentColor}
-.btn.ghost:hover{color:var(--ink)}.dark .btn.ghost:hover,.on-dark .btn.ghost:hover{color:var(--ink)}
-.btn.ghost.dk{color:var(--ink)}.btn.ghost.dk:hover{color:var(--paper)}
-.btn svg{width:18px;height:18px;flex:none}
-.arw{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:14px;font:400 15px/1 var(--disp);letter-spacing:.14em;text-transform:uppercase;padding:14px 0;border-bottom:2px solid currentColor;white-space:nowrap;text-decoration:none}
-.arw svg{width:18px;height:18px;transition:transform .45s var(--ease)}
-.arw:hover svg{transform:translateX(6px)}
-.arw:hover{color:var(--red)}
-
-/* ---------- header ---------- */
-.hd{position:fixed;inset:0 0 auto;z-index:60;height:var(--hd);color:#fff;transition:transform .5s var(--ease),background .4s,color .4s}
-.hd::before{content:"";position:absolute;inset:0;background:linear-gradient(#000000a0,#0000);opacity:1;transition:opacity .4s;pointer-events:none}
-.hd.solid{background:var(--ink)}.hd.solid::before{opacity:0}
-.hd.hide{transform:translateY(-100%)}
-.hd.light{color:var(--ink);background:var(--paper);box-shadow:0 1px 0 var(--line)}.hd.light::before{opacity:0}
-.hd .in{position:relative;height:100%;display:flex;align-items:center;gap:20px;padding:0 var(--gut)}
-.logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
-.logo img{width:40px;height:40px;background:#fff;object-fit:cover}
-.logo span{font:400 24px/1 var(--disp);letter-spacing:.03em}
-.nav{display:flex;gap:clamp(18px,2.2vw,36px);margin:0 auto}
-.nav a{font:400 15px/1 var(--disp);letter-spacing:.12em;text-decoration:none;padding:12px 0;position:relative;text-transform:uppercase}
-.nav a::after{content:"";position:absolute;left:0;right:0;bottom:5px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
-.nav a:hover::after,.nav a.on::after,.nav a[aria-current=page]::after{transform:scaleX(1);transform-origin:left}
-.tools{display:flex;align-items:center;gap:4px;flex:none;margin-left:auto}
-@media(min-width:1181px){.nav+.tools{margin-left:0}}
-.ic{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;transition:color .2s}
-.ic svg{width:22px;height:22px}.ic:hover{color:var(--red)}
-.visit{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px;margin-left:10px;background:var(--red);color:#fff;text-decoration:none;font:700 14px/1 var(--jp);letter-spacing:.08em;transition:background .25s}
-.visit:hover{background:var(--red2)}
-.visit i{width:7px;height:7px;border-radius:50%;background:#fff;flex:none}
-.visit.closed i{background:transparent;box-shadow:inset 0 0 0 1.5px #fff}
-.burger{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;flex:none;margin-right:-8px}
-.burger i{display:block;width:26px;height:2px;background:currentColor;position:relative}
-.burger i::before,.burger i::after{content:"";position:absolute;left:0;height:2px;background:currentColor}
-.burger i::before{top:-8px;width:26px}.burger i::after{top:8px;width:16px;transition:width .3s var(--ease)}
-.burger:hover i::after{width:26px}
-@media(max-width:1180px){.nav{display:none}}
-@media(max-width:760px){:root{--hd:60px;--hdv:60px}.logo span{font-size:20px}.logo img{width:34px;height:34px}.visit,.tools .ig{display:none}}
-
-/* menu */
-.menu{position:fixed;inset:0;z-index:90;background:var(--ink);color:#fff;display:grid;grid-template-rows:var(--hd) 1fr auto;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .7s var(--ease2),visibility 0s .7s;overscroll-behavior:contain}
-.menu.open{visibility:visible;clip-path:inset(0);transition:clip-path .7s var(--ease2)}
-.menu .top{display:flex;align-items:center;justify-content:space-between;padding:0 var(--gut)}
-.menu .x{all:unset;cursor:pointer;width:48px;height:48px;display:grid;place-items:center;margin-right:-10px}
-.menu .x svg{width:26px;height:26px}
-.menu nav{overflow:auto;padding:clamp(16px,3vh,40px) var(--gut);display:grid;align-content:start}
-.menu nav a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:baseline;gap:12px;text-decoration:none;padding:clamp(6px,1.1vh,12px) 0;border-bottom:1px solid #ffffff1c}
-.menu nav a small{font:400 12px/1 var(--mono);color:#77746d}
-.menu nav a b{font:400 clamp(40px,7.4vw,92px)/1 var(--disp);letter-spacing:.005em;text-transform:uppercase;transition:color .25s,transform .45s var(--ease)}
-.menu nav a span{font-size:13px;color:#a9a59c;font-weight:700;letter-spacing:.08em;text-align:right}
-.menu nav a:hover b{color:var(--red);transform:translateX(8px)}
-.menu .mf{padding:20px var(--gut) calc(22px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;font-size:13px;color:#a9a59c;border-top:1px solid #ffffff1c}
-.menu .mf a{color:#fff;text-decoration:none;font:400 13px/1.8 var(--mono);letter-spacing:.1em}
-@media(max-width:600px){.menu nav a{grid-template-columns:32px minmax(0,1fr)}.menu nav a span{grid-column:2;text-align:left;margin-top:-4px}}
-@media(prefers-reduced-motion:no-preference){.menu nav a{transform:translateY(24px);opacity:0;transition:transform .8s var(--ease),opacity .8s}.menu.open nav a{transform:none;opacity:1}
- .menu.open nav a:nth-child(1){transition-delay:.18s}.menu.open nav a:nth-child(2){transition-delay:.22s}.menu.open nav a:nth-child(3){transition-delay:.26s}.menu.open nav a:nth-child(4){transition-delay:.3s}.menu.open nav a:nth-child(5){transition-delay:.34s}.menu.open nav a:nth-child(6){transition-delay:.38s}.menu.open nav a:nth-child(7){transition-delay:.42s}.menu.open nav a:nth-child(8){transition-delay:.46s}.menu.open nav a:nth-child(9){transition-delay:.5s}}
-@media(prefers-reduced-motion:reduce){.menu{clip-path:none;opacity:0;transition:opacity .2s,visibility 0s .2s}.menu.open{opacity:1;transition:opacity .2s}}
-
-/* ---------- shared post bits ---------- */
-.meta{display:flex;flex-wrap:wrap;gap:2px 14px;font:400 11.5px/1.5 var(--mono);letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
-.meta b{font-weight:400;color:var(--red)}
-.dark .meta{color:#8f8b82}
-.frame{position:relative;display:block;overflow:hidden;background:#e4dfd4}
-.dark .frame{background:#1d1d1d}
-.frame img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease),opacity .6s}
-.frame img.fit{object-fit:contain;background:#efebe3}
-.dark .frame img.fit{background:#141414}
-img.ld{opacity:0}
-.hov:hover .frame img{transform:scale(1.04)}
-.flag{position:absolute;left:0;top:0;z-index:2;background:var(--red);color:#fff;font:400 10.5px/1 var(--mono);letter-spacing:.14em;padding:7px 9px}
-.flag.v{background:#0b0b0bcc}
-.flag.end{background:#f6f4ef;color:var(--ink)}
-#dMeta .per{color:var(--sub)}#dMeta .per.on{color:var(--red)}
-
-/* card (archive + rails) */
-.card{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:12px}
-.card .frame{aspect-ratio:4/5}
-.card h3{margin:0;font-size:15px;line-height:1.6;letter-spacing:.03em;font-weight:700;line-break:strict;word-break:auto-phrase;text-wrap:pretty;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;transition:color .25s}
-.card:hover h3{color:var(--red)}
-.card:focus-visible .frame{outline:2px solid var(--red);outline-offset:3px}
-@media(max-width:700px){.card h3{font-size:14px}.card{gap:10px}}
-
-/* ---------- modal ---------- */
-dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;color:var(--ink);overflow:hidden}
-dialog::backdrop{background:#000000e0}
-.mw{position:fixed;inset:0;display:grid;place-items:center;padding:24px}
-.md{position:relative;width:min(1180px,100%);height:min(720px,calc(100svh - 48px));display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);background:var(--paper)}
-.mimg{position:relative;background:#0b0b0b}
-.mimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.mt{padding:56px 40px 32px;overflow:auto;display:flex;flex-direction:column;gap:16px;overscroll-behavior:contain}
-.mt h3{margin:0;font-size:clamp(21px,2vw,28px);line-height:1.45;font-weight:900;word-break:auto-phrase;text-wrap:balance}
-.mt .x{white-space:pre-wrap;font-size:14.5px;line-height:2;color:#2c2b28;padding-top:18px;border-top:1px solid var(--line)}
-.mt .acts{margin-top:auto;padding-top:14px;display:flex;flex-wrap:wrap;gap:10px}
-.mt .acts .btn{flex:1 1 auto}
-.chip{all:unset;cursor:pointer;font:700 13px/1.4 var(--jp);color:var(--red);border-bottom:1.5px solid var(--red);padding-bottom:2px;text-decoration:none}
-.mb{position:absolute;z-index:5;width:52px;height:52px;border:0;background:var(--paper);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
-.mb:hover{background:var(--ink);color:var(--paper)}
-.mb[hidden]{display:none}.mb svg{width:20px;height:20px}
-.mx{right:0;top:0}.mp{left:0;top:50%;margin-top:-26px}.mn{right:0;top:50%;margin-top:-26px}
-.mcount{position:absolute;left:16px;bottom:14px;z-index:4;color:#fff;font:400 12px/1 var(--mono);letter-spacing:.1em;text-shadow:0 1px 6px #000}
-@media(max-width:760px){.mw{padding:0;place-items:end stretch}.md{grid-template-columns:1fr;height:auto;max-height:94svh;overflow:auto}.mimg{aspect-ratio:1}.mt{padding:24px var(--gut) calc(28px + env(safe-area-inset-bottom))}.mp,.mn{top:calc(50vw - 26px);margin-top:0}}
-@media(prefers-reduced-motion:no-preference){dialog[open] .md{animation:pop .5s var(--ease)}@keyframes pop{from{opacity:0;transform:translateY(28px)}}}
-
-/* ---------- footer ---------- */
-.ft{background:var(--ink);color:#a9a59c;padding:clamp(64px,8vw,112px) 0 calc(28px + env(safe-area-inset-bottom));overflow:hidden}
-.fcols{display:grid;grid-template-columns:1.5fr repeat(3,minmax(0,1fr));gap:40px}
-@media(max-width:760px){.fcols{grid-template-columns:1fr 1fr;gap:32px 20px}.fcols>div:first-child{grid-column:span 2}}
-.fcols h4{margin:0 0 16px;font:400 12px/1 var(--mono);letter-spacing:.16em;color:#fff;text-transform:uppercase}
-.fcols a{display:block;text-decoration:none;font-size:14px;padding:6px 0;transition:color .2s}
-.fcols a:hover{color:#fff}
-.fcols .lg{display:flex;align-items:center;gap:12px;color:#fff;font:400 24px/1 var(--disp);letter-spacing:.04em}
-.fcols .lg img{width:44px;height:44px;background:#fff}
-.fcols p{font-size:13.5px;margin:18px 0 0;line-height:1.9}
-.ft .word{margin:clamp(56px,7vw,96px) 0 0;font:400 min(calc((100vw - 2 * var(--gut)) / 4.3),330px)/.78 var(--disp);color:#1b1b1b;white-space:nowrap;letter-spacing:-.01em;user-select:none}
-.fbot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 24px;margin-top:28px;padding-top:20px;border-top:1px solid #ffffff1c;font-size:12px;line-height:1.8}
-
-/* mobile action bar */
-.abar{position:fixed;left:0;right:0;bottom:0;z-index:55;display:none;grid-template-columns:repeat(3,1fr);background:var(--ink);color:#fff;padding-bottom:env(safe-area-inset-bottom);border-top:1px solid #ffffff1f;transform:translateY(110%);transition:transform .5s var(--ease)}
-.abar.show{transform:none}
-.abar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:58px;text-decoration:none;font:700 11px/1 var(--jp);letter-spacing:.06em}
-.abar a+a{border-left:1px solid #ffffff1f}
-.abar a.r{background:var(--red)}
-.abar svg{width:20px;height:20px}
-@media(max-width:760px){.abar{display:grid}body.has-abar .ft{padding-bottom:calc(86px + env(safe-area-inset-bottom))}}
-
-/* ---------- reveal ---------- */
-@media(prefers-reduced-motion:no-preference){
- .rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
- .rv.in{opacity:1;transform:none}
- .rv .frame img,.rv.frame img{transform:scale(1.08)}
- .rv.in .frame img,.rv.in.frame img{transform:scale(1)}
- .rv.in.hov:hover .frame img,.rv.in .hov:hover .frame img{transform:scale(1.04)}
- .wipe{clip-path:inset(0 0 100% 0);transition:clip-path 1.3s var(--ease2)}
- .wipe.in{clip-path:inset(0)}
- .lines>*{display:block;overflow:hidden}
- .lines>*>span{display:block;transform:translateY(105%);transition:transform 1.1s var(--ease)}
- .lines.in>*>span{transform:none}
- .lines.in>*:nth-child(2)>span{transition-delay:.08s}.lines.in>*:nth-child(3)>span{transition-delay:.16s}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-
-/* ================= HERO (film) ================= */
-.hero{position:relative;height:100svh;min-height:640px;max-height:1100px;background:#000;color:#fff;overflow:hidden}
-.film{position:absolute;inset:0}
-.shot{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.4s var(--ease),visibility 0s 1.4s}
-.shot.on{opacity:1;visibility:visible;transition:opacity 1.4s var(--ease)}
-.shot img{width:100%;height:100%;object-fit:cover;transform-origin:var(--o,50% 50%)}
-.film::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#000000a6 0%,#0000 26%,#0000 48%,#000000d9 100%),linear-gradient(90deg,#00000059,#0000 55%)}
-.grain{position:absolute;inset:-50%;z-index:1;pointer-events:none;opacity:.13;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.hin{position:absolute;inset:0;z-index:2;display:grid;grid-template-rows:1fr auto;padding:calc(var(--hd) + 20px) var(--gut) clamp(24px,3vw,44px)}
-.hmeta{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;font:400 12px/1.7 var(--mono);letter-spacing:.12em;text-transform:uppercase}
-.hmeta .rec{display:inline-flex;align-items:center;gap:10px}
-.hmeta .rec i{width:8px;height:8px;border-radius:50%;background:var(--red)}
-.hmeta .r{text-align:right}
-.hbot{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px 48px}
-.mast{margin:0;font:400 clamp(96px,13.6vw,228px)/.8 var(--disp);letter-spacing:-.012em;text-transform:uppercase;white-space:nowrap}
-.mast .w{display:inline-block;overflow:hidden;vertical-align:top;padding-top:.04em}
-.mast .w>span{display:inline-block}
-.mast .r{color:var(--red)}
-.hsub{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 22px;margin:clamp(16px,1.6vw,26px) 0 0}
-.hsub .it{font-size:clamp(24px,2.3vw,36px);line-height:1}
-.hsub b{font-size:clamp(14px,1.15vw,17px);font-weight:700;letter-spacing:.18em}
-.hq{display:flex;flex-wrap:wrap;gap:10px clamp(20px,2.4vw,40px);margin-top:clamp(18px,2vw,30px)}
-.hq a{display:inline-flex;align-items:baseline;gap:10px;padding:10px 0 8px;font-size:14px;font-weight:700;letter-spacing:.08em;text-decoration:none;color:#fff;border-bottom:1px solid #ffffff66;transition:border-color .25s,color .25s}
-.hq small{font:400 10.5px/1 var(--mono);letter-spacing:.12em;color:#ff5a5f}
-.hq a:hover{border-color:#fff}.hq a:hover small{color:#fff}
-.hside{display:grid;gap:18px;justify-items:end;padding-bottom:8px}
-.cred{text-align:right;text-decoration:none;display:block}
-.cred small{display:block;font:400 11px/1 var(--mono);letter-spacing:.16em;opacity:.8}
-.cred b{display:block;margin-top:10px;font:400 clamp(30px,2.6vw,44px)/.9 var(--disp);letter-spacing:.02em;transition:color .25s}
-.cred span{display:block;margin-top:8px;font:400 12.5px/1 var(--mono);opacity:.85}
-.cred:hover b{color:var(--red)}
-.reel{display:flex;gap:8px;align-items:center}
-.reel button{all:unset;cursor:pointer;width:54px;height:44px;display:flex;flex-direction:column;justify-content:center;gap:7px}
-.reel button i{display:block;height:2px;background:#ffffff4d;position:relative;overflow:hidden}
-.reel button i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
-.reel button.done i::after{transform:scaleX(1)}
-.reel button.on i::after{animation:fill var(--dur,7s) linear forwards}
-.paused .reel button.on i::after{animation-play-state:paused}
-.reel button small{font:400 10px/1 var(--mono);letter-spacing:.12em;opacity:.55;transition:opacity .2s}
-.reel button.on small,.reel button:hover small{opacity:1}
-.reel button:focus-visible{outline:2px solid var(--red);outline-offset:4px}
-.reel .pp{all:unset;cursor:pointer;width:36px;height:36px;display:grid;place-items:center;margin-left:6px;border:1px solid #ffffff59}
-.reel .pp svg{width:14px;height:14px}.reel .pp .pl{display:none}.paused .reel .pp .pl{display:block}.paused .reel .pp .pa{display:none}
-@keyframes fill{to{transform:scaleX(1)}}
-.cue{position:absolute;left:50%;bottom:22px;z-index:3;transform:translateX(-50%);display:grid;justify-items:center;gap:10px;font:400 10px/1 var(--mono);letter-spacing:.24em;text-decoration:none;color:#fff;opacity:.8}
-.cue i{width:1px;height:44px;background:#ffffff40;position:relative;overflow:hidden}
-.cue i::after{content:"";position:absolute;left:0;right:0;top:0;height:40%;background:#fff;animation:cue 2.2s var(--ease) infinite}
-@keyframes cue{from{transform:translateY(-100%)}to{transform:translateY(260%)}}
-@media(prefers-reduced-motion:no-preference){
- .shot.on img{animation:kb 9s linear both}
- @keyframes kb{from{transform:scale(1.12) translate3d(var(--kx,0),0,0)}to{transform:scale(1.02)}}
- .mast .w>span{animation:rise 1.3s var(--ease) both .15s}.mast .w+.w>span{animation-delay:.27s}
- @keyframes rise{from{transform:translateY(102%)}}
- .hmeta,.hsub,.hside,.hq{animation:fadeup 1.2s var(--ease) both .6s}
- @keyframes fadeup{from{opacity:0;transform:translateY(14px)}}
-}
-@media(max-width:1000px){.hbot{grid-template-columns:1fr}.hside{justify-items:stretch;grid-template-columns:1fr auto;align-items:end}.cred{text-align:left}.cue{display:none}}
-@media(max-width:760px){
- .hero{height:auto;min-height:0;max-height:none;display:flex;flex-direction:column;padding-top:var(--hd)}
- .film{position:relative;inset:auto;height:min(64svh,560px);overflow:hidden}
- .film::after{background:linear-gradient(180deg,#0000 60%,#00000080)}
- .hin{position:relative;inset:auto;padding:22px var(--gut) 30px;grid-template-rows:auto;gap:22px}
- .hmeta{position:absolute;left:var(--gut);right:var(--gut);top:calc(-1 * min(64svh,560px) + 14px);font-size:10.5px;color:#fff}
- .hmeta .r{display:none}
- .mast{font-size:clamp(78px,27vw,170px);line-height:.82;white-space:normal}
- .mast .w{display:block}
- .hsub{margin-top:16px;gap:4px 14px}.hsub .it{font-size:24px}.hsub b{font-size:13px;letter-spacing:.14em}
- .hq{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin-top:18px}.hq a{font-size:13px;padding:12px 0 9px;letter-spacing:.04em}
- .hside{grid-template-columns:1fr;gap:18px;padding:0}
- .cred b{font-size:30px}
- .reel{justify-content:space-between}.reel button{flex:1;width:auto}
-}
-/* ================= TICKER ================= */
-.tick{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;border-block:1px solid #0000001a}
-.tick .row{display:inline-flex;animation:mq 38s linear infinite}
-.tick span{display:inline-flex;align-items:center;gap:22px;padding:15px 22px 13px;font:400 15px/1 var(--disp);letter-spacing:.12em;text-transform:uppercase}
-.tick span::after{content:"";width:9px;height:9px;background:#fff;transform:rotate(45deg);margin-left:22px}
-.tick:hover .row{animation-play-state:paused}
-@keyframes mq{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.tick .row{animation:none}}
-/* ================= sections ================= */
-.sec{padding:clamp(80px,11vw,176px) 0;position:relative}
-.dark{background:var(--ink);color:#fff;--mute:#a19d95}
-.tone{background:var(--paper2)}
-.white{background:#fff}
-/* NOW ON */
-.camp{background:var(--ink);color:#fff;padding:clamp(56px,7vw,104px) 0}
-.camp .sh h2{font-size:clamp(44px,6vw,96px)}
-.crow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(300px,1fr);gap:clamp(16px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1 * var(--gut));padding:0 var(--gut);scroll-padding-left:var(--gut)}
-.crow::-webkit-scrollbar{display:none}
-.cp{all:unset;cursor:pointer;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#161616;min-height:100%}
-.cp .frame{aspect-ratio:4/5}
-.cp .tx{padding:clamp(18px,2vw,28px);display:flex;flex-direction:column;gap:14px}
-.cp .br{font:400 12px/1 var(--mono);letter-spacing:.14em;color:#a9a59c}
-.cp h3{margin:0;font-size:clamp(17px,1.5vw,22px);line-height:1.5;font-weight:900;word-break:auto-phrase;text-wrap:pretty}
-.cp .until{margin-top:auto;display:flex;gap:22px;padding-top:16px;border-top:1px solid #ffffff33}
-.cp .until small{display:block;font:400 10px/1 var(--mono);letter-spacing:.16em;color:#a9a59c}
-.cp .until b{display:block;margin-top:8px;font:400 clamp(34px,3.2vw,52px)/.85 var(--disp)}
-.cp .until .left b{color:var(--red)}
-.cp:hover h3{color:var(--red)}
-.cp:focus-visible{outline:2px solid #fff;outline-offset:4px}
-@media(max-width:760px){.crow{grid-auto-columns:86%}.cp{grid-template-columns:1fr}.cp .frame{aspect-ratio:16/10}}
-/* ================= LATEST (editorial) ================= */
-.ed{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 clamp(20px,2.6vw,44px);align-items:start}
-.cover{all:unset;cursor:pointer;grid-column:1/8;display:block;position:relative}
-.cover .frame{aspect-ratio:4/5}
-.cover .no{position:absolute;right:clamp(14px,1.6vw,24px);top:clamp(6px,1vw,14px);z-index:2;font:400 clamp(96px,10vw,168px)/1 var(--disp);color:transparent;-webkit-text-stroke:1.5px #fff;pointer-events:none;text-shadow:0 0 40px #0004}
-.cover .cap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;margin-top:24px;align-items:start}
-.cover .lbl{writing-mode:vertical-rl;font:400 11px/1 var(--mono);letter-spacing:.22em;color:var(--red);text-transform:uppercase;padding-top:4px}
-.cover h3{margin:10px 0 0;font-size:clamp(26px,2.8vw,44px);line-height:1.35;font-weight:900;letter-spacing:.02em;word-break:auto-phrase;text-wrap:balance;transition:color .3s}
-.cover p{margin:14px 0 0;font-size:15px;line-height:1.95;color:var(--sub);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:38em}
-.cover .rd{display:inline-flex;margin-top:18px;font:400 13px/1 var(--disp);letter-spacing:.16em;border-bottom:2px solid currentColor;padding-bottom:6px}
-.cover:hover h3{color:var(--red)}
-.cover:focus-visible .frame{outline:2px solid var(--red);outline-offset:4px}
-.toc{grid-column:8/13;position:sticky;top:calc(var(--hdv) + 24px)}
-.toc>h4{margin:0;padding-bottom:14px;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;align-items:baseline;font:400 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase}
-.toc>h4 .it{font-size:22px;letter-spacing:0}
-.ti{all:unset;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr) clamp(88px,8vw,124px);gap:16px;padding:20px 0;border-bottom:1px solid var(--line);width:100%;box-sizing:border-box;align-items:start}
-.ti .n{font:400 30px/1 var(--disp);color:var(--red)}
-.ti h3{margin:8px 0 0;font-size:clamp(15px,1.2vw,17.5px);line-height:1.6;font-weight:700;word-break:auto-phrase;text-wrap:pretty;transition:color .25s}
-.ti .frame{aspect-ratio:1}
-.ti:hover h3{color:var(--red)}
-.ti:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.toc .arw{margin-top:28px}
-.more{margin-top:clamp(64px,8vw,120px)}
-.more-h{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:24px;padding-top:18px;border-top:1px solid var(--ink)}
-.more-h h4{margin:0;font:400 clamp(24px,2.4vw,34px)/1 var(--disp);letter-spacing:.02em;text-transform:uppercase}
-.more-h h4 .it{color:var(--red);font-size:1.05em}
-.ctl{display:flex;gap:8px}
-.ctl button{all:unset;cursor:pointer;width:48px;height:48px;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px currentColor;transition:background .2s,color .2s}
-.ctl button:hover{background:var(--ink);color:var(--paper)}
-.dark .ctl button:hover{background:#fff;color:var(--ink)}
-.ctl svg{width:18px;height:18px}
-.rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3 * clamp(14px,1.8vw,28px)) / 4.3);gap:clamp(14px,1.8vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1 * var(--gut));padding:0 var(--gut) 6px;scroll-padding-left:var(--gut);overscroll-behavior-x:contain}
-.rail::-webkit-scrollbar{display:none}
-.rail>*{scroll-snap-align:start}
-.prog{height:2px;background:var(--line);margin-top:22px;position:relative;overflow:hidden}
-.prog i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);width:30%;transition:transform .15s linear}
-.dark .prog{background:#ffffff26}.dark .prog i{background:#fff}
-@media(max-width:1000px){.cover{grid-column:1/-1}.toc{grid-column:1/-1;position:static;margin-top:48px}.rail{grid-auto-columns:40%}}
-@media(max-width:700px){.cover .cap{grid-template-columns:1fr}.cover .lbl{writing-mode:horizontal-tb;padding:0}.cover h3{font-size:24px;margin-top:6px}.cover p{font-size:14px;-webkit-line-clamp:2}.cover .frame{aspect-ratio:1}.cover .no{font-size:88px}.ti{grid-template-columns:34px minmax(0,1fr) 84px;gap:12px;padding:16px 0}.ti .n{font-size:24px}.ti h3{font-size:14.5px;margin-top:6px}.rail{grid-auto-columns:64%}.more-h .ctl{display:none}}
-/* ================= STORY ================= */
-.story{background:var(--paper2)}
-.st-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,104px);align-items:end;margin-bottom:clamp(48px,6vw,96px)}
-.st-head h2{margin:22px 0 0;font-size:clamp(34px,4.4vw,72px);line-height:1.25;font-weight:900;letter-spacing:.02em}
-.st-head h2>span{display:block;white-space:nowrap}.st-head h2>.it{white-space:normal}
-.st-head h2 .it{display:block;font-size:.55em;color:var(--red);margin-top:18px;line-height:1.1}
-.st-head p{margin:0;font-size:15.5px;line-height:2.1;color:#34332f;word-break:auto-phrase;text-wrap:pretty}
-.mos{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto auto;gap:clamp(12px,1.6vw,24px)}
-.mos figure{margin:0}
-.mos figcaption{margin-top:10px;font:400 11.5px/1.6 var(--mono);letter-spacing:.06em;color:var(--sub)}
-.mos .a{grid-column:1/7;grid-row:1/3}.mos .a .frame{aspect-ratio:3/4}
-.mos .b{grid-column:7/13;align-self:start}.mos .b .frame{aspect-ratio:16/10}
-.mos .b .frame img{object-position:50% 40%}
-.mos .c{grid-column:7/10}.mos .c .frame{aspect-ratio:3/4}
-.mos .d{grid-column:10/13}.mos .d .frame{aspect-ratio:3/4}
-.chap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(56px,7vw,112px);border-top:2px solid var(--ink)}
-.chap li{list-style:none;padding:26px clamp(14px,1.8vw,28px) 6px;border-left:1px solid var(--line)}
-.chap li:first-child{border-left:0;padding-left:0}
-.chap small{font:400 12px/1 var(--mono);color:var(--red);letter-spacing:.14em}
-.chap b{display:block;margin-top:14px;font:400 clamp(24px,2.2vw,34px)/1 var(--disp);letter-spacing:.03em;text-transform:uppercase}
-.chap p{margin:14px 0 0;font-size:14px;line-height:1.95;color:var(--sub);word-break:auto-phrase;text-wrap:pretty}
-.chap a{color:var(--ink);font-weight:700;overflow-wrap:anywhere}
-.chapw{padding:0;margin:0}
-@media(max-width:900px){.st-head{grid-template-columns:1fr;gap:24px}.mos .a{grid-column:1/-1;grid-row:auto}.mos .a .frame{aspect-ratio:4/5}.mos .b{grid-column:1/-1}.mos .c{grid-column:1/7}.mos .d{grid-column:7/13}.chap{grid-template-columns:1fr 1fr}.chap li:nth-child(3){border-left:0;padding-left:0}.chap li{padding-bottom:22px}.chap li:nth-child(n+3){border-top:1px solid var(--line)}}
-@media(max-width:520px){.mos .c .frame,.mos .d .frame{aspect-ratio:1}.mos figcaption{font-size:11px}.chap li{padding:18px 12px 14px}.chap li:nth-child(odd){padding-left:0;border-left:0}.chap b{font-size:22px;margin-top:10px}.chap p{font-size:12.5px;line-height:1.8}.evl li:nth-child(n+4){display:none}.cu .i2 .frame{aspect-ratio:1}.st-head h2{font-size:34px}.st-head p{font-size:14.5px;line-height:2}}
-/* ANDY */
-.andy{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);align-items:center;margin-top:clamp(64px,8vw,128px);background:var(--ink);color:#fff;padding:clamp(24px,3.4vw,56px)}
-.andy .ph{display:grid;grid-template-columns:3fr 2fr;gap:12px;align-items:end}
-.andy .ph .frame{aspect-ratio:3/4}
-.andy .ph .frame+.frame{aspect-ratio:1;border-radius:50%}
-.andy h3{margin:16px 0 0;font:400 clamp(64px,8vw,136px)/.82 var(--disp);letter-spacing:-.005em}
-.andy h3 .it{font-size:.36em;color:var(--red);margin-left:.2em;vertical-align:.5em}
-.andy p{margin:22px 0 0;font-size:15px;line-height:2;color:#d4d0c7;max-width:30em}
-.andy .btn{margin-top:28px}
-@media(max-width:760px){.andy{grid-template-columns:1fr;margin-left:calc(-1 * var(--gut));margin-right:calc(-1 * var(--gut))}}
-/* ================= SERVICES ================= */
-.svc-no{font:400 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase}
-.school{background:var(--ink);color:#fff;overflow:hidden}
-.sc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,112px);align-items:start}
-.sc-ph{position:relative;margin-left:calc(-1 * var(--gut))}
-.sc-ph .frame.main{aspect-ratio:3/4;max-width:520px}
-.sc-ph .frame.sub{position:absolute;right:calc(-1 * clamp(8px,2vw,40px));bottom:clamp(-64px,-4vw,-24px);width:44%;aspect-ratio:1;box-shadow:0 0 0 clamp(6px,.8vw,12px) var(--ink)}
-.sc-ph .frame.sub img{object-position:50% 0}
-.sc-ph figcaption{margin-top:12px;padding-left:var(--gut);padding-right:48%;font:400 11.5px/1.6 var(--mono);color:#8f8b82}
-.sc h2{margin:20px 0 0;font:400 clamp(64px,8.6vw,144px)/.84 var(--disp);text-transform:uppercase;letter-spacing:-.005em}
-.sc h2 .it{display:block;font-size:.34em;color:var(--red);margin-top:.35em;line-height:1}
-.sc .lead{margin:28px 0 0;font-size:16px;line-height:2;color:#d4d0c7;max-width:30em;word-break:auto-phrase;text-wrap:pretty}
-.flow{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #ffffff33}
-.flow li{padding:20px 16px 0 0;position:relative}
-.flow li::before{content:"";position:absolute;left:0;top:-5px;width:9px;height:9px;border-radius:50%;background:var(--red)}
-.flow b{display:block;font:400 clamp(34px,3.4vw,52px)/1 var(--disp)}
-.flow span{display:block;margin-top:10px;font-size:13.5px;line-height:1.7;color:#d4d0c7;font-weight:700}
-.spec{margin:40px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);border-top:1px solid #ffffff33}
-.spec dt,.spec dd{margin:0;padding:16px 0;border-bottom:1px solid #ffffff22;font-size:14.5px;line-height:1.8}
-.spec dt{font:400 12px/1.8 var(--mono);letter-spacing:.12em;color:#8f8b82;padding-right:28px;padding-top:18px;text-transform:uppercase}
-.spec dd{color:#ece9e2}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
-@media(max-width:900px){.sc{grid-template-columns:1fr}.sc-ph{margin-right:calc(-1 * var(--gut))}.sc-ph .frame.main{aspect-ratio:1;max-width:none}.sc-ph .frame.sub{right:var(--gut);width:34%}.sc-txt{margin-top:40px}}
-@media(max-width:560px){.flow{grid-template-columns:1fr}.flow li{display:grid;grid-template-columns:96px 1fr;align-items:baseline;padding:16px 0;border-bottom:1px solid #ffffff22}.flow li::before{top:24px;left:-16px;display:none}.flow span{margin:0}.flow b{font-size:32px}.spec{grid-template-columns:1fr}.spec dt{padding:16px 0 0;border:0}.spec dd{padding-top:6px}.acts .btn{flex:1 1 100%}}
-/* custom */
-.custom{background:var(--paper)}
-.cu-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26em);gap:24px 64px;align-items:end;margin-bottom:clamp(40px,5vw,80px)}
-.cu-head h2{margin:20px 0 0;font:400 clamp(64px,10vw,172px)/.82 var(--disp);text-transform:uppercase;letter-spacing:-.01em}
-.cu-head h2 .it{color:var(--red);font-size:.4em;margin-left:.1em}
-.cu-head p{margin:0;font-size:15px;line-height:2;color:var(--sub)}
-.shp{margin:0 0 clamp(48px,6vw,96px)}
-.shp .frame{aspect-ratio:1206/789;background:#1d1d1d}
-.shp .frame img{object-position:50% 50%}
-.shp figcaption{display:grid;grid-template-columns:auto minmax(0,26em);justify-content:space-between;align-items:end;gap:16px 48px;margin-top:20px}
-.shp figcaption b{font:400 clamp(34px,4vw,64px)/.9 var(--disp);text-transform:uppercase;letter-spacing:.01em;font-weight:400}
-.shp figcaption span{font-size:14px;line-height:1.9;color:var(--sub);word-break:auto-phrase;text-wrap:pretty}
-.shp figcaption a{color:inherit;text-underline-offset:3px}
-.shp-n{display:block;font:400 12px/1.4 var(--mono);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:8px}
-/* mobile・tablet: keep photos from dominating the screen */
-@media(max-width:900px){
- .cover .frame{aspect-ratio:4/3}
- .mos .a .frame{aspect-ratio:4/3}.mos .a .frame img{object-position:50% 25%}
- .sc-ph .frame.main{aspect-ratio:4/3}
- .cu .i1 figure .frame,.cu .i2 figure .frame{aspect-ratio:4/3}
- .andy .ph{grid-template-columns:1fr 1fr}.andy .ph .frame{aspect-ratio:1}
- .tm .stage{aspect-ratio:1}
-}
-@media(min-width:561px) and (max-width:900px){.tm .stage{aspect-ratio:4/3}}
-@media(max-width:760px){.shp .frame{aspect-ratio:4/3}.shp figcaption{grid-template-columns:1fr}.shp figcaption b br{display:none}}
-.cu{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(16px,2vw,32px)}
-.cu article{display:flex;flex-direction:column}
-.cu .i1{grid-column:1/6}.cu .i2{grid-column:6/10;margin-top:clamp(48px,8vw,140px)}.cu .i3{grid-column:10/13;margin-top:clamp(16px,3vw,56px)}
-.cu .i1 .frame{aspect-ratio:4/5}.cu .i2 .frame{aspect-ratio:3/4}
-.cu .tile{aspect-ratio:3/4;background:var(--ink);color:#fff;display:grid;align-content:space-between;padding:clamp(16px,1.8vw,28px)}
-.cu .tile b{font:400 clamp(44px,4.6vw,76px)/.86 var(--disp);text-transform:uppercase}
-.cu .tile small{font:400 11px/1.6 var(--mono);letter-spacing:.12em;color:#a9a59c}
-.cu h3{display:flex;align-items:baseline;gap:12px;margin:20px 0 0;font:400 clamp(26px,2.4vw,38px)/1 var(--disp);letter-spacing:.03em;text-transform:uppercase}
-.cu h3 small{font:400 12px/1 var(--mono);color:var(--red);letter-spacing:.1em}
-.cu p{overflow-wrap:anywhere;margin:12px 0 0;font-size:14.5px;line-height:1.95;color:var(--sub);word-break:auto-phrase;text-wrap:pretty}
-.cu figcaption{margin-top:8px;font:400 11.5px/1.6 var(--mono);color:var(--mute)}
-@media(max-width:900px){.cu-head{grid-template-columns:1fr}.cu .i1{grid-column:1/-1}.cu .i2{grid-column:1/8;margin-top:24px}.cu .i3{grid-column:8/13;margin-top:96px}}
-@media(max-width:560px){.cu .i2,.cu .i3{grid-column:1/-1;margin-top:28px}.cu .i2 .frame{aspect-ratio:4/3}.cu .tile{aspect-ratio:auto;min-height:140px}.cu .tile b{font-size:40px}}
-/* スマホ：店頭写真はStoryで見せているので来店セクションでは省略 */
-@media(max-width:700px){.vph{display:none}}
-/* ================= TEAM ================= */
-.team{background:var(--ink);color:#fff;overflow:hidden}
-.tm{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(24px,3vw,56px);align-items:stretch}
-.stage{position:relative;aspect-ratio:4/3;overflow:hidden;background:#161616}
-.stage .pic{position:absolute;inset:0;opacity:0;transition:opacity .9s var(--ease)}
-.stage .pic.on{opacity:1}
-.stage .pic img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 2.4s var(--ease)}
-.stage .pic.on img{transform:scale(1)}
-.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000000b3,#0000 45%);pointer-events:none}
-.stage .big{position:absolute;left:clamp(16px,2vw,32px);bottom:clamp(10px,1.4vw,22px);z-index:2;margin:0;font:400 clamp(64px,9vw,156px)/.82 var(--disp);letter-spacing:-.005em;text-transform:uppercase}
-.stage .no{text-shadow:0 1px 8px #000a;position:absolute;right:clamp(16px,2vw,32px);top:clamp(14px,1.6vw,24px);z-index:2;font:400 12px/1 var(--mono);letter-spacing:.16em}
-.roster{display:flex;flex-direction:column;border-top:1px solid #ffffff33}
-.rr{all:unset;cursor:pointer;display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:14px;padding:20px 0;border-bottom:1px solid #ffffff22;position:relative;box-sizing:border-box;width:100%}
-.rr::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
-.rr[aria-selected=true]::before{transform:scaleX(1)}
-.rr small{font:400 12px/1 var(--mono);color:#77746d}
-.rr b{font:400 clamp(30px,2.8vw,46px)/1 var(--disp);letter-spacing:.02em;color:#77746d;transition:color .3s}
-.rr span{font:400 11.5px/1 var(--mono);color:#77746d}
-.rr[aria-selected=true] b,.rr:hover b{color:#fff}
-.rr:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.rinfo{margin-top:auto;padding-top:28px}
-.rinfo .ig{display:inline-flex;align-items:center;gap:10px;font:400 13px/1 var(--mono);text-decoration:none;border-bottom:1.5px solid #fff;padding:14px 0 6px}
-.rinfo .ig:hover{color:var(--red);border-color:var(--red)}
-.rinfo h4{margin:28px 0 12px;font:400 11px/1 var(--mono);letter-spacing:.16em;color:#a9a59c;text-transform:uppercase}
-.rposts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.rposts button{all:unset;cursor:pointer;display:block}
-.rposts .frame{aspect-ratio:1}
-.rposts button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.rinfo .none{font-size:13px;color:#8f8b82}
-.rinfo .arw{margin-top:18px;font-size:13px;padding:10px 0}
-@media(max-width:900px){.tm{grid-template-columns:1fr}.stage{aspect-ratio:4/5;margin:0 calc(-1 * var(--gut))}.roster{flex-direction:row;overflow-x:auto;scrollbar-width:none;border:0;margin:0 calc(-1 * var(--gut));padding:0 var(--gut);gap:22px}.roster::-webkit-scrollbar{display:none}.rr{grid-template-columns:auto;width:auto;flex:none;padding:14px 0;border:0}.rr::before{top:auto;bottom:0}.rr small,.rr span{display:none}.rr b{font-size:28px}.rinfo{padding-top:8px}}
-/* ================= INDEX + BRANDS ================= */
-.idx{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
-.idx a{display:grid;grid-template-columns:56px minmax(0,1fr) auto 40px;align-items:center;gap:20px;padding:clamp(14px,1.6vw,22px) 0;border-bottom:1px solid var(--line);text-decoration:none;position:relative}
-.idx small{font:400 12px/1 var(--mono);color:var(--mute)}
-.idx b{font:400 clamp(40px,6vw,96px)/.95 var(--disp);letter-spacing:.005em;text-transform:uppercase;transition:color .3s,transform .6s var(--ease)}
-.idx span{font-size:14px;font-weight:700;color:var(--sub);text-align:right;white-space:nowrap}
-.idx span em{display:block;font:400 22px/1 var(--disp);font-style:normal;color:var(--ink);margin-bottom:6px}
-.idx svg{width:28px;height:28px;transition:transform .5s var(--ease)}
-.idx a:hover b{color:var(--red);transform:translateX(12px)}
-.idx a:hover svg{transform:translateX(6px)}
-.peek{position:fixed;z-index:40;left:0;top:0;width:260px;aspect-ratio:4/5;pointer-events:none;overflow:hidden;opacity:0;transform:translate(-50%,-50%) scale(.9);transition:opacity .3s,transform .4s var(--ease)}
-.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.peek img{width:100%;height:100%;object-fit:cover}
-@media(hover:none),(max-width:900px){.peek{display:none}}
-@media(max-width:700px){.idx a{grid-template-columns:28px minmax(0,1fr) auto;gap:12px}.idx svg{display:none}.idx a{padding:11px 0}.idx b{font-size:clamp(28px,8.4vw,40px)}.idx span{font-size:11.5px}.idx span em{font-size:18px}}
-.bwrap{margin-top:clamp(80px,10vw,160px)}
-.btabs{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none;margin:-8px 0 28px}
-.btabs::-webkit-scrollbar{display:none}
-.btabs button{all:unset;cursor:pointer;flex:none;font:400 13px/1 var(--mono);letter-spacing:.14em;color:var(--mute);padding:14px 6px;margin:0 -6px;border-bottom:2px solid transparent}
-.btabs button[aria-pressed=true]{color:var(--ink);border-color:var(--red)}
-.btabs button:focus-visible{outline-offset:2px}
-/* ブランド一覧：ロゴは tools/logos.py で余白除去・単色化済み。表示幅は LOGOW（%）で個別に指定 */
-.wall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.bt{display:grid;grid-template-rows:auto auto;align-content:space-between;gap:clamp(10px,1.2vw,16px);text-decoration:none;background:#fff;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(14px,1.6vw,24px) clamp(14px,1.6vw,22px) clamp(12px,1.2vw,16px);position:relative;transition:background .3s}
-.bt .lg{display:grid;place-items:center;width:100%;aspect-ratio:100/56}
-.bt .lg img{width:var(--w,60%);height:auto;max-height:100%;object-fit:contain;transition:transform .5s var(--ease)}
-.bt .lg .tx{font:400 clamp(15px,1.25vw,19px)/1.1 var(--disp);letter-spacing:.08em;text-align:center;color:var(--ink)}
-.bt .nm{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:400 11px/1.2 var(--mono);letter-spacing:.08em;color:var(--sub);border-top:1px solid #ebe7de;padding-top:10px;transition:color .25s}
-.bt .nm span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bt .nm span+span{flex:none;color:var(--ink)}
-.bt:hover{background:var(--paper)}.bt:hover .lg img{transform:scale(1.04)}.bt:hover .nm{color:var(--red)}
-.bt:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
-.wall.clip .bt:nth-child(n+13){display:none}
-.wmore{display:flex;justify-content:center;margin-top:28px}
-@media(max-width:1099px){.wall{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:700px){.wall{grid-template-columns:repeat(3,minmax(0,1fr))}.bt{padding:12px 10px 10px;gap:8px}.bt .nm{font-size:10.5px;padding-top:8px;letter-spacing:.03em;align-items:flex-start;min-height:2.6em}.bt .nm span{white-space:normal;line-height:1.3;overflow-wrap:anywhere}.bt .lg .tx{font-size:13px}.wall.clip .bt:nth-child(n+10){display:none}}
-/* ================= EVENTS ================= */
-.evf{all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,72px);align-items:end;width:100%;box-sizing:border-box}
-.evf .frame{aspect-ratio:16/11}
-.evf .dt{display:block;font:400 clamp(80px,10vw,168px)/.82 var(--disp)}
-.evf .dt small{display:block;font:400 12px/1 var(--mono);letter-spacing:.16em;color:var(--red);margin-bottom:18px}
-.evf h3{margin:26px 0 12px;font-size:clamp(22px,2.4vw,34px);line-height:1.45;font-weight:900;word-break:auto-phrase;text-wrap:balance;transition:color .3s}
-.evf p{margin:0;color:var(--sub);font-size:14.5px;line-height:1.95}
-.evf:hover h3{color:var(--red)}
-.evf:focus-visible .frame{outline:2px solid var(--red);outline-offset:3px}
-.evl{list-style:none;margin:clamp(48px,6vw,88px) 0 0;padding:0;border-top:2px solid var(--ink)}
-.evl li{border-bottom:1px solid var(--line)}
-.evl button{all:unset;cursor:pointer;display:grid;grid-template-columns:150px minmax(0,1fr) 150px;gap:clamp(16px,3vw,48px);align-items:center;padding:22px 0;width:100%;box-sizing:border-box}
-.evl .d{font:400 clamp(34px,3.4vw,52px)/1 var(--disp)}
-.evl .d small{display:block;font:400 11px/1 var(--mono);letter-spacing:.14em;color:var(--mute);margin-bottom:8px}
-.evl strong{display:block;font-size:clamp(16px,1.4vw,19px);line-height:1.55;word-break:auto-phrase;text-wrap:pretty;transition:color .25s}
-.evl p{margin:6px 0 0;font-size:13.5px;color:var(--sub);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
-.evl .frame{aspect-ratio:3/2}
-.evl button:hover strong{color:var(--red)}
-.evl button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-@media(max-width:860px){.evf{grid-template-columns:1fr;align-items:start}.evf .dt{font-size:88px}}
-@media(max-width:700px){.evl button{grid-template-columns:62px minmax(0,1fr) 84px;gap:14px;padding:16px 0}.evl .d{font-size:24px}.evl .d small{font-size:10.5px}.evl p{display:none}.evl strong{font-size:14.5px}}
-/* ================= VISIT ================= */
-.visit-s{background:var(--ink);color:#fff}
-.vg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,112px);align-items:start}
-.vg .frame{aspect-ratio:4/5}
-.vg figcaption{margin-top:10px;font:400 11.5px/1.6 var(--mono);color:#8f8b82}
-.status{display:flex;align-items:center;gap:14px;font:400 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
-.status i{width:10px;height:10px;border-radius:50%;background:#3ccf6e;box-shadow:0 0 0 6px #3ccf6e26}
-.status.closed i{background:#77746d;box-shadow:none}
-.vg h2{margin:22px 0 0;font:400 clamp(60px,8vw,132px)/.84 var(--disp);text-transform:uppercase}
-.vg h2 .it{display:block;color:var(--red);font-size:.32em;margin-top:.4em;line-height:1}
-.hours{width:100%;border-collapse:collapse;margin-top:clamp(32px,4vw,56px)}
-.hours caption{text-align:left;font:400 11px/1 var(--mono);letter-spacing:.16em;color:#8f8b82;padding-bottom:12px;text-transform:uppercase}
-.hours th,.hours td{padding:18px 0;border-bottom:1px solid #ffffff26;text-align:left}
-.hours th{font-size:15px;font-weight:700;color:#a9a59c;letter-spacing:.06em}
-.hours td{text-align:right;font:400 clamp(30px,3.4vw,50px)/1 var(--disp);letter-spacing:.02em;white-space:nowrap;color:#a9a59c}
-.hours tr.today th,.hours tr.today td{color:#fff}
-.hours tr.today th::after{content:"TODAY";display:inline-block;margin-left:12px;background:var(--red);color:#fff;font:400 10px/1 var(--mono);letter-spacing:.14em;padding:5px 7px;vertical-align:2px}
-.vnote{margin:14px 0 0;font-size:13px;color:#a19d95}
-.vnote button{all:unset;cursor:pointer;color:#fff;border-bottom:1px solid;font-weight:700;padding:10px 0 2px;line-height:1.4}
-.vrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;margin-top:36px;padding-top:24px;border-top:1px solid #ffffff26}
-.vrow dt{font:400 11px/1.9 var(--mono);letter-spacing:.14em;color:#8f8b82;text-transform:uppercase}
-.vrow dd{margin:0;font-size:15px;line-height:1.9;color:#ece9e2}
-@media(max-width:900px){.vg{grid-template-columns:1fr}.vg figure{order:2}.vg .frame{aspect-ratio:4/3}}
-/* IG band */
-.igb{background:var(--red);color:#fff;padding:clamp(72px,9vw,140px) 0;overflow:hidden}
-.igh{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:24px 40px;margin-bottom:clamp(32px,4vw,56px)}
-.igh h2{margin:16px 0 0;font:400 clamp(56px,10.4vw,176px)/.82 var(--disp);letter-spacing:-.01em}
-.igh h2 a{text-decoration:none}
-.igh h2 a:hover{color:var(--ink)}
-.igh p{margin:0;max-width:24em;font-size:14.5px;line-height:1.9;color:#ffe3e4}
-.igg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(6px,.8vw,12px)}
-.igg a{display:block;position:relative}
-.igg .frame{aspect-ratio:1;background:#b3121a}
-.igg a::after{content:"↗";position:absolute;right:10px;top:8px;font:400 16px/1 var(--mono);opacity:0;transition:opacity .3s}
-.igg a:hover::after{opacity:1}
-.igg a:hover img{opacity:.85}
-.igb .acts{margin-top:clamp(32px,4vw,48px)}
-.igb .btn{background:#fff;color:var(--ink)}.igb .btn::before{background:var(--ink)}.igb .btn:hover{color:#fff}
-.igb .btn.ghost{background:transparent;color:#fff}.igb .btn.ghost::before{background:#fff}.igb .btn.ghost:hover{color:var(--red)}
-@media(max-width:760px){.igg{grid-template-columns:repeat(3,minmax(0,1fr))}.igb .acts .btn{flex:1 1 100%}}
-</style>
+<link rel="stylesheet" href="assets/site.css?v=6daa4dda">
 </head>
-<body class="has-abar">
+<body class="has-abar home">
 <a class="skip" href="#main">本文へスキップ</a>
 <header class="hd" id="hd"><div class="in">
  <a class="logo" href="index.html" aria-label="RAISE SURF トップへ"><img src="img/logo.jpg" alt="" width="40" height="40"><span>RAISE SURF</span></a>
- <nav class="nav" aria-label="メインメニュー">
-  <a href="index.html#latest" data-s="latest">Latest</a><a href="index.html#story" data-s="story">Story</a><a href="index.html#school" data-s="school">School</a><a href="index.html#custom" data-s="custom">Custom</a><a href="index.html#team" data-s="team">Team</a><a href="index.html#brands" data-s="brands">Brands</a><a href="search.html">Archive</a>
- </nav>
+ <nav class="nav" aria-label="メインメニュー"><a href="search.html" data-p="news"><b>News</b><small>ニュース・投稿</small></a><a href="about.html" data-p="about"><b>About</b><small>私たちについて</small></a><a href="school.html" data-p="school"><b>School</b><small>サーフスクール</small></a><a href="custom.html" data-p="custom"><b>Custom</b><small>カスタムオーダー</small></a><a href="brands.html" data-p="brands"><b>Brands</b><small>取り扱いブランド</small></a><a href="team.html" data-p="team"><b>Team</b><small>チームライダー</small></a><a href="events.html" data-p="events"><b>Events</b><small>イベント</small></a><a href="access.html" data-p="access"><b>Access</b><small>営業時間・アクセス</small></a></nav>
  <div class="tools">
   <a class="ic" href="search.html" aria-label="投稿を検索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
   <a class="ic ig" href="https://www.instagram.com/raisesurf/" aria-label="Instagram（@raisesurf）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
-  <a class="visit" id="visitBtn" href="index.html#visit"><i aria-hidden="true"></i><span>来店・アクセス</span></a>
+  <a class="visit" id="visitBtn" href="access.html"><i aria-hidden="true"></i><span>来店・アクセス</span></a>
   <button class="burger" id="burger" aria-label="メニューを開く" aria-expanded="false" aria-controls="menu"><i></i></button>
  </div>
 </div></header>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="メニュー" aria-hidden="true">
  <div class="top"><a class="logo" href="index.html"><img src="img/logo.jpg" alt="" width="40" height="40"><span>RAISE SURF</span></a><button class="x" id="menuX" aria-label="メニューを閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
  <nav aria-label="メニュー">
-  <a href="index.html#latest"><small>01</small><b>Latest</b><span>最新の投稿</span></a>
-  <a href="index.html#story"><small>02</small><b>Story</b><span>RAISE SURFについて</span></a>
-  <a href="index.html#school"><small>03</small><b>Surf School</b><span>サーフィンスクール</span></a>
-  <a href="index.html#custom"><small>04</small><b>Custom Order</b><span>ボード・ウエットのオーダー</span></a>
-  <a href="index.html#team"><small>05</small><b>Team Raise</b><span>ライダー</span></a>
-  <a href="index.html#brands"><small>06</small><b>Brands</b><span>取り扱いブランド</span></a>
-  <a href="index.html#events"><small>07</small><b>Events</b><span>RAISE CUP・ビーチクリーン</span></a>
-  <a href="search.html"><small>08</small><b>Archive</b><span>投稿をさがす</span></a>
-  <a href="index.html#visit"><small>09</small><b>Visit</b><span>営業時間・アクセス</span></a>
- </nav>
+  <a href="index.html" data-p="home" aria-current="page"><small>01</small><b>Home</b><span>トップ</span></a>
+  <a href="search.html" data-p="news"><small>02</small><b>News</b><span>ニュース・投稿</span></a>
+  <a href="about.html" data-p="about"><small>03</small><b>About</b><span>私たちについて</span></a>
+  <a href="school.html" data-p="school"><small>04</small><b>School</b><span>サーフスクール</span></a>
+  <a href="custom.html" data-p="custom"><small>05</small><b>Custom</b><span>カスタムオーダー</span></a>
+  <a href="brands.html" data-p="brands"><small>06</small><b>Brands</b><span>取り扱いブランド</span></a>
+  <a href="team.html" data-p="team"><small>07</small><b>Team</b><span>チームライダー</span></a>
+  <a href="events.html" data-p="events"><small>08</small><b>Events</b><span>イベント</span></a>
+  <a href="access.html" data-p="access"><small>09</small><b>Access</b><span>営業時間・アクセス</span></a>
+  </nav>
  <div class="mf"><span>月〜土 12:00–21:00／日・祝 15:00–20:00</span><a href="https://www.instagram.com/raisesurf/">INSTAGRAM ↗</a><a href="https://maps.app.goo.gl/u7Rg5p1ma2siDhhj6">GOOGLE MAPS ↗</a></div>
 </div>
 
@@ -636,7 +71,7 @@ dialog::backdrop{background:#000000e0}
    <div>
     <h1 class="mast" aria-label="RAISE SURF"><span class="w"><span>Raise</span></span> <span class="w"><span>Surf<span class="r">.</span></span></span></h1>
     <p class="hsub"><span class="it">Surf shop &amp; culture — Soga, Chiba.</span><b>千葉・蘇我のサーフショップ</b></p>
-    <nav class="hq" aria-label="よく見られている情報"><a href="#latest"><small>01</small>最新の入荷</a><a href="#school"><small>02</small>サーフスクール</a><a href="#custom"><small>03</small>カスタムオーダー</a><a href="#visit"><small>04</small>営業時間・アクセス</a></nav>
+    <nav class="hq" aria-label="よく見られている情報"><a href="search.html"><small>01</small>最新の入荷</a><a href="school.html"><small>02</small>サーフスクール</a><a href="custom.html"><small>03</small>カスタムオーダー</a><a href="access.html"><small>04</small>営業時間・アクセス</a></nav>
    </div>
    <div class="hside">
     <a class="cred" id="cred" href="https://www.instagram.com/mitsuyoshi.nakamura.5/"><small>RIDER</small><b id="cName">MITSUYOSHI</b><span id="cIg">@mitsuyoshi.nakamura.5</span></a>
@@ -655,130 +90,42 @@ dialog::backdrop{background:#000000e0}
 </div></section>
 
 <section class="sec" id="latest"><div class="wrap">
- <div class="sh"><div><span class="k" id="issue">Issue</span><h2>The Latest <span class="it">from the shop floor</span></h2><span class="ja">最新の投稿</span></div><a class="arw" href="search.html">All posts<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
- <div class="ed">
-  <div id="cover"></div>
-  <aside class="toc" aria-label="ほかの最新投稿"><h4><span>In this issue</span><span class="it">02 — 05</span></h4><div id="toc"></div><a class="arw" href="search.html">投稿をさがす<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></aside>
- </div>
- <div class="more">
-  <div class="more-h"><h4>More from <span class="it">the feed</span></h4><div class="ctl"><button data-rail-prev="moreRail" aria-label="前へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg></button><button data-rail-next="moreRail" aria-label="次へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg></button></div></div>
-  <div class="rail" id="moreRail"></div>
-  <div class="prog" data-prog="moreRail"><i></i></div>
- </div>
+ <div class="sh"><div><span class="k" id="issue">Issue</span><h2>The Latest <span class="it">from the shop floor</span></h2><span class="ja">最新の投稿</span></div><a class="arw" href="search.html">All news<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
+ <div class="l4" id="latest4"></div>
 </div></section>
 
-<section class="sec story" id="story"><div class="wrap">
- <div class="st-head">
-  <div><span class="k">Our Story</span><h2 class="lines"><span><span>千葉・蘇我の、</span></span><span><span>街のサーフショップ。</span></span><span class="it">A local surf shop in Soga, Chiba.</span></h2></div>
-  <p>京葉線 蘇我駅から徒歩5分。サーフボードとウエットスーツのオーダー、ウェアやギアのセレクト、はじめての人のためのサーフィンスクールまで。オリジナルブランドを展開し、チームライダーの活動や大会「RAISE CUP」、不動堂海岸のビーチクリーンも行っています。</p>
- </div>
- <div class="mos">
-  <figure class="a"><span class="frame wipe"><picture><source type="image/webp" srcset="img/story_shop.webp"><img src="img/story_shop.jpg" alt="RAISE SURF の店頭に並ぶスタッフと来店したCIチーム、看板犬アンディ" width="451" height="600" loading="lazy"></picture></span><figcaption>店頭にて — 2026.10 CHANNEL ISLANDS TEAM 来店時</figcaption></figure>
-  <figure class="b"><span class="frame wipe"><picture><source type="image/webp" srcset="img/story_cup.webp"><img src="img/story_cup.jpg" alt="RAISE CUP 2026 の参加者の集合写真" width="450" height="600" loading="lazy"></picture></span><figcaption>RAISE CUP 2026</figcaption></figure>
-  <figure class="c"><span class="frame wipe"><picture><source type="image/webp" srcset="img/story_team.webp"><img src="img/story_team.jpg" alt="千葉西支部予選2026 に出場したRAISEのメンバー" width="450" height="600" loading="lazy"></picture></span><figcaption>千葉西支部予選 2026</figcaption></figure>
-  <figure class="d"><span class="frame wipe"><picture><source type="image/webp" srcset="img/story_cup2.webp"><img src="img/story_cup2.jpg" alt="RAISE CUP 当日の浜の様子" width="480" height="600" loading="lazy"></picture></span><figcaption>RAISE CUP 当日の浜</figcaption></figure>
- </div>
- <ol class="chap chapw">
-  <li><small>01</small><b>The Shop</b><p>京葉線 蘇我駅から徒歩5分。ボード、ウエットスーツ、ウェア、ギアをセレクトしています。</p></li>
-  <li><small>02</small><b>Original</b><p>RAISE SURFBOARDS・RAISE WETSUITS・RAISE ORIGINAL。ボードはシェイパー <a href="https://www.instagram.com/shaped_by_kazuhisa_ogawa/">@shaped_by_kazuhisa_ogawa</a> のフルハンドシェイプ。</p></li>
-  <li><small>03</small><b>Community</b><p>大会「RAISE CUP」と、2ヶ月に一度の不動堂海岸ビーチクリーン。地域の大会にもチームでエントリーしています。</p></li>
-  <li><small>04</small><b>Team</b><p>4名のチームライダーが所属。ライディングや大会の様子はInstagramで発信しています。</p></li>
- </ol>
- <div class="andy rv-box">
-  <div class="ph"><span class="frame"><picture><source type="image/webp" srcset="img/andy_2.webp"><img src="img/andy_2.jpg" alt="店内のブランケットの前に座る看板犬アンディ" width="450" height="600" loading="lazy"></picture></span><span class="frame"><picture><source type="image/webp" srcset="img/andy.webp"><img src="img/andy.jpg" alt="看板犬アンディ" width="400" height="400" loading="lazy"></picture></span></div>
-  <div><span class="k">Shop Dog</span><h3>Andy<span class="it">the host</span></h3><p>RAISE SURFの看板犬。ご来店時は熱烈にお出迎えします。</p><a class="btn ghost" href="https://www.instagram.com/andy_raisesurf/">@andy_raisesurf ↗</a></div>
- </div>
-</div></section>
-
-<section class="sec school" id="school"><div class="wrap sc">
- <figure class="sc-ph" style="margin-top:0;margin-bottom:0"><span class="frame main wipe"><picture><source type="image/webp" srcset="img/school_1.webp"><img src="img/school_1.jpg" alt="スクールで初めてのサーフィンに挑戦する生徒のライディング" width="337" height="600" loading="lazy" style="object-position:50% 52%"></picture></span><span class="frame sub"><picture><source type="image/webp" srcset="img/school_2.webp"><img src="img/school_2.jpg" alt="サーフィンスクールの様子" width="337" height="600" loading="lazy"></picture></span><figcaption>はじめてのサーフィンスクール — 2026.05</figcaption></figure>
- <div class="sc-txt">
-  <span class="svc-no k">Service 01</span>
-  <h2>Surf School<span class="it">Your first wave, from Soga.</span></h2>
-  <p class="lead">京葉線 蘇我駅から徒歩5分のお店に集合して、海へ。送迎付きか現地集合か、マンツーマンかグループかを選べます。ご不明な点はお気軽にご相談ください。</p>
-  <ol class="flow"><li><b>07:00</b><span>お店に集合</span></li><li><b>08:00</b><span>レッスン開始<br>2時間〜2時間半</span></li><li><b>NOON</b><span>お昼にはお店に戻ります</span></li></ol>
-  <dl class="spec">
-   <dt>受付</dt><dd>お店の定休日以外の日程で受付中</dd>
-   <dt>集合</dt><dd>お店から海までの送迎付き／現地集合</dd>
-   <dt>形式</dt><dd>マンツーマンレッスン／グループレッスン</dd>
-   <dt>ご注意</dt><dd>ボード、ウェットスーツのレンタルのみは行っておりません</dd>
-  </dl>
-  <div class="acts"><a class="btn" href="https://ig.me/m/raisesurf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg>InstagramのDMで相談</a><button class="btn ghost" id="schoolPost" hidden>スクールの投稿を見る</button></div>
- </div>
-</div></section>
-
-<section class="sec custom" id="custom"><div class="wrap">
- <div class="cu-head"><div><span class="k">Service 02</span><h2>Custom<br>Order<span class="it">made to fit.</span></h2></div><p>サーフボードは長さ・幅・厚さから、ウエットスーツは採寸から。自分の体とサーフィンに合わせた一本、一着をお店で相談できます。オーダーキャンペーンの時期はInstagramでお知らせしています。</p></div>
- <figure class="shp"><span class="frame wipe"><picture><source type="image/webp" srcset="img/shaper.webp"><img src="img/shaper.jpg" alt="シェイピングルームでサーフボードを手で削るシェイパー Kazuhisa Ogawa" width="1206" height="789" loading="lazy"></picture></span><figcaption><b>Shaped<br> by hand.</b><span><em class="shp-n">Shaper — Kazuhisa Ogawa</em>RAISE SURFBOARDSは、シェイパー <a href="https://www.instagram.com/shaped_by_kazuhisa_ogawa/">@shaped_by_kazuhisa_ogawa</a> によるフルハンドシェイプ。</span></figcaption></figure>
- <div class="cu">
-  <article class="i1"><figure style="margin:0"><span class="frame wipe"><picture><source type="image/webp" srcset="img/custom_board.webp"><img src="img/custom_board.jpg" alt="カスタムオーダーされたフィッシュテールのサーフボード" width="480" height="600" loading="lazy"></picture></span><figcaption>MID BIG FISH 7'2 — 2026.11 カスタムオーダー</figcaption></figure><h3><small>01</small>Surfboards</h3><p>RAISE SURFBOARDSのカスタムオーダー（シェイパー @shaped_by_kazuhisa_ogawa によるフルハンドシェイプ）。CHANNEL ISLANDS など取り扱いブランドのオーダーも相談できます。</p></article>
-  <article class="i2"><figure style="margin:0"><span class="frame wipe"><picture><source type="image/webp" srcset="img/custom_wet.webp"><img src="img/custom_wet.jpg" alt="フルオーダーのウエットスーツを試着するサーファー" width="450" height="600" loading="lazy"></picture></span><figcaption>ROCKHOPPER KEY ZIP MODEL — 2026.04</figcaption></figure><h3><small>02</small>Wetsuits</h3><p>採寸してのフルオーダー。ROCKHOPPER・SPE-X・4DIMENSIONS・RAISE WETSUITS などを扱っています。</p></article>
-  <article class="i3"><div class="tile"><small>COMPANY / TEAM</small><b>Hat<br>&amp; Cap</b><small>ORIGINAL GOODS</small></div><h3><small>03</small>Original Goods</h3><p>会社やチームのオリジナルHAT・CAP製作も相談できます。</p></article>
- </div>
- <div class="more">
-  <div class="more-h"><h4>Recent <span class="it">orders &amp; campaigns</span></h4><div class="ctl"><button data-rail-prev="orderRail" aria-label="前へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg></button><button data-rail-next="orderRail" aria-label="次へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg></button></div></div>
-  <div class="rail" id="orderRail"></div>
-  <div class="prog" data-prog="orderRail"><i></i></div>
-  <div class="acts"><a class="btn" href="https://ig.me/m/raisesurf">オーダーを相談する（DM）</a><a class="btn ghost dk" href="index.html#visit">お店で相談する</a></div>
- </div>
-</div></section>
-
-<section class="sec team" id="team"><div class="wrap">
- <div class="sh"><div><span class="k">Team Raise</span><h2>Riders <span class="it">of the shop</span></h2><span class="ja">チームライダー</span></div><span class="aside">名前を選ぶと写真が切り替わります。Instagramの投稿から、ライダーが登場する最新の投稿も表示します。</span></div>
- <div class="tm">
-  <div class="stage" id="stage" aria-live="polite"></div>
-  <div style="display:flex;flex-direction:column">
-   <div class="roster" id="roster" role="tablist" aria-label="ライダー"></div>
-   <div class="rinfo" id="rinfo"></div>
-  </div>
+<section class="sec tone" id="services"><div class="wrap">
+ <div class="bh"><div><span class="k">Services</span><h2>School &amp; <span class="it">Custom order</span></h2><span class="ja">サーフスクールとカスタムオーダー</span></div></div>
+ <div class="svc2">
+  <a class="sv" href="school.html"><picture><source type="image/webp" srcset="img/school_1.webp"><img src="img/school_1.jpg" alt="サーフィンスクールで波に乗る生徒" loading="lazy" style="object-position:50% 52%"></picture><span class="in"><span class="k">Service 01</span><h3>Surf School<span class="it">Your first wave, from Soga.</span></h3><p>蘇我のお店に集合して海へ。送迎付き／現地集合、マンツーマン／グループから選べます。</p><span class="go">スクールについて<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></span></a>
+  <a class="sv" href="custom.html"><picture><source type="image/webp" srcset="img/shaper.webp"><img src="img/shaper.jpg" alt="サーフボードを削るシェイパー" loading="lazy"></picture><span class="in"><span class="k">Service 02</span><h3>Custom Order<span class="it">made to fit.</span></h3><p>シェイパーによるフルハンドシェイプのボードと、採寸してつくるウエットスーツ。</p><span class="go">オーダーについて<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></span></a>
  </div>
 </div></section>
 
 <section class="sec white" id="brands"><div class="wrap">
- <div class="sh"><div><span class="k">Index</span><h2>Shop by <span class="it">category</span></h2><span class="ja">カテゴリから探す</span></div><span class="aside">カテゴリを選ぶと、投稿の検索ページで一覧を表示します。</span></div>
- <ol class="idx" id="idx"></ol>
- <div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
- <div class="bwrap">
-  <div class="sh"><div><span class="k">Our Brands</span><h2>Brands</h2><span class="ja">取り扱いブランド</span></div><span class="aside">ロゴを選ぶと、そのブランドの投稿・入荷情報をまとめて見られます。数字は直近1年の投稿数です。</span></div>
-  <div class="btabs" id="btabs" role="group" aria-label="ブランドの分類"></div>
-  <div class="wall clip" id="wall"></div>
-  <div class="wmore"><button class="btn ink" id="wallMore" aria-expanded="false">すべてのブランドを表示</button></div>
- </div>
+ <div class="bh"><div><span class="k">Our Brands</span><h2>Brands</h2><span class="ja">主な取り扱いブランド</span></div><a class="arw" href="brands.html">All brands<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
+ <div class="wall" id="bhome"></div>
 </div></section>
 
-<section class="sec tone" id="events"><div class="wrap">
- <div class="sh"><div><span class="k">Community</span><h2>Events <span class="it">on the beach</span></h2><span class="ja">RAISE CUP・ビーチクリーン・大会</span></div><a class="arw" href="search.html?c=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E3%83%BB%E5%A4%A7%E4%BC%9A">All events<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
- <div id="evf"></div>
- <ul class="evl" id="evl"></ul>
-</div></section>
-
-<section class="sec visit-s" id="visit"><div class="wrap vg">
- <figure class="vph" style="margin:0"><span class="frame wipe"><picture><source type="image/webp" srcset="img/about.webp"><img src="img/about.jpg" alt="RAISE SURF の店舗外観とスタッフ" width="600" height="600" loading="lazy"></picture></span><figcaption>RAISE SURF 店頭</figcaption></figure>
+<section class="sec dark" id="visit-top"><div class="wrap vt">
+ <figure style="margin:0"><span class="frame wipe"><picture><source type="image/webp" srcset="img/about.webp"><img src="img/about.jpg" alt="RAISE SURF の店舗外観とスタッフ" loading="lazy"></picture></span></figure>
  <div>
   <span class="status" id="vStatus"><i aria-hidden="true"></i><span></span></span>
   <h2>Visit <br>the shop<span class="it">Soga, Chiba — 5 min from the station.</span></h2>
-  <table class="hours" id="hours"><caption>Open hours</caption><tbody>
-   <tr data-d="1,2,3,4,5,6"><th scope="row">月〜土</th><td>12:00–21:00</td></tr>
-   <tr data-d="0"><th scope="row">日・祝</th><td>15:00–20:00</td></tr>
-  </tbody></table>
-  <p class="vnote">臨時休業・連休は、毎月の営業スケジュール投稿でお知らせします。<button id="schedBtn" hidden>今月の営業スケジュールを見る</button></p>
-  <dl class="vrow"><dt>Access</dt><dd>千葉県千葉市（京葉線 蘇我駅から徒歩5分）</dd><dt>Contact</dt><dd>InstagramのDM（@raisesurf）または店頭にて</dd></dl>
-  <div class="acts"><a class="btn" href="https://maps.app.goo.gl/u7Rg5p1ma2siDhhj6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Googleマップで開く</a><a class="btn ghost" href="https://ig.me/m/raisesurf">DMで問い合わせ</a></div>
+  <dl class="hrs"><dt>月〜土</dt><dd>12:00–21:00</dd><dt>日・祝</dt><dd>15:00–20:00</dd></dl>
+  <p>千葉県千葉市・京葉線 蘇我駅から徒歩5分。臨時休業・連休は毎月の営業スケジュール投稿でお知らせします。</p>
+  <div class="acts"><a class="btn" href="access.html">営業時間・アクセス</a><a class="btn ghost" href="about.html">RAISE SURFについて</a></div>
  </div>
 </div></section>
-
-<section class="igb" id="follow"><div class="wrap">
- <div class="igh"><div><span class="k w">Follow</span><h2><a href="https://www.instagram.com/raisesurf/">@raisesurf</a></h2></div><p>入荷、キャンペーン、波とイベントの様子は、Instagramで発信しています。</p></div>
- <div class="igg" id="igg"></div>
- <div class="acts"><a class="btn" href="https://www.instagram.com/raisesurf/">Instagramをフォロー ↗</a><a class="btn ghost" href="search.html">サイトで投稿をさがす</a></div>
-</div></section>
 </main>
+
+<nav class="rel" aria-label="ほかのページ"><div class="wrap"><div class="rel-h"><span class="k">Explore</span><h2>More from <span class="it">RAISE SURF</span></h2></div><div class="rlg"><a class="rl" href="school.html" data-rel="school"><small>S</small><b>Surf School</b><span>サーフスクール</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><a class="rl" href="custom.html" data-rel="custom"><small>C</small><b>Custom Order</b><span>カスタムオーダー</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><a class="rl" href="brands.html" data-rel="brands"><small>B</small><b>Brands</b><span>取り扱いブランド</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><a class="rl" href="team.html" data-rel="team"><small>T</small><b>Team Raise</b><span>チームライダー</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><a class="rl" href="events.html" data-rel="events"><small>E</small><b>Events</b><span>イベント・大会</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><a class="rl" href="about.html" data-rel="about"><small>A</small><b>About</b><span>私たちについて</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><a class="rl" href="access.html" data-rel="access"><small>A</small><b>Access</b><span>営業時間・アクセス</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><a class="rl" href="search.html" data-rel="news"><small>N</small><b>News</b><span>投稿をさがす</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div></div></nav>
 
 <footer class="ft"><div class="wrap">
  <div class="fcols">
   <div><span class="lg"><img src="img/logo.jpg" alt="" width="44" height="44" loading="lazy">RAISE SURF</span><p>千葉県千葉市・京葉線 蘇我駅から徒歩5分<br>月〜土 12:00–21:00／日・祝 15:00–20:00</p></div>
-  <div><h4>Explore</h4><a href="index.html#latest">最新の投稿</a><a href="index.html#story">RAISE SURFについて</a><a href="index.html#team">ライダー</a><a href="index.html#events">イベント</a><a href="search.html">投稿をさがす</a></div>
-  <div><h4>Service</h4><a href="index.html#school">サーフィンスクール</a><a href="index.html#custom">カスタムオーダー</a><a href="index.html#brands">取り扱いブランド</a><a href="index.html#visit">営業時間・アクセス</a></div>
+  <div><h4>Explore</h4><a href="index.html">トップ</a><a href="search.html">ニュース・投稿をさがす</a><a href="about.html">RAISE SURFについて</a><a href="team.html">チームライダー</a><a href="events.html">イベント・大会</a></div>
+  <div><h4>Service</h4><a href="school.html">サーフスクール</a><a href="custom.html">カスタムオーダー</a><a href="brands.html">取り扱いブランド</a><a href="access.html">営業時間・アクセス</a></div>
   <div><h4>Follow</h4><a href="https://www.instagram.com/raisesurf/">@raisesurf ↗</a><a href="https://www.instagram.com/andy_raisesurf/">@andy_raisesurf ↗</a><a href="https://maps.app.goo.gl/u7Rg5p1ma2siDhhj6">Googleマップ ↗</a></div>
  </div>
  <p class="word" aria-hidden="true">RAISE SURF</p>
@@ -795,191 +142,7 @@ dialog::backdrop{background:#000000e0}
  <button class="mb mx" id="dClose" aria-label="閉じる" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div></div></dialog>
 
-<script id="data" type="application/json">[{"k":"Dgc5B5Mn7xX","d":"2026-12-02","c":"スクール・ライダー","b":"RAISE SURF","t":"Japan Surf Trip 四国・浜松の車旅","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/Dgc5B5Mn7xX/","x":"［Japan Surf Trip］\n\n11月初旬、波を求め、行き先は決まらない\n全く無計画な波次第のNO PLANの車旅へ🚙🌬️\n\n日本の南海上へ進路を進める台風31号に期待をし、静岡〜四国方面へ向かいました\n\n台風のウネリが入る、\n初めての浜松エリアでデカい波に興奮し　\n誰も居ない海で、不安ながらも貸切と前向きに入水したところ\nゲット不可能レベルな\nセットダブルくらいのハードな波で\nいきなり筋肉痛となるスタートで始まりました\n（これは誰も居ないわけだと感じる）\n\nその後色々と情報を見ながら、四国へ移動\n（波情報が少ないので天気図を頼りに）\n\n淡路島を超え、徳島から生見方面へ向かい宍喰で入水\n行き先々で出会うサーファーはとても優しく\n波情報はもちろん、駐車場の停めるところまで親切に教えてくれました🙏感謝\n\n犬と泊まれるトレーラーハウス「B&MSURF&CAFE+LOGDE」も\nとても居心地よく大満足！\nまた行きたい場所になりました\n\nそこでの情報を元に、遠ざかる台風の東ウネリを求め四万十方面へ\n\n四万十エリアでは、コンスタントに腹〜頭サイズまで、色々な波で楽しめ\n気づくと四国で４泊\n水が綺麗で波のスープは水色🩵\n食べ物も美味いし、水温も温かいし\n海、山、川の景色が最高でした\n\n四国を堪能し、帰りは浜松へ\n偶然来ていた増子と合流し\nジュシンProとセッション！\n\n波も良くとても良い旅となりました\n出会った皆んなに感謝です🙏\n\nいつも感じるのは、日本はとても広く\nまだ行ったことない素敵な所がたくさんあること\n\nそして千葉は本当に波に恵まれ\nコンスタントに波が良いこと\n\n出会ったサーファーは皆「千葉行きたい、波良いですよね」と\n\n確かに波情報みても常に千葉は点数が高い\n離れると千葉の凄さに気づかされます🙏\n\n今旅は車で🚙約2,500キロ走りました\nグアムまでの距離だそうです笑\n\n@mashikotakanori \n@jushin.osakabe \n@mihoko911","iw":900},{"k":"DgZ1UxoBGOc","d":"2026-12-01","c":"お知らせ","b":"RAISE SURF","t":"12月の営業スケジュール","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DgZ1UxoBGOc/","x":"【2026年12月の営業スケジュール】\n\n今年も早いもので1カ月です\n\n12月は13日(日)に今年ラストの不動堂海岸ビーチクリーンを\n予定しております\n\n今月もよろしくお願いいたします","iw":960},{"k":"DgMVq9TH5dn","d":"2026-11-25","c":"アパレル","b":"OBEY","t":"OBEY 2026 Holiday セットアップ","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DgMVq9TH5dn/","x":"OBEY 2026 Holiday\n生地厚めで裏起毛のジップパーカーとパンツのセットアップ","iw":900},{"k":"Df86cmDsAbm","d":"2026-11-19","c":"ウエットスーツ","b":"4DIMENSIONS","t":"SEALS FLY MODEL","e":"","v":true,"by":"","u":"https://www.instagram.com/raisesurf/reel/Df86cmDsAbm/","x":"4DIMENSIONS\nSEALS FLY MODEL","iw":640},{"k":"Df6xPfCHz9u","d":"2026-11-19","c":"サーフボード","b":"RAISE SURFBOARDS","t":"MID BIG FISH 7'2 カスタムオーダー","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/Df6xPfCHz9u/","x":"-Custom Order-\n\nMID BIG FISH 7’2\nSize 7’2 x 21.3/8 x 2.3/4\n\nTWIN PIN 6’8から２本目となる今回は\nFISHテールのビックフィッシュをカスタムオーダーいただきました\n\n@y.w.t.0910.co.jp ありがとうございます\n\nFULL HAND SHAPE\n@shaped_by_kazuhisa_ogawa","iw":720},{"k":"Df3imnbn5d1","d":"2026-11-17","c":"ウエットスーツ","b":"ROCKHOPPER","t":"KEY ZIP SYSTEM","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/Df3imnbn5d1/","x":"ROCKHOPPER\nKEY ZIP SYSTEM（人気）\n\n腕まわりにファスナーが干渉しないことで\nパドリング時ストレスを軽減する独自ファスナーレイアウト\n\nフラップを上げて被る事で、一緒にファスナーも付いてくる優れもの\n\n@nextlevel.wetsuits","iw":720},{"k":"Df1TzDaBq0h","d":"2026-11-16","c":"ギア・雑貨","b":"TLS","t":"ネオプレーン ポリタンクカバーセット","e":"","v":true,"by":"","u":"https://www.instagram.com/raisesurf/reel/Df1TzDaBq0h/","x":"TLS NEOPRENE POLYTANK COVER SET\n12L ➡︎4600円+tax\n20L➡︎5000円+tax\n\n寒い冬にサーファーマストアイテム\n海上がりは温かいお湯で温まりたいですね\n\nポリタンク用保温に優れたネオプレーン製のカバー付きポリタンセット入荷！\n\nポリタンクと一体型は給水〜使用まで手間いらず","iw":675},{"k":"DfuGIcekrfx","d":"2026-11-14","c":"アパレル","b":"","t":"新作パーカー（スタッフ着用）","e":"","v":false,"by":"yuugo2459","u":"https://www.instagram.com/yuugo2459/p/DfuGIcekrfx/","x":"🆕パーカー\n裏起毛になっていてこれからの寒い時期に最高です。\nデザインもシンプルでどんな服装でも着れる一枚です。\n\n@raisesurf","iw":900},{"k":"DftfNmyn8dl","d":"2026-11-13","c":"アパレル","b":"POLER","t":"POLER 2026 FALL 防寒キャップ＆ネックウォーマー","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DftfNmyn8dl/","x":"POLER 2026 FALL\nオシャレに防寒できる耳あて付きのキャップとネックウォーマーが入荷しました！","iw":960},{"k":"DfgkEJ5k3ay","d":"2026-11-08","c":"イベント・大会","b":"CHANNEL ISLANDS","t":"CI 2026 JAPAN TOUR が来店","e":"","v":false,"by":"cisurfboards_japan","u":"https://www.instagram.com/cisurfboards_japan/p/DfgkEJ5k3ay/","x":"Thank you so much🤙🤙🤙\n@raisesurf @andy_raisesurf\n@cisurfboards 2026 JAPAN TOUR🇯🇵🇯🇵🇯🇵\nwith @mikeyfebruary\nSupported by @maneuverline.surfjp\n🤝🤝🤝😊😊😊","iw":960},{"k":"DfPOLxzn2Oc","d":"2026-11-02","c":"イベント・大会","b":"RAISE SURF","t":"千葉西カップ 6名が入賞","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DfPOLxzn2Oc/","x":"千葉西支部の今年最後のイベント！\nRAISE SURFからは22名がエントリーの中、6名が見事入賞👏\n波数が多く乗る波のチョイスが難しく、パワーのあるハードなコンディションの中、選手の皆さま本当にお疲れ様でした！それぞれに得るものはあったと思います。\n\n大会運営と地元ローカルの皆さまにも心より感謝申し上げます。\n@nsa_chibawest\n@slackers_factory\n\nRAISEチーム一丸となって選手の応援も熱かったです🔥朝早くから応援に来てくれた皆さまありがとうございました🙏","iw":960},{"k":"DfKFwW3H05E","d":"2026-10-31","c":"お知らせ","b":"RAISE SURF","t":"11月の営業スケジュール","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DfKFwW3H05E/","x":"11月の営業スケジュール🗓️\n\n11月１日(日)  は旧かんぽにて、「千葉西カップ2026」開催の為、お店は臨時休業とさせていただきます\n\nRAISEから22名がエントリー\n頑張る皆んなを応援しましょう！\n\n11月は大型連休をいただきます\nご不便をおかけし申し訳ございません\n\n日本の南海上にある台風の恩恵を求めて\nアンディと一緒に日本放浪記へ行ってきます\n\n11月もよろしくお願いいたします","iw":960},{"k":"DfHhgzjH-jg","d":"2026-10-30","c":"イベント・大会","b":"CHANNEL ISLANDS","t":"CI TEAM 来店（マイケル・フェブラリー／村上舜）","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DfHhgzjH-jg/","x":"Thanks CI team\n\n−CHANNEL ISLAND SURFBOARDS -\n\nCI TEAMがご来店！\nあのスタイルマスターの“マイケル•フェブラリー“と、\nスピード感&アグレッシブなサーフィンがハンパではない日本を代表するトップサーファー“村上 舜”がご来店\n\n平日にも関わらず、たくさん集まってくれました\n来期リリースの新しいTwinも楽しそうで気になります\n\nAndyもはしゃいでおりました\n\nお忙しい中ご来店ありがとうございました🙇\n\n@cisurfboards_japan\n@mikeyfebruary\n@shunmurakami_mobb\n@hiromorichan_okajima\n\n@andy_raisesurf","iw":900},{"k":"De1VREyHzQj","d":"2026-10-23","c":"アパレル","b":"RAISE ORIGINAL","t":"RAISE ORIGINAL 2026 FALL","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/De1VREyHzQj/","x":"RAISE ORIGINAL 2026 FALL\n\nパイル生地の薄手のジップパーカー、ロンT、薄手のフードなしのスウェット、裏起毛のフードスウェットを胸元ワンポイントの落ち着いたデザインでラインナップ！","iw":960},{"k":"Des90ZeHzUS","d":"2026-10-19","c":"イベント・大会","b":"RAISE SURF","t":"第60回全日本サーフィン選手権 レポート","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/Des90ZeHzUS/","x":"「第60回全日本サーフィン選手権大会」が、10月8日（木）から15日（木）まで、福島県南相馬市の北泉海岸を舞台に開催されました\n\nRAISEから10名が参戦し、前半はトリプル台風などの影響から、ビッグスウェル（セットダブル）が北泉海岸に届き、会場を移動して行うなど、非常にタフな戦いを強いられました\n \nその中でも1番盛り上げてくれたのは\nライダー中村光喜！\nコロナ禍の5年前、ここ北泉海岸にて全日本チャンピオンに見事輝き\n再びこの地で頂点へと期待を胸に\n新たな年齢枠となった強豪揃いのシニアにて、得意のバックサイドでは超絶なターンから、どデカい波のクリティカルポディションへ、パワーある波での超難度の着地を決め\nエクセレントスコアを連発！\n現地の応援はもちろん、 画面越しにLIVEで応援していたみんなを湧かせてくれました\n\n結果は惜しくもSFで敗退となり\nファイナルまであと一歩でしたが\n名だたる選手や元プロを撃破し\n会場を沸かせてくれるサーフィンは\n王者の貫禄を感じました\n\nBBマスタークラスでは、元RAISEスタッフの経歴をもつ「田村則子」が昨年全日本４位から、今年は見事２位と大健闘の準優勝🥈となりました\n波もセットダブルと、沖の選手が肉眼で見えない程の特大ウェーブのハードコンディションでよく闘いました\n来年こそ優勝🏆期待してます！\n\nそして、産後から復帰したライダー「小林愛理」\n５年前ここ北泉海岸での全日本にて惜しくもSFで敗退し\n今回リベンジを兼ねたSWウィメンクラスの復帰戦は、運命的に同じAポイント\n順当に勝ち進みハードなコンディションの中\nSFでは6.25ptと5.25ptと2本まとめ１位でファイナルへ進みました\nファイナルでは良い波を掴めず\n惜しくも４位でしたが、前回結果よりも好成績でフィニッシュ！\n堂々の全国４位となりました\n\n他の選手もハードなコンディションの中お疲れ様でした\n上手い選手はデカい波でのターンが違いました\n来年に向けて頑張っていきましょう！\n\n千葉西支部は総合４位にてフィニッシュ\n応援も一際会場で目立っていました\n\n出場された選手の皆様、応援に駆けつけた皆様、大会会場を貸していただきました地元住民の皆様、ローカルサーファーの皆様ありがとうございました\nそして千葉西支部の皆様お疲れ様でした\n\n@mitsuyoshi.nakamura.5\n@airi_surf_","iw":720},{"k":"Dei3S-7xIle","d":"2026-10-15","c":"イベント・大会","b":"RAISE SURF","t":"不動堂海岸ビーチクリーン 第14回（10/18）","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/Dei3S-7xIle/","x":"【不動産海岸ビーチクリーンのお知らせ】\n\nいつもたくさんの皆さまにご協力いただき\n誠にありがとうございます\n\n２ヶ月に一度開催しております\n不動堂海岸ビーチクリーン\n\n前回台風の影響で中止となり\n今回14回目の開催は、10月18日（日）となります。\n\nみんなが楽しむ場所を\n少しでも綺麗に繋げていきたいと思います\n誰でもお気軽にご参加いただけると嬉しいです🙇\n\n何卒、ご協力の程よろしくお願い致します\n\n▪︎日時: １０月１８日（日）11:00〜\n▪︎会場: 不動堂海岸\n海に突き当たり北側(左側)の駐車場集合\n\n※ビーチクリーン参加の方駐車場代は無料です\n駐車場🅿️入口受付にて、ビーチクリーン参加とお声がけください\n\n不動堂海岸にて、ビーチクリーン前に\n朝イチ一緒にサーフィンやりましょう！\n\n SURF\n@radixsurf\n@raisesurf\n\nraisesurf レイズサーフ\nご協力よろしくお願いします致します","iw":960},{"k":"DeQQ4l7klBe","d":"2026-10-08","c":"イベント・大会","b":"RAISE SURF","t":"第60回全日本サーフィン選手権 開催中","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DeQQ4l7klBe/","x":"第60回全日本サーフィン選手権大会\n@福島県北泉海岸\n\n全国から予選を勝ち抜いた70地区の選手が集結し、台風スウェルが打ち寄せる北泉海岸にて\n激アツな大会が繰り広げられています\n\n LIVEスコア、Youtube Liveは\nNSA（日本サーフィン連盟）のオフィシャルサイト、大会インフォメンションページより見れますのでCheckしてみてください！\n\nGo Team Raise!!!!!\n\n@第60回全日本サーフィン選手権大会\n@北泉海岸\n@raisesurf\nレイズサーフ","iw":900},{"k":"DeHaGrsn5yV","d":"2026-10-05","c":"イベント・大会","b":"RAISE SURF","t":"全日本選手権 TEAM RAISE 10名出場","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DeHaGrsn5yV/","x":"いよいよ10月8日開幕！\n「第60回全日本サーフィン選手権大会」\n全国から予選を勝ち抜いたサーファーが\n福島県南相馬市・北泉海岸にて\n10月8日〜15日の期間で、各地の代表選手が日本一を目指します\n\nチームRAISEから10名が勇者が出場します\n\n【TEAM RAISE】\n\n■ SMメン\n名井 洋紀\n\n■ SMシニア\n中村 光喜\n安藤 勝教\n\n■ SMグランドマスター\n金子 義則\n小田喜 俊幸　\n\n■ LMマスター\n斉藤 裕行\n\n■SWウィメン\n小林愛理　\n\nーQR枠ー\n■ LMグランドマスター\n弦田 勢\n\n■BWシニア\n眞野 亜吏紗\n\n■BWマスター\n田村則子\n\nみなさん応援よろしくお願いいたします🙇\nLIVE配信もあります！（NSA大会ページより）","iw":565},{"k":"DeDdVLTH_9T","d":"2026-10-03","c":"アパレル","b":"OBEY","t":"OBEY 2026 FALL","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DeDdVLTH_9T/","x":"OBEY 2026 FALL","iw":960},{"k":"DeBURzaH_lT","d":"2026-10-02","c":"アパレル","b":"POLER","t":"POLER 2026 FALL","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DeBURzaH_lT/","x":"POLER 2026 FALL","iw":960},{"k":"Dd6Orjhn4ob","d":"2026-09-30","c":"イベント・大会","b":"RAISE SURF","t":"RAISE CUP 打ち上げ","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/Dd6Orjhn4ob/","x":"大会の後はみんなでサーフィン！\n\n打ち上げは大会の各クラスの優勝者にはまぐりをご協賛いただいた『南風亭』 @nanputei99 にて45名の方々にご参加いただきました！美味しい食事をたくさんありがとうございました🙏","iw":960},{"k":"Dd38wG4H5mP","d":"2026-09-29","c":"イベント・大会","b":"RAISE SURF","t":"RAISE CUP 2026 ありがとうございました","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/Dd38wG4H5mP/","x":"🤝 RAISE CUP 2026 🤝\n\n雨や台風が続く中、天気にも恵まれ、たくさんの方々の支えがあり大会を無事に開催することができました。\n\n朝早くから設営の手伝い、運営を支えてくれた皆さま、ご協賛いただきました皆様、応援にかけつけてくださった皆さま、本当にありがとうございました🙏\n\n会場で動き続けるスタッフの皆さんの姿を見ていると、この大会は本当にたくさんの人の温かい思いと力で成り立っているんだと、改めて感じます。\n\n来年も、たくさんの笑顔が集まる大会を開催できるよう頑張ります！\n\n一緒にこの一日をつくってくださり、ありがとうございました。関わってくださったすべての皆さんに、心より感謝申し上げます。🙇🏻🙇🏻‍♀️\n\n@brooks_surfgarage\n@oneill_jpn_tw\n@spex_maki\n@4dimensions_surf\n@fcs_japan\n@michinorijouho\n@paint8mission\n@masaojackie_surf\n@ode_ka2mi\n@stance_japan\n@mashikotakanori\n@jam_company\n@nextlevel.wetsuits\n@youpaint.yp\n@polerjapan\n@nobby.78\n@one_world_ltd\n@nanputei99\n@ug8300","iw":900},{"k":"Dd3aaqvn74n","d":"2026-09-29","c":"イベント・大会","b":"RAISE SURF","t":"RAISE CUP ファイナリスト","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/Dd3aaqvn74n/","x":"◆レジェンドクラス ファイナリスト\nFINALとは思えないチーム感が出ていて、RAISEファミリーカップならではのステキな1枚✨\n\n◆B1クラス　ファイナリスト\n◆B2クラス　ファイナリスト","iw":960},{"k":"Dd2lYdPH-3n","d":"2026-09-28","c":"イベント・大会","b":"RAISE SURF","t":"RAISE CUP チームチャレンジ","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/Dd2lYdPH-3n/","x":"プログラム最後を盛り上げるのは5人1組で戦う\nチームチャレンジ！\n\n🟥OYGS\n⬜️VIBES\n🟨片貝BOYZ\n\n🟦Cocomi & Meina\n⬜️team タイガ\n🟨どんぐり会\n🟥8mission\n\n大会終了後はみんなでビーチクリーン！\n\n九十九里で有名中ばんやのお弁当🍱\n今年も美味しかったです🙏","iw":960},{"k":"Dd2dAVmHxzB","d":"2026-09-28","c":"イベント・大会","b":"RAISE SURF","t":"RAISE CUP 当日の様子","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/Dd2dAVmHxzB/","x":"海に入ったら真剣に！海からあがれば笑って話して応援して、RAISE CUPを楽しむみんなの笑顔が最高でした😊\n\nサーフィンを通して出会い、年齢関係なく「サーフィンが好き！」という気持ちで繋がるみんなを見ていて、改めてRAISE最高！！と思える一日でした。","iw":960},{"k":"Dd1tuHCn_Ip","d":"2026-09-28","c":"イベント・大会","b":"RAISE SURF","t":"RAISE CUP 2026 結果","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/Dd1tuHCn_Ip/","x":"🏆 RAISE CUP 2026 🏆\n\n雨や台風が続いた中でしたが、当日はお天気にも恵まれ、最高のコンディションで大会を開催することができました🌊☀️\n\n10代から60代まで、幅広い世代のサーファーがエントリー。\n\nそれぞれのスタイルで、熱いライディングを見せてくれました🔥\n\n勝負に挑む真剣な表情も、仲間と喜ぶ笑顔も、全部が最高！\n\n入賞した皆さん、おめでとうございます🏆✨\nそして参加してくれたすべての選手の皆さん、本当にありがとうございました！\n\n大会結果は！！！！\n\nA1クラス\n優勝　オガワ　トシマサ\n2位  イワダテ　ヨウスケ\n3位　クニマツ　ノブタカ\n4位　ヒロセ　コウガ\n\nA2クラス\n優勝　マツイ　トシキ\n2位　マキノ　リョウ\n3位　ミヤザキ　サトシ\n4位　トダ　ユウヤ\n\nAクラス　ベストライディング賞　\nオガワ　トシマサ\n\nレジェンドクラス\n優勝　ムトウ　タツヤ\n2位　スギタ　アユム\n3位　キタムラ　トクタロウ\n4位　カネコ　ヒサヒコ\n\nレジェンドクラス　ベストライディング賞\nスギタ　アユム\n\nB1クラス\n優勝　ヒロセ　ジンガ\n2位　ヒロセ　アヤ\n3位　カクライ　イクト\n4位　サトウ　タイガ\n\nB2クラス\n優勝　オガワ　ユウジ\n2位　コハヤカワ　ヨシノリ\n3位　カワサキ　カズヤ\n4位　サワムラ　コウイチロウ\n\nBクラス　ベストライディング賞\nヒロセ　ジンガ\n\nチームチャレンジ\n優勝　片貝BOYZ","iw":960},{"k":"DdgT2usn_Qb","d":"2026-09-20","c":"アパレル","b":"OBEY","t":"OBEY 2026 FALL Men's & Women's","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DdgT2usn_Qb/","x":"OBEY 2026 FALL\nMen’s & Women’s","iw":960},{"k":"DdY2ayRH2Y1","d":"2026-09-17","c":"ギア・雑貨","b":"POST GENERAL","t":"フリースブランケットほか雑貨","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DdY2ayRH2Y1/","x":"POST GENERAL の雑貨でお家時間を快適に✨\n\n•フランネル フリースブランケット\n柔らかな手触りが心地よい、フリースブランケット。\nフランネル生地のようなやわらかさと滑らかな手触りを再現した、上質なフリース素材を使用しています。\n90×150cmの大判サイズ　¥4200+tax\n\n•HANG LAMP TYPE3 ¥8000+tax\nUSB充電式のLEDランプをデスクランプとして使えるクリップ式の専用アームが付属された斬新なデザイン。専用アームは長さ調整ができ、LEDランプ部分は取り外し可能で単体でも使用できるようにハンガーがついています。\nまたランプ本体の底面にマグネットが内蔵されており、ライフシーンに応じて多様な使い方ができます。\nハングランプリチャージャブルユニット同様にリモコンでの調光が可能で、バッテリー容量とルーメンがグレードアップしたシリーズ最高スペックのモデルとなります。\n\nハイモード （フル充電時） LUMEN : 約200 / 連続点灯 : 約4時間\nミドルモード （フル充電時） LUMEN : 約100 / 連続点灯 : 約9時間\nローモード （フル充電時） LUMEN : 約10 / 連続点灯 : 約36時間以上\n\n•トゥーゴー クッションカバー　¥3000+tax\n市販の45cm角のヌードクッションをお使いいただけます。","iw":900},{"k":"DdYN7B0n9Ah","d":"2026-09-16","c":"ウエットスーツ","b":"4DIMENSIONS","t":"2026 FW オーダーキャンペーン","e":"2026-11-30","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DdYN7B0n9Ah/","x":"📢 4DIMENSIONS WETSUITS\n2026 FW ORDER CAMPAIGN\n\n4D WETSUITS 2026 FW\nORDER CAMPAIGN START!!\n\nこれからの冬のサーフィンを、\nもっと快適に、もっと自由に。\n\n高いフィット感と機能性で人気の\n4D WETSUITS\n2026 FWモデルのオーダーキャンペーンがスタート！\n\n🔥 CAMPAIGN SPECIAL PRICE\n\n✔ 本体価格から ¥10,000 OFF\n✔ サイズオーダー無料\n✔ 26-27 FW 全モデル対象\n※CELLシリーズはサイズオーダー無料のみ\n\n📅 期間：9.16 → 11.30\n\n冬のサーフィンは、ウェットスーツ選びが重要。\n「寒さを我慢する」のではなく、\n自分に合ったウェットスーツで冬も思いっきり楽しみましょう！\n\nサイズやモデル選びなど、\n初めての方もお気軽にご相談ください🤝\n\nRAISESURFでは、実際の使用環境やサーフィンスタイルに合わせて、\n最適なウェットスーツをご提案します。\n\n@4dimensions.jp\n@4dimensions_women","iw":899},{"k":"DdORrXsH2j2","d":"2026-09-13","c":"サーフボード","b":"RAISE SURFBOARDS","t":"新素材テストボード HIDENSITY 2.0 EPS","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DdORrXsH2j2/","x":"RAISE SURFBOARD\nNEW MATERIAL TEST BOARD\nHIDENSITY 2.0 EPS\nHALF CARBON\n\nHIDENSITY EPS発泡密度のが違う\n新しいブランクスをテストを開始しました！\n\nライダー@mitsuyoshi.nakamura.5\n\nシェーパー@shaped_by_kazuhisa_ogawa","iw":900},{"k":"DdD5DOrH81G","d":"2026-09-09","c":"ウエットスーツ","b":"SPE-X","t":"EARLY WINTER CAMPAIGN 26","e":"2026-11-30","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DdD5DOrH81G/","x":"SPE-X WETSUITS\nEARLY WINTER CAMPAIGN 26\n\n今年の冬を、もっと快適に。\nそして、もっとお得に。\n\nSPEXウェットスーツのウィンターキャンペーンがスタートしました！\n\n🔥 期間：9/1（火）〜11/30（月）\n\n今回のキャンペーンは、かなりお得です。\nさらに原材料高騰から各メーカー値上がりしてますが\nSPEXはお値段据え置きと嬉しい限り！\n\n🎉 CAMPAIGN CONTENT\n\n① ¥10,000 OFF\n対象モデルのオーダーで\n10,000円OFF！\n\n② オーダーチャージ 10% FREE\n通常かかるオーダーチャージが\n10%無料！\n\nさらに――\n\n③ The Chill KILLER DRY(ドライスーツ)をご注文の方へ\n🎁 SUPER HOOD Light（ONE SIZE）をプレゼント！\n\n対象モデルは\n・The Jonathan\n・The BOLT\n・The Chill KILLER\n\nこれから本格的に寒くなる前に、\n自分の身体に合わせた最高の冬用ウェットを準備するなら今。\n\n冬の海で「寒いから入らない」ではなく、\n寒くても海に入りたくなるウェットスーツを🏄‍♂️\n\n♫\n1番人気のモデルは胸元ファスナー(チェストジップ)の“The Jonathan\"モデル\n開口部がガバッと開き、驚くほど着脱が余裕です\n体が硬い方でも、簡単に脱ぎ着ができます\n\nそして、今年は自身のリクエストから商品化となった\nALL３mmのセミドライで、腰から膝上までが５mm厚となる\n新しい5x3mmのセミドライを展開！\n腰〜股部を5mmにするメリットは、腰回りの保温性を上げるのはもちろん\n股部分の浸水リスクを大幅に軽減する狙いです\n動きやすいのに温かい、浸水しない耐久性の強いウェットスーツを・・・\n(通常の5x3mmももちろんオーダー可能です)\n\n■The Jonathan ¥116.000〜\n\nそれと、ヤバイのはSPEXのドライスーツです！\n糸で縫わない、代わりにシームテープ加工が主流ですが\n糸で縫わず、シームテープ加工もない\n接着のみで仕上げたドライスーツ！\n絶対的自信の接着技術は、まさに老舗職人が手掛ける神技！\nALL２mmとALL３mmの展開です\n従来のドライスーツを覆す軽さで寒さと無縁のサーフィンを体感してください\n\n■The Chill KILLER ¥133.000〜\n\nSPEXのフィット感と機能性を、\nぜひ店頭で体感してください。\n\nウェットスーツのご相談・採寸・オーダー受付中です。\n\n@spex_wetsuits","iw":960},{"k":"DdBNsQhH_ZQ","d":"2026-09-08","c":"ギア・雑貨","b":"Db","t":"Ramverk Pro Sling Bag 24L 再入荷","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DdBNsQhH_ZQ/","x":"Dbより人気のBagが再入荷！\n\n“Ramverk Pro Sling Bag 24L”\n身体にフィットするスリングバックは容量が24Lとサイズアップし、日常の持ち物はもちろん、ラップトップやカメラインサートの両方を収納可能！\n拡張可能なマチ付きで、荷物が増えても収納力がアップできる便利なデイユースバック！\n\n定番のバックパック『Hugger』は25Lと30Lを追加しました\n\n2026 FIFAワールドカップで\nDbはノルウェー代表チームをサポートし、\nハーランドがDbのアルミラゲージを引く姿をよく目にしました","iw":960},{"k":"DdBIqOvH3oS","d":"2026-09-08","c":"ウエットスーツ","b":"O'NEILL","t":"セミドライ・ジャーフル オーダーキャンペーン","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DdBIqOvH3oS/","x":"O'NeiLLより、セミドライもジャーフルも\nお得にオーダーするなら今がチャンスなキャンペーンのお知らせ📢🉐\n\nそろそろウィンターシーズンを楽しむためセミドライの準備も大切ですが、\nまだまだこれから活躍するシーガルやジャーフルも、\nオーダー料無料➕本体価格より10%オフ、さらにビーチポンチョもプレゼント🎁\nと、このキャンペーン300着限定ですので、お早めにオーダーをおすすめします！マジでお得です\n\n-O'NeiLL−\n『エンドレスサマー応援キャンペーン』\n【期 間】\n2026年9月10日（木）～10月31日（土）\n\n【特 典】\n● サイズオーダー料が無料！\n● 本体価格から10%引き！\n● 便利な「お着換えポンチョ」プレゼント！\n\n【対 象】 先着300着限定\n2026SS・2026FW プロパーカタログ掲載のオーダースーツ\n※EPICシリーズ、グロメッツプログラムは対象外です","iw":901},{"k":"Dc5YyEdH3FJ","d":"2026-09-05","c":"ウエットスーツ","b":"RAISE WETSUITS","t":"オリジナルセミドライ 値上がり前特価","e":"2026-09-13","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/Dc5YyEdH3FJ/","x":"一年中サーフィンを楽しむ必須アイテム\nセミドライが、値上がり前特価で超お得🉐にオーダーできるスーパーチャンスのご案内です！\n\n■３x３mmセミドライ ¥70.000+税\n■５x３mmセミドライ ¥75.000+税\n\n（オールジャージのセミドライも可能）\n\n⚠️期限: ９月１３日(日)のオーダーまでに限り\n\nあと１週間ですが、超お得ですのでこのチャンスはテイクオフです！\n\n期限後は¥11000〜¥12000値上がります\n\n2026年より国内トップメーカーと共同開発にてスタートした『RAISEオリジナルウェットスーツ』\n何度もテストを重ね申し分ないクオリティを確信し、もっと気軽にサーフィンを楽しんでいただけるよう、高品質でお手頃価格のウェットスーツを提案します\n\nしかしながら、昨今の社会情勢から原材料高騰による生地の値上げにより価格が少し上がってしまいます\n\nこの価格でフルオーダーは破格ですので\nコスパ抑えたい方は是非ご利用ください\n\n詳しくは店頭でお気軽にご相談ください","iw":900},{"k":"Dc5GZDJn49h","d":"2026-09-04","c":"アパレル","b":"OBEY","t":"OBEY 2026 FALL","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/Dc5GZDJn49h/","x":"OBEY 2026 FALL","iw":900},{"k":"Dc3HnpNtCH9","d":"2026-09-04","c":"お知らせ","b":"RAISE SURF","t":"9/6 ビーチクリーン中止","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/Dc3HnpNtCH9/","x":"９月６日（日）　不動堂海岸でのビーチクリーンは、台風接近に伴う悪天候予報のため\n開催中止となります\n\nまた次回決まり次第ご案内させていただきますので、よろしくお願いいたします🙇","iw":960},{"k":"Dcp9klrOREy","d":"2026-08-30","c":"お知らせ","b":"RAISE SURF","t":"9月の営業スケジュール","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/Dcp9klrOREy/","x":"Raise schedule for September\n［９月の営業スケジュール］\n\nまだまだ暑い日が続きますが、少しずつ秋の気配も感じる季節になってきました。\n\n🏖️ 9/6（日）不動堂ビーチクリーン\nいつもお世話になっている海へ、みんなで感謝を込めて。\nお時間のある方は、ぜひご協力よろしくお願いいたします\n\n🏄‍♂️ 9/27（日）RAISE CUP 2026\nいよいよ開催！\nRAISEユーザーの皆さんと楽しむ、年に一度のスペシャルイベント🔥\n参加される皆さん、最高の一日にしましょう！\nエントリー受付中です（9/13まで）\n\n9月も海・サーフィン・仲間との時間を思いっきり楽しんでいきましょう🌊\n\n皆さまのご来店お待ちしております！","iw":960},{"k":"DcnOLTBhdYc","d":"2026-08-28","c":"ギア・雑貨","b":"SEXWAX","t":"10月から価格改定","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DcnOLTBhdYc/","x":"SEXWAX\n10月1日より価格改正のお知らせ\n\n500円から600円に値上げとなります！\n\n円安や中東情勢の影響による原油価格高騰の影響ですって\n値上げ前に買え貯めですね！","iw":960},{"k":"Dcc6ycWoDSb","d":"2026-08-24","c":"アパレル","b":"OBEY","t":"OBEY 冬物入荷","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/Dcc6ycWoDSb/","x":"早くもOBEYの冬物が入荷！！","iw":960},{"k":"DcQYCJIoNua","d":"2026-08-20","c":"ウエットスーツ","b":"ROCKHOPPER","t":"8月オーダーキャンペーン","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DcQYCJIoNua/","x":"ROCKHOPPER & WAVE WARRIORS\n\n早くオーダーするほど🉐得するキャンペーンがスタート！\n\nセミドライなどの秋冬ウェットスーツは８月中のオーダーが1番お得です\n\n９月より原材料高騰により、ウェットスーツも価格改定があります\n\nこんな真夏で冬のウェットとピンときませんが\n8月中は先シーズンの価格から、さらに本体価格より10%オフ\nさらにオーダー料10%オフ\nデザインジャージも11000円が無料と超お得です！\n\nお見逃しなく\n\n※ライダーの友悟、今期カタログデビュー\n\n@yuugo2459","iw":900},{"k":"Db5NmE3ILhq","d":"2026-08-11","c":"ギア・雑貨","b":"OBEY","t":"OBEY COMMUTER BACKPACK","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/Db5NmE3ILhq/","x":"OBEY FALL 2026\nOBEY COMMUTER BACKPACK ¥16000+tax","iw":960},{"k":"Db0OUONoMV9","d":"2026-08-09","c":"アパレル","b":"RAISE ORIGINAL","t":"ドライクールタッチTシャツ 再入荷","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/Db0OUONoMV9/","x":"ドライTシャツ好きの皆さまお待たせしました！\n\n吸水速乾と接触冷感機能を兼ね備えたドライクールタッチTシャツ、新たにアイボリーカラーを加え、RAISEオリジナル再入荷しました！！","iw":960},{"k":"Dbvi9bKICjq","d":"2026-08-07","c":"ギア・雑貨","b":"AGILITY","t":"ヤヌス ロング＆ミディアムウォレット","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/Dbvi9bKICjq/","x":"AGILITY\nヤヌスロングウォレット&ミディアムウォレット\n\nバッグの隙間にスッと収まるフラットな極薄財布！\n薄さをキープしながら程よく容量がある！！\n表裏でバイカラーを楽しめる、イタリアのダブルフェイスレザーを使用しています。","iw":960},{"k":"DbpqFvQoMCi","d":"2026-08-05","c":"ギア・雑貨","b":"TLS","t":"MOBILE PONCHO","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DbpqFvQoMCi/","x":"TLS MOBILE PONCHO入荷\n\nお着替えで便利なポンチョも\nかさばったり、なかなか乾かなかったり\nそんな悩みを解消する新しいポンチョが登場！\n\n超軽量＆超速乾。砂が付きにくいマイクロファイバー素材で、海上がりの着替えをもっと快適に。コンパクト収納でサーフトリップにもおすすめ！\n\n■ 仕様\n・フリーサイズ（ワンサイズ）\n・起毛ではなく毛足の無い薄いタイプなので、砂が付きにくい\n・超速乾＆軽量マイクロファイバー素材\n・干しやすいハンガーループ付き\n・サーフトリップや着替えの時に便利\n・携帯しやすいコンパクトサイズ\n・ポータブルバッグ付き\n\n価格4000円（税込4400円）\n\n■ サイズ（約）\nポンチョ本体：後身丈（1000mm）幅（1400mm）腕の開口部（350mm）\nケースサイズ：H340×W195mm","iw":720},{"k":"DbcUrZhoA2E","d":"2026-07-30","c":"サーフボード","b":"RAISE SURFBOARDS","t":"ONE TRACK LINE × RAISE Edgeing Twinzer","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DbcUrZhoA2E/","x":"ONE TRACK LINE x RAISE\n\n吉川共久プロとのコラボレーションモデル\nEdgeing Twinzer\n\n日本やインドネシアの様々なコンディションで存分にテストを重ね @shaped_by_kazuhisa_ogawa とのリレーシップで誕生した\n吉川プロのこだわりが存分に詰まったモデル！\n\n爽快なスピード感とキレのあるターン\nイージーかつ気持ちい〜いライディングが楽しめるサーフボード！\n\n■SIZE 6’4(193) x 20.15/32(52) x 2.7/16(6.2)\n\nカスタムオーダー随時受付中\n\n@shaped_by_kazuhisa_ogawa\n@onetrackline","iw":960},{"k":"DbNPdQLkdvQ","d":"2026-07-25","c":"サーフボード","b":"RAISE SURFBOARDS","t":"5'3 小波攻略カスタムオーダー","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DbNPdQLkdvQ/","x":"RAISE SURFBOARD\nCustom Order\nBy Hand Shape\n@shaped_by_kazuhisa_ogawa\n\n■SIZE 5’3 x 21.00 x 2.7/16\n■シングル〜ダブル〜Vee\nWIDE SQ TAIL (5 Fin setting）\n\n極小の波やパワーレスの波でも楽しめる小波攻略ボード！\n\nボリュームたっぷりのワイドなアウトラインがリフトを生み出し加速へ繋げ、小波でのストレスを解消します\n\nサーフボードオーダー随時受付中！\nお気軽にご相談ください","iw":960},{"k":"DbLWqbZvoll","d":"2026-07-24","c":"スクール・ライダー","b":"RAISE SURF","t":"サーフィンスクール受付中","e":"","v":true,"by":"","u":"https://www.instagram.com/raisesurf/reel/DbLWqbZvoll/","x":"京葉線蘇我駅から徒歩5分のレイズサーフのサーフィンスクールは、お店の定休日以外の日程で受付中！\n\nお店に7時に集合して、8時から2時間〜2時間半のレッスン!お昼にはお店に戻ります。\n\nお店から海までの送迎付きor現地集合、マンツーマンレッスンorグループレッスンお選びいただけます。\n\nご不明な点などございましたらお気軽にご相談ください！\n\n※ボード、ウェットスーツのレンタルのみは行っておりません。","iw":675},{"k":"DbAkx-UPYrA","d":"2026-07-20","c":"イベント・大会","b":"RAISE SURF","t":"RAISE CUP 2026 開催のお知らせ","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DbAkx-UPYrA/","x":"【RAISE CUP 2026開催のお知らせ】\n\nたくさんの皆さまのご協力の元\n今年もRAISECUPを開催する運びとなりました\n\nRAISECUPはユーザーの皆さまが主役の\nすべてのみんなが楽しめる大会を心がけてます。\n\n老若男女たくさんの皆さまが参加しますので、ユーザの皆さま是非ご参加下さい！\n今年もよろしくお願いいたします\n\n※今年度はサーフボード又はウェットスーツ購入者に限らせていただきます\n\n■開催日時：　２０２６年 ９月２７日（日）\n■開催場所：　九十九里町　不動堂海岸\n■エントリ資格：RAISESURFユーザー（サーフボード又はウェットスーツ購入者に限る)\n\n【クラスカテゴリー】\n■Ａクラス　　 （ちょい当てでもトップでのリエントリーができる）\n■Ｂクラス　　 （初心者レベル～テイクオフから横に滑れる）\n■レジェンド　 （サーフィンに没頭しすぎた５０歳以上）\n■フレッシュマン （サーフィン始めたての新人の男女）\n■チームチャレンジ （５人１組のチーム戦 先着８チーム）\n\n■エントリー費：　７，０００円　（大会記念品、弁当付）\n\n■表彰：各クラス入賞者（４人）にトロフィー及び商品多数\n\n■集合時間：６：００集合　不動堂海岸（有料駐車場に駐車願います）\n\n■エントリー締め切り：　９月１３日（日）\n■お問合せ：　RAISE 043-265-6989","iw":900},{"k":"Da2SiJhIGSm","d":"2026-07-16","c":"ウエットスーツ","b":"O'NEILL","t":"いま得 SUMMER CAMPAIGN","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/Da2SiJhIGSm/","x":"O'NeiLL いま得SUMMER CAMPAIGN\n\nこの暑さの中ですが\nこの冬セミドライをお考えの方は必見です！\n\n原材料費の高騰で、主原料であるネオプレーンゴム（石油系・石灰石系）やジャージ素材のコストが上昇し、この冬のウェットスーツも値上がりがほぼ確定です\n（このご時世あれもこれも値上げ😨）\n\n値上がりを前に、1番お得にセミドライをオーダー出来るキャンペーンは見逃せません。\n\nしかも100着限定なので乗り遅れないように\n\n■特典\n✔︎フルオーダー料無料（通常本体価格より10%）\n✔︎本体価格より１０%off\n（通常よりおおよそ25000円程お安くオーダーできます）\n\n■開催期間\n７月２１日(火)〜８月２０日(木)\n\n✔︎限定１００着（予定数に達し次第終了）\n\n■対象商品\n2025FWプロパーカタログ掲載のオーダースーツ\n※EPICシリーズ・グロメッツは対象外です\n※2025FWカタログ掲載の上代価格は据え置きとなります\n\n冬にオーダーするより、\n今が1番お得🉐ですよ！\n\n是非ご利用ください","iw":928},{"k":"Da2KzU8EUpa","d":"2026-07-16","c":"ギア・雑貨","b":"DECANT","t":"BOXSTAND","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/Da2KzU8EUpa/","x":"DECANT BOXSTAND\n\nボードのWAXアップや、\n椅子やステップ脚立にもなり\n蓋付きの収納ボックスとしても\nあらゆる用途に使える便利アイテム！\n\n折りたたんでコンパクトに収納可能\n\n耐荷重も80kgと軽くて丈夫です\n\n１つあると意外と便利です\n\n■DECANT BOXSTAND （3300円+税）\n\nイスにもなり、いろいろな用途に対応できる、","iw":960},{"k":"DaruOcpoL_P","d":"2026-07-11","c":"イベント・大会","b":"RAISE SURF","t":"大網白里市長杯2026","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DaruOcpoL_P/","x":"大網白里市長杯2026\nポスター表紙は、昨年チャンピオンの\nRAISEライダー 中村光喜🏆\n\n@mitsuyoshi.nakamura.5\n@大網白里市長杯2026\n@shaped_by_kazuhisa_ogawa","iw":900},{"k":"DakXoMuMgpN","d":"2026-07-09","c":"ギア・雑貨","b":"FREEWATERS","t":"日本テレビ「DayDay」で紹介","e":"","v":true,"by":"","u":"https://www.instagram.com/raisesurf/reel/DakXoMuMgpN/","x":"2021年よりRAISE SURFで取り扱っているFREE WATERSのサンダルが日本テレビの”DayDay”で紹介されました！\n\nお店にある商品がテレビに出てると嬉しい！\nアナウンサーの方はさすがですね、感想を言葉にするのが上手ですね👏","iw":675},{"k":"DakPoGBIJAD","d":"2026-07-09","c":"ギア・雑貨","b":"FREEWATERS","t":"リカバリーサンダル在庫","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DakPoGBIJAD/","x":"Free watersのリカバリーサンダルの在庫のお知らせです！個人的にはハーフまたはワンサイズ下げるとかかとのアーチにしっかりフィットします！\n\n◼️製品特徴\n優れた反発力とクッション性により、足の痛みを防ぎ、身体の疲れを軽減します。インジェクションEVAフォームは、従来のフォームサンダルより90%寿命が長く、長期間にわたり快適な履き心地をキープ。\n一日中履いていても疲れにくい、Freewaters独自のコンフォート構造です。\n\n■ APMA認証\nFREEWATERSの製品は、足病医（ポダイアトリスト）によって構成されるAPMA（全米足病医学協会）より公式認証を取得しています。\n足の健康および正常な足の機能を促進する製品として有益であると判断されたモデルです。\n\n■ サステナブル設計\n・アウトソールの30%にリサイクル素材を使用\n・動物性素材不使用（ヴィーガン素材）\n・PFASフリー設計\n・環境配慮型パッケージ使用\n\n■ ウォータープロジェクト\n販売される各ペアが、ウォータープロジェクトの活動を支えています。\nFreewatersは、清潔な飲料水の確保が困難な地域コミュニティへ浄水フィルターの設置や教育支援を行い、より健康的な未来づくりに取り組んでいます。\nあなたの一足が、誰かの「水」につながっています。","iw":960},{"k":"DaXnbuun104","d":"2026-07-04","c":"アパレル","b":"OBEY","t":"OBEY 2027 SS 受注会","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DaXnbuun104/","x":"OBEY\nSPRING & SUMMER 2027\n\n来季の春夏コレクション\nこだわり派の方へ\n自分だけの受注注文受付スタート！\n\n前受注特典は全て10%引きとなります\n来季Tシャツは個人的にはめっちゃハマってます！\nオーダー受注は7月12日(日)までとなります\nこだわり派の皆様、お待ちしております","iw":913},{"k":"DaW4RJoH3EQ","d":"2026-07-03","c":"サーフボード","b":"CHANNEL ISLANDS","t":"CI PRO 20%OFF","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DaW4RJoH3EQ/","x":"CHANNEL ISLANDS SURFBOARDS\n\nSTAB受賞のパフォーマンスモデル\n“CI PRO” （US MADE ）➡︎ 20%off SALE !!!!\n\n税込173.800円が➡︎➡︎139.040円とお買い得！\n\n🉐5’9 x 18.3/8 x 2.1/4 (25.5L)\n🉐5’10 x 18.5/8 x 2.5/16 (26.9L)\n\n限定２本です！　本国カリフォルニアメイドです\n\nブリット・メリックとパーカー・コフィンよって開発され、STAB IN THE DRAK で優勝に輝いた最上パフォーマンスモデル”CI PRO\"\n\nアルメリック CI Pro（CIプロ）はアルメリックの現行モデルの中でNo1のパフォーマンス性能を持つハイパフォーマンスボードです。\n\n中級レベル～エキスパート向けのボードになります。\n\nひとつ上のレベルを目指すサーファーやコンペ派にオススメのモデルです。\n\nダウンザラインの大きなサーフィンや\nポケットに留まるサーフィンを求める方\n特筆すべきは驚くほどの縦への反応の良さです。\nここに当てたいと思うところにボードをスイっと持っていけます。\nポケットの少ないコンディションでもボードが敏感に反応してくれるので2発しか行けない波でも3発入れられます。\nコンペであれば他の選手との差を出してくれること間違いなしです！！\nそのスーパークイックな操作性能はあなたのスキルレベルを間違いなく上げてくれるでしょう。\n\nワンランク、次のレベルへ上げてみませんか？","iw":960},{"k":"DZ9bwDYkbex","d":"2026-06-24","c":"アパレル","b":"STANCE","t":"スニーカーソックス","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DZ9bwDYkbex/","x":"STANCE\nこれからの季節にスニーカーソックスが入荷！プレゼントにもおすすめです！","iw":900},{"k":"DZ6_9-LEa9P","d":"2026-06-23","c":"アパレル","b":"OPTIMISTIC","t":"OPTIMISTIC 再入荷","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DZ6_9-LEa9P/","x":"OPTIMISTIC is Back\nin store now!!\n\n1クール12年の時をえてリバイバルした\n“OPTIMISTIC “\n\nクールでモダンなテイストは健在です","iw":960},{"k":"DZwzpM_uqTT","d":"2026-06-19","c":"イベント・大会","b":"ROCKHOPPER","t":"プロサーファー来店 交流会（6/24）","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DZwzpM_uqTT/","x":"日本の老舗かつ最高峰のウェットスーツブランド、\nROCKHOPPER & WAVE WARRIORSを展開するNEXTLEVELより、\n脇田紗良プロ、浦山哲也プロ、舟橋大吾プロが来店します\n\n楽しい交流会です。皆さま是非ご来店下さい\n\n■日時:2026年6月24日(水) 18:00〜\n■場所:RAISESURF\n\n WETSUITS","iw":960},{"k":"DZt5QDkEU-6","d":"2026-06-17","c":"イベント・大会","b":"RAISE SURF","t":"千葉西支部予選 5名が全日本へ","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DZt5QDkEU-6/","x":"■千葉西支部予選2026■\n\n全日本選手権大会への切符をかけた\n地域予選『千葉西支部予選』\n\n台風の影響で１週間延期となり\nサーフィン道場でもある聖地“志田下”にて２日間かけ行われました\n\nRAISEから26名がエントリーし\n5名が全日本への切符を手にしました！\n\n🏅SMキッズ　2位 上原大和\n🏅SMジュニア 3位 廣瀬虎我\n🏅SM メン 5位 名井洋紀🇯🇵\n🏅SMグランドマスター  2位 金子義則🇯🇵\n🏅SMグランドマスター 3位 小田喜俊幸🇯🇵\n🏅LMマスター 3位 斉藤裕行🇯🇵\n🏅SMウィメン 2位 小林愛理\n🏅SMシニア 中村光喜🇯🇵\n\n10月、福島北泉海岸での全日本選手権へ向けて\n頑張りましょう！\n\n選手の皆さんお疲れ様でした\n惜しくも負けてしまった選手\n挑戦する挑む心に感銘をうけました！\n次へ向けてリベンジしましょう🔥\n\n大会運営、ジャッジの皆さん\n素晴らしい会場を貸していただいたローカルの皆さん\n応援に駆けつけてくれた皆さん\nありがとうございました🙇‍♂️","iw":900},{"k":"DZrcPBSR0zB","d":"2026-06-17","c":"ギア・雑貨","b":"RAINBOW SANDALS","t":"RAINBOW SANDALS 入荷","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DZrcPBSR0zB/","x":"RAINBOW SANDALS","iw":960},{"k":"DZZM2NHkSJB","d":"2026-06-09","c":"アパレル","b":"YOSHIDA CAPS","t":"UV CAP & HAT","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DZZM2NHkSJB/","x":"UV対策にUV CAP &HAT\n\n顔は日焼け止めをつけますが、頭は？\n知ってました？　\nいちばん日焼けする箇所は頭皮なんです\n\n特に、\n* 髪の分け目\n* つむじ周辺\n* 薄毛が気になる部分\n* 短髪で地肌が見える部分\n\nは直射日光を受けやすく、さらに海面からの照り返しもあるため強く日焼けします。\n\n頭皮の日焼けを繰り返すと\nヒリヒリ痛んだり、かゆみがでたり\n髪が細くなる原因の一つになります\n将来的な薄毛リスクを高める可能性があるので注意が必要です⚠️\n\n30〜50代のサーファーで髪のボリュームを気にし始める方は多いので、長時間入る日は「顔より頭皮対策」を優先しても良いくらいです。\n特に夏場は紫外線が非常に強いので、つむじ焼けには気を付けてください。\n\nサーファーなら、UV効果のある\nSURF CAPやSURF HATが効果的です\n\n■YOSHIDA CAP\n7way soft brim army Japan jet cap\n（頭囲58〜61cm)\n\n14年前よりインドネシア・バリ島ににてデザイン、生産を行なっている”YOSHIDA CAPS “は、既存の型にはない独自性、ハンドメイドならではの風合いと、かぶり心地、オリジナルFITなど、様々なメッセージが込められたデザインの商品が魅力のカスタムキャップです。\n\nマリンスタイルで使えるCAPは普段使いやでも海でも使えます！\nワイプアウト時も脱げないアゴ紐や\n万が一脱げても安心のリーシュ紐\n首うしろ部分も守れる、脱着可能の日除け付き！\nすごいのは後ろの日除けが取り外せて\n裏返すとサコッシュバックへ変身します！\n\nマルチに使える新しいUV CAPです\n（8800円+税）\n\n■O’Neill UV CAP\nサイズフリー（頭囲58cm）\n\nドルフィンでも気にならないソフトなバイザードローコードで調節可能でピッタリとフィットし脱げにくい構造です\n太いアゴで留めるバンドタイプは日焼けの跡が気になる方はこれがオススメ！\n後頭部がスナップバックの様に隙間が無いので\n頭すっぽり紫外線対策が可能です\n\n（4000円+税）\n\n■O’Neill UV HAT\nサイズフリー（頭囲58cm）\n\nしっかりと紫外線を守りたい方はツバの大きい\nハットタイプがオススメ！\nウェット素材のアゴ紐は調節可能でガッチリホールドし、頭部のアジャスターでフィッティング調節も出来るため\nどんなに波に巻かれようが、外れて失くす事はありません。\n車の鍵や小銭の収納に便利なキーポケット付き\n（4200円+税）","iw":900},{"k":"DZW70LgEeuQ","d":"2026-06-09","c":"ギア・雑貨","b":"VIRTURE","t":"ウェットスーツクリーナー","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DZW70LgEeuQ/","x":"New🌎環境にやさしいウェットスーツクリーナー\n“VIRTURE” 新登場！\n\n✔︎すすぎ不要\n✔︎化学物質フリー\n✔︎無添加•無着色•無香料\n✔︎除菌•消臭効果\n\nウェットスーツを洗った水がそのまま海に流せる、環境にやさしいクリーナー\n今までありそうでなかったこと。\n地球にやさしい小さな渦が\nちょっといい未来へ繋がっていきます\n\nウェットスーツだけでなく\n家庭のあらゆるところに\nマルチに使えるのも嬉しい〜","iw":960},{"k":"DZWZQMsx1Za","d":"2026-06-08","c":"イベント・大会","b":"RAISE SURF","t":"不動堂海岸ビーチクリーン 第13回（6/28）","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DZWZQMsx1Za/","x":"【不動産海岸ビーチクリーンのお知らせ】\n\nいつもたくさんの皆さまにご協力いただき\n誠にありがとうございます\n\n２ヶ月に一度開催しております\n不動堂海岸ビーチクリーン\n\n13回目となる今回は、6月28日（日）に開催となります。\n\nみんなが楽しむ場所を\n少しでも綺麗に繋げていきたいと思います\n誰でもお気軽にご参加いただけると嬉しいです🙇\n\n何卒、ご協力の程よろしくお願い致します\n\n▪︎日時: ６月１８日（日）11:00〜\n▪︎会場: 不動堂海岸\n海に突き当たり北側(左側)の駐車場集合\n\n※ビーチクリーン参加の方駐車場代は無料です\n駐車場🅿️入口受付にて、ビーチクリーン参加とお声がけください\n\n不動堂海岸にて、ビーチクリーン前に\n朝イチ一緒にサーフィンやりましょう！\n\n SURF\n@radixsurf\n@raisesurf\n\nraisesurf レイズサーフ\nご協力よろしくお願いします致します","iw":960},{"k":"DZNPVdeFKkg","d":"2026-06-05","c":"アパレル","b":"OBEY","t":"OBEY 2026 SUMMER","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DZNPVdeFKkg/","x":"OBEY 2026 SUMMER","iw":960},{"k":"DZJ8nBjxknB","d":"2026-06-04","c":"ウエットスーツ","b":"4DIMENSIONS","t":"オーダーキャンペーン","e":"2026-06-30","v":true,"by":"","u":"https://www.instagram.com/raisesurf/reel/DZJ8nBjxknB/","x":"お得🉐なオーダーキャンペーン中！\n\n■開催期間　2026年6月30日まで\n■特典　\n1.本体価格より10% OFF（最大12,650円引き！）\n2.オーダー料10%が無料（こちらも最大12,650円引き！）\n3.RAISE特割りサービス！現金にてお支払いの方、さらに本体価格より10% OFF（最大12,320円引き！）\n（カード＆QR決済でのお支払いは5%オフとなります)\n\nさらに、とにかく安くオーダーできたらという方、　（速報）\n低価格でもクオリティの高い『CELL』モデルもオーダー可能！\nジャーフル¥59.000〜ございます。しかもフルオーダー料無料","iw":640},{"k":"DZJ6XcgkTz7","d":"2026-06-04","c":"アパレル","b":"RAISE ORIGINAL","t":"接触冷感Tシャツ","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DZJ6XcgkTz7/","x":"RAISE ORIGINAL 接触冷感Tシャツ\n\n裏面がメッシュ構造になっており、接触冷感機能も兼備しているので通気性がよくサラサラ気持ちいい着心地です。表面は綿素材の風合いで胸元ワンポイントのシンプルなデザイン！\n\nサイズ:M,L,XL\n価格:¥3800+tax","iw":960},{"k":"DY6TYhMRZHL","d":"2026-05-28","c":"ウエットスーツ","b":"O'NEILL","t":"メンテナンスキャンペーン","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DY6TYhMRZHL/","x":"■O’NEILLメンテナンスキャンペーン■\n\nO’NEILLのウェットスーツをお持ちの方\n浸水や破れなど、セミドライやドライスーツはこの機会にメンテナンスをオススメします！\n\n6月1日（月）より2ヶ月間\n≪300着限定≫ でメンテナンスキャンペーンを開催いたします。\n毎年大人気のこちらのキャンペーン\n混み合うことが予想されますので、ぜひお早めに！\n\nお得なこの機会を、ぜひご活用ください\n\n【期 間】2025年6月1日（月）～7月31日（金）\n　　弊社リペアセンター到着分まで\n【特 典】対象スーツの水没検査料金＆修理代が20％OFF！\n【対 象】300着限定\n　　● ライトドライブーツ（ブーツ一体型）\n　　● セミドライ\n　　● ウェットスーツ\n\nお直し箇所が確認できた場合は、修理内容とお見積りをご案内いたします。\n※水没検査の対象はドライスーツのみとなります","iw":960},{"k":"DYy6c0SRsJ8","d":"2026-05-26","c":"ウエットスーツ","b":"O'NEILL","t":"春夏ウェット ALL 20%OFF","e":"","v":true,"by":"","u":"https://www.instagram.com/raisesurf/reel/DYy6c0SRsJ8/","x":"-O’NeiLL 2026-\nSPRING & SUMMER\nWETSUITS STOCK FAIR\nALL 20%OFF\n\nO’Neill の春夏用ウェットスーツが入荷!\n\n安心の既製サイズモデル。\n動きやすくて着やすいので、これからサーフィンを始める方にもピッタリです。\n\n値上がりが続く中、価格もメッチャお求めやすい価格です！\nそして今なら\n全品20%OFFでご用意しています。\n\n「サイズが合うか不安…」\n「どれを選べばいいかわからない…」\n\nそんな方も大丈夫です。\n実際に試着しながら、一人ひとりに合う1着をご提案します。\n\n✔ 初めての1着を失敗したくない方\n✔ 快適にサーフィンを始めたい方\n\nお気軽にご相談ください。\n\nサイズが揃っている今が一番選べます。\nシーズン入ると、合うサイズはすぐ無くなりますのでお早めに。\n\n【展開モデル】\n■フルスーツ 3/2mm ¥58,000▶︎¥46,400\n■LSスプリング2mm ¥38,000▶︎¥30,400\n■SSスプリング 3/2mm ¥30,000▶︎¥24,000\n■ロングジョン 2mm ¥34,000▶︎¥27,200\n■L/Sジャケット 2mm ¥24,000▶︎¥19,200\n■O’ZONE LSスプリング 1mm ¥34,000▶︎¥27,200\n■O’ZONE LSトップ 1mm ¥22,000▶︎¥17,600\n■YOUTHキッズ向けもご用意してます","iw":540},{"k":"DYmGtnDER5P","d":"2026-05-21","c":"アパレル","b":"OBEY","t":"OBEY SUMMER 2026","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DYmGtnDER5P/","x":"OBEY SUMMER 2026","iw":900},{"k":"DYmFFv_kb8Q","d":"2026-05-21","c":"ギア・雑貨","b":"FCS","t":"GABRIEL MEDINA PC TRI FINS","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DYmFFv_kb8Q/","x":"【NEW ARRIVAL 】\nFCS II GABRIEL MEDINA PC TRI FINS\n\nGabrielの新たにデザインされたシグネチャーパフォーマーテンプレートの新登場！\n\n【主な特徴とテクノロジー】\nダウンサイズされたセンターフィン\nセンター（中央）フィンがサイドフィンよりも一回り小さく設計されています。\nこれにより、スピードやコントロール性を維持しながら、リップでの**素早く簡単なテールリリース（フィンの抜け感）とマニューバーの自由度を実現します。\nPC（パフォーマンスコア）＋ AirCore テクノロジー\n軽量なウレタンフォームコアをグラスファイバーで包む「AirCore」を採用しています。\n従来のPC（パフォーマンスコア）とPCカーボンの中間に位置する絶妙な硬さ（カスタムフレックス）に仕上がっており、ターン時に爆発的な加速と強烈なドライブを生み出します。\nインサイド・フォイル・テクノロジー（IFT）\nサイドフィンの内側が凹面（コンケーブ）になっています。これにより水の流れがスムーズになり、波のフェイスでのグリップ力が高まるため、ターン中も推進力を失わずにスピードをキープできます。\n\n【理想的なコンディションと適応ボード】\n対応コンディション：ビーチブレイクからポイントブレイクまで、小波から頭オーバーのタフな波まであらゆる波質に対応します。\nおすすめのボード：ロッカー（ボードの反り）が強めのパフォーマンスボードから、標準的なオールラウンドボードまで、すべてのショートボードにマッチします。\n\n3度のWSLチャンピオンのシグネーチャーフィン\n人気のPERFORMERシリーズだけあり\nハマる人多いいのではないでしょうか？\n\n数量限定！気になる方お早めに〜\n\nサイズM、L入荷\n価格¥17,800+税\n\n@fcs_japan","iw":720},{"k":"DYjSGockfDX","d":"2026-05-19","c":"ウエットスーツ","b":"RAISE SURF","t":"ウェットの穴あき、原因と対策","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DYjSGockfDX/","x":"ウェットスーツも人によっては様々なお悩みがあります。\n✔︎膝パットが潰れ穴の空く\n✔︎肘に穴が空く\n✔︎お尻に穴が空く\n\nドルフィンやパドルの仕方\nテイクオフ時の癖など\n色々原因がありますが\n体型の個人差にもより\n骨など硬い部分が押し続けられる事で\n生地の潰れにより薄くなり\n次第に穴が空くという問題⁉︎\n\n膝や肘はそのために補強のパットなどがあるが\nお尻に対応する装備は今まで無かったです\n（メーカーによってはあったのかも？）\n\nお尻の骨が出ているのか？\nワンシーズンでお尻に穴が空いてしまう子がいます\nそこだけ切り抜く修理もできるがカッコ悪く\nパーツ交換をで綺麗に修理もできるが\nパーツが大きいため修理も高額になる…またなる懸念も\n\nそこで、SPEXから出ているヒップガードが悩みを解消！\n\nお尻部分に補強の当て生地を装備し\nクッション性を上げ、生地潰れを阻止！\n着た感じも目立たず、わからないようになっているのも嬉しい\nオプション3,000円で全てのモデルに対応してます\n\nこれで毎回修理の心配も無し！\n\nお尻から水が入ってくる方、一度生地の潰れ具合をチェックしてみてください！\n\n@spex_wetsuits","iw":720},{"k":"DYeobocRx-s","d":"2026-05-18","c":"サーフボード","b":"RAISE SURFBOARDS","t":"ライディング映像","e":"","v":true,"by":"","u":"https://www.instagram.com/raisesurf/reel/DYeobocRx-s/","x":"@shaped_by_kazuhisa_ogawa\n@4dimensions.jp","iw":640},{"k":"DYZj9m6RezT","d":"2026-05-16","c":"スクール・ライダー","b":"RAISE SURF","t":"はじめてのサーフィンスクール","e":"","v":true,"by":"","u":"https://www.instagram.com/raisesurf/reel/DYZj9m6RezT/","x":"初めてのサーフィンとは思えないセンスの良さ！\n初日から沖に出て、波のフェイスを横に滑る練習した子は初めてかも！！伸び代しかない！","iw":640},{"k":"DYWLBAyETzq","d":"2026-05-14","c":"ウエットスーツ","b":"RAISE WETSUITS","t":"RAISEオリジナルウェット 始動","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DYWLBAyETzq/","x":"-RAISE WETSUITS-\n\n「ウェット高くて、まだいいかな…」\nそんな方にこそ着てほしい。\n\n2026年、\n国内トップメーカー共同開発により\nRAISEオリジナルウェットスーツ始動。\n\n“もっと気軽にサーフィンを楽しんでほしい”\nそんな想いから、１着１着のカスタムオーダーにて\n高品質 × お手頃価格 を実現しました。\n\nこれから始める方も、\n久しぶりに海へ戻る方も、\nまずは1着、安心して選べるウェットを。\n\n■FULLSUITS 2.5mm ¥59.000〜\n■SEAGULL 2.5mm ¥55.000〜\n■L/S SPRING 2.5mm ¥49.000〜\n■S/S SPRING 2.5mm ¥45.000〜","iw":720},{"k":"DYRhMRqEaoJ","d":"2026-05-13","c":"ギア・雑貨","b":"FCS","t":"BAG & PACK リニューアル","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DYRhMRqEaoJ/","x":"FCS よりBAG & PACKがリニューアル！\n\nフィンはもちろん、リーシュやデッキ、ケースやバックなど幅広く展開するFCS\n\nサーファー目線で作られたBAGシリーズが入荷🔥\n\n世界中のトップシーンを支えてきたFCSだからこそ\n“使いやすさ”と”タフさ”が本当に別格。\n\n生地が450D防水TRUシェルとなり\n耐摩耗性が上がり水の侵入を防ぎ長持ちにアップグレード！\n\n通勤通学サイズの24Lから\n42Lのトラベルサイズまで\n使い勝手の良さもオススメです！\nポケットがめっちゃ多い！\n\n店頭でぜひチェックしてください🌊\n\n■FCS DAY-X PACK 24L 13000円+税\n■FCS MISSION PACK 40L 22000円+税\n■FCS MISSION WHEELY 42L 28000円+税\n\n@fcs_japan","iw":960},{"k":"DYGpeLPEY7P","d":"2026-05-08","c":"サーフボード","b":"CHANNEL ISLANDS","t":"THE SOLUTION","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DYGpeLPEY7P/","x":"CHANNEL ISLANDS SURFBOARDS\n\n2026 New Model “THE SOLUTION”\n\n発売から早速、購入者からも超高評価をいただいているTHE SOLUTION\nこのボードは波がショボくても、サーフィンはしたい。\nChannel Islandsがその悩みをまるごと解消するために開発されました。\n\nグライド感、パドル力、反応の良さを絶妙にミックスし、ブリット・メリックがこれまでに手掛けた中で小波へ対して最も適応力の高いデザインと仕上がっています\n\nふっくらとしたアウトラインとラウンドテールがプレーニングエリアを拡大し、フラットセクションでも推進力をキープ。\nシングルから深めのダブルへつながるコンケーブは、足元で軽く走り出すようなフィーリングと自由な操作性をもたらしてくれる。\nロッカーとアウトラインは、ＣＩの既存モデルにはないまったく新しい設計。\n弱い波でもスピードを逃さず、いざという時にはしっかりとパフォーマンスを引き出す。\nフィンは5プラグ仕様でチューニングも自在。\nスラスターでタイトなターンを楽しむもよし、クアッドでトップスピードを追求するもよし。\n2+1でツインのようなグライドとフローを味わうのもおすすめ。\nテール部分には強化パッチを入れ、信頼の耐久性も確保。\n名前の通り、まさに「The Solution」\nコンディションが悪くても、サーフィンを楽しむ”解決策”になるボードです！\n\n@cisurfboards_japan","iw":720},{"k":"DYEv_Zqkawp","d":"2026-05-08","c":"アパレル","b":"POLER","t":"POLER OUTDOOR STUFF 2026 SPRING","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DYEv_Zqkawp/","x":"POLER OUTDOOR STUFF 2026 SPRING","iw":960},{"k":"DX351oFkWlg","d":"2026-05-03","c":"アパレル","b":"O'NEILL","t":"Boardshorts 2026","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DX351oFkWlg/","x":"O’NEILL Boardshorts 2026\n\nサイズ:28〜34","iw":900},{"k":"DX1QvluEYzI","d":"2026-05-02","c":"ギア・雑貨","b":"Db","t":"バッグ最新作","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DX1QvluEYzI/","x":"【NEW ARRIVAL】\n\n旅も、日常も、スマートに。\n\n北欧発の人気ブランド「Db（ディービー）」のバッグ最新作が入荷しました。\n\n“無駄を削ぎ落とした美しさ”と“圧倒的な機能性”が魅力。\n\n✔ 無駄のないミニマルデザイン\n✔ 移動を快適にする革新的な収納システム\n✔ タフな環境でも頼れる耐久性\n\nサーフトリップはもちろん、\n普段使いでも“できる大人”感を演出してくれるアイテム。\n\n一度使うと手放せない完成度です。\n\n人気のHuggerは必須サイズの25Lと30Lがラインナップ！\n\n新作のHauler Weekender は\n容量と実用性が最優先となる旅にふさわしい、頼れるキャリーバック。\n旅行や出張で使える40Lサイズ！\n\n気になる方はお早めに。\n\n     RAISESURF","iw":960},{"k":"DXylj55EaLp","d":"2026-05-01","c":"アパレル","b":"RAISE ORIGINAL","t":"RAISE ORIGINAL TEE","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DXylj55EaLp/","x":"RAISE ORIGINAL TEE\nここでしか買えないオリジナルアイテム！\n数量限定ですのでお早めに〜‼︎\n\nカラー:グレー•ペイジーブラック•ブラック•ホワイト\nサイズ:XS〜XL\n価格:¥3800+tax","iw":960},{"k":"DXyeU0LkSpm","d":"2026-05-01","c":"ギア・雑貨","b":"FREEWATERS","t":"コンフォートサンダル入荷","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DXyeU0LkSpm/","x":"FREEWATER入荷！\n\n素足で過ごす時間が、ここまで変わる。\nアウトドアの名門〈Therm-A-Rest〉のテクノロジーを受け継いだソールを搭載した、次世代コンフォートサンダル。 RAISESURFが提案するのは、“ラク”を超えた本物の履き心地。\n最大の特徴は、寝具開発で培われたクッション構造を応用したソール。 まるでマットレスの上を歩いているかのような柔らかさと反発力で、足裏をしっかりサポート。 その快適さは、一度履くと手放せないレベル。\nさらに、Cloud9フットベッドが衝撃吸収70%アップ。 沈み込みすぎず、しっかり戻る絶妙なバランスで、長時間歩いても疲れにくい設計に。 従来のフォームサンダルより約90%長持ちする耐久性も備え、デイリーからトラベルまで活躍します。\n通気性も高く、ムレにくいから海上がりでも快適。 シンプルで洗練されたデザインは、大人のスタイルにも自然にフィット。\nそしてこの一足は、快適さだけじゃない。 ヴィーガン素材・PFASフリーの環境配慮設計に加え、購入することで世界の水問題を支援する活動にもつながっています。\n海へ、街へ、旅へ。 どこへ行くにも、つい選んでしまう一足。\n“履けばわかる”ではなく、“履いた瞬間に違いがわかる”。\nこの夏、足元の基準を変えてみてください。\n\nPRICE ¥6.300〜¥7.500","iw":960},{"k":"DXwK1G6EdtB","d":"2026-04-30","c":"ウエットスーツ","b":"RAISE WETSUITS","t":"オリジナルウェットスーツ スタート","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DXwK1G6EdtB/","x":"2026年、ついにスタート。\n国内トップメーカーと共同開発した「RAISE」オリジナルウェットスーツ。\n\n動きやすさ・着心地・耐久性、すべてにこだわって\n“ちょうどいい価格で、しっかりいいモノ”を実現しました。\n\nもっと気軽に、もっと楽しく。\nこれからサーフィンを始めたい人も\n手頃な価格でウェットスーツがオーダーできる\n\nRAISEが、その一歩をサポートします🏄‍♂️🏄‍♀️\n\n•ジャーフル ¥59,000\n•シーガル ¥55,000\n•ロンスプ ¥49,000\n•スプリング ¥45,000","iw":960},{"k":"DXqvzaXjsoP","d":"2026-04-28","c":"ギア・雑貨","b":"FCS","t":"YAGO DORA SIGNATURE FINS","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DXqvzaXjsoP/","x":"YAGO DORA SIGNATURE FINS\n\n2025年のCTで初のワールドタイトルを獲得したブラジリアン、\"ヤゴ・ドラ\"のシグネーチャーFINがFCSより新登場！\n\nYagoのシグネチャーフィン第1弾は\nサイドフィンに通常のCarverテンプレートを採用し、センターフィンは少し小さくなってます。\n素材はPCとPGの2種類を揃え、パフォーマンスコア（PC）は様々な条件にボードを対応させることができ、パフォーマンスグラス（PG）は限界に挑むプロレベル向けに展開しています\n\n@fcs_japan","iw":960},{"k":"DXOu56RkXzM","d":"2026-04-17","c":"ギア・雑貨","b":"NWOX","t":"日やけ止めクリーム","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DXOu56RkXzM/","x":"NWOX 日やけ止め用クリーム【SPF50+.PA++++】\n\nPremium UV SUNSCREEN\n-Clear White-\n容量50g ¥3,600+税\nMade in Japan🇯🇵\n\n紫外線が日に日に強くなるこの季節\n皆さん紫外線対策してますか？\n\n紫外線量がとても多い時期は5月〜9月頃です。\n時間帯は特に日中9〜14時頃です。\n曇りの日でも紫外線は出ているので要注意です。\n\nサーファーは顔黒が基本ですが、\n紫外線対策を怠ると、しわやシミといった肌の老化が進むのはもちろん、\n皮膚がんを引き起こす恐れもあります。\n特にこの時期強いUV-Aは肌の奥深くまで届くという特徴があり、\nシミやしわの発生など肌にさまざまな影響を及ぼすと考えられています。\nサーファーもお肌を労る時代です！\n\n物質特許成分で作られる、日焼け止めがNWOXより新登場！\nクリームタイプで肌伸びが良く、とても塗りやすい。\n白浮きせず、重ね付けしてもさらっとした使用感。\nベタつきも気にならず、サーフィンやアウトドアはもちろん、毎日の化粧下地にも使えます。\n\n日焼けによるシミを防ぐ「SPF」と、肌の奥まで届きエイジングサイン（シワ・たるみ）を招く\n「PA」どちらも国内最高水準のカット率を誇ります。\n\nお肌や環境にも優しい天然由来の洗浄成分と保湿力の高い植物エキス配合\nサーフィンや運動後の筋肉疲労回復にも効果のある物質特許取得した新物質Oxygen Hydrate（酸素包接水和物）配合です。\n\nこの時期は日焼け対策お忘れなく！\n因みに頭皮もかなりのダメージを受けていますので、UV素材のサーフキャップやハットもオススメします。","iw":960},{"k":"DXL-kCQEUpa","d":"2026-04-16","c":"ギア・雑貨","b":"CREATURES","t":"RELIANCE 2.0 LITE リーシュ","e":"","v":true,"by":"","u":"https://www.instagram.com/raisesurf/reel/DXL-kCQEUpa/","x":"CREATURE RELIANCE 2.0 LITE DUTY\n\nクリエイチャーより新作リーシュが入荷！\nリーシュと紐が一体型で装着しやすく\n結び目によるトラブルを防ぎ、素早い着脱が可能です。\n\nボードも傷つけなさそうな感じ。\n\n派手メめなカラーも色々ございます！\n\n古いリーシュは、ベルクロやゴムも劣化するので定期的な交換をお勧めします！","iw":640},{"k":"DXLkQL7gAml","d":"2026-04-15","c":"ギア・雑貨","b":"MEVIUS","t":"サングラス QUEEN","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DXLkQL7gAml/","x":"MEVIUS 2026\n\n丸すぎず、尖りすぎない絶妙バランスでやりすぎないキャット感”クイーン”\nかけるだけで雰囲気が変わる！フレームのカラーもオシャレなベージュとカーキで今っぽいサングラスです‼︎‼︎","iw":900},{"k":"DXEgR-ekS_5","d":"2026-04-13","c":"ウエットスーツ","b":"ROCKHOPPER","t":"1stオーダーキャンペーン 今週末まで","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DXEgR-ekS_5/","x":"ROCKHOPPER & WAVE WARRIORS\n１番お得🉐にオーダーできる\n1stオーダーキャンペーン中\n\n期間限定、今週末まで！\n\n@yuugo2459 人気のKEY ZIP MODEL\n\n今回のキャンペーンは、驚きの4大特典。\n\n1.本体価格より10% OFF（最大12,320円引き！）\n2.オーダー料10%が無料（こちらも最大12,320円引き！）\n3.デザインジャージ無料 or 半額（最大16,500円お得！）\n4.RAISE特割りサービス！現金にてお支払いの方、さらに本体価格より10% OFF（最大12,320円引き！）\n（カード＆QR決済でのお支払いは5％オフ）\n\n合計でなんと、最大**【47,960円】**もお得になるチャンス。\n\n先着200名様には限定オリジナルTシャツのプレゼントも🎁 （※無くなり次第終了なのでお早めに！）\n\n海の中で「もっと自由に動けたら…」と感じたことはありませんか？\nウェットスーツは、サーファーにとっての第2の皮膚。\n日本が世界に誇るクオリティ【Rockhopper】と【Wave Warriors】のフルオーダーなら、そのストレスは一気に解消されます。\n\n最高のフィット感を、最高のコスパで手に入れて、最高のシーズンを迎えましょう！\n詳細はDM、または店頭にてお気軽にご相談ください。\n\nraisesurf","iw":720},{"k":"DXCYQ14AcV5","d":"2026-04-12","c":"ギア・雑貨","b":"MEVIUS","t":"サングラス ACTIVE","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DXCYQ14AcV5/","x":"MEVIUS ACTIVE\n\nとにかく軽くて、長時間かけていても頭が締めつけられるような不快感が出にくいストレスフリーな掛け心地の”ACTIVE “\n\nレンズは「偏光×調光」のいいとこ取り！\nギラつきや眩しさを抑えながら、光に合わせて自然に色が変わるから、どんなシーンでも見やすさkeep!!\n\nサーフィン、フィッシング、SUP、ゴルフなど、あらゆるアウトドアシーンにおすすめです。\n\nフレームにはリサイクルペットボトル由来のサステナブル素材を使用し、環境にも配慮しながら、使う人の快適さにもこだわった日本製サングラス。","iw":720},{"k":"DW-qDWhkUkN","d":"2026-04-10","c":"ウエットスーツ","b":"4DIMENSIONS","t":"オーダーキャンペーン","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DW-qDWhkUkN/","x":"4DIMENSIONS\nオーダーキャンペーンのお知らせ！\n\nジャーフル、シーガル、スプリング＆タッパーのオーダーは\nこのキャンペーンが1番お得🉐にオーダー出来ますので\nこの機会お見逃しなく!\n\n糸を使わない無縫製シームレス製法の先駆者『4DIMENSIONS』\nQUEENLIGHT社製のホットエアーシーリングマシンを業界最速で導入し\n高強度の熱圧着工法を確立するとともに、専用の高伸縮テープを独自開発!\nテープで生地の伸びを妨げず、剥がれにくい高強度は耐久性にも強く安心です。\n\n今期よりWOMENラインがデザイン性やカラーリングが大幅にバージョンアップ⤴︎\nキュートに、大人っぽく、自分らしくを楽しんでください！\n\n■開催期間　2026年6月30日まで\n■特典　\n1.本体価格より10% OFF（最大12,650円引き！）\n2.オーダー料10%が無料（こちらも最大12,650円引き！）\n3.RAISE特割りサービス！現金にてお支払いの方、さらに本体価格より10% OFF（最大12,320円引き！）\n（カード＆QR決済でのお支払いは5%オフとなります)\n\nさらに、とにかく安くオーダーできたらという方、　（速報）\n低価格でもクオリティの高い『CELL』モデルもオーダー可能！\nジャーフル¥59.000〜ございます。しかもフルオーダー料無料\n\n@4dimensions_surf\n@4dimensions_women","iw":899},{"k":"DW8sSHSkf-d","d":"2026-04-10","c":"イベント・大会","b":"RAISE SURF","t":"不動堂海岸ビーチクリーン 第12回（4/19）","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DW8sSHSkf-d/","x":"【不動産海岸ビーチクリーンのお知らせ】\n\nいつもたくさんの皆さまにご協力いただき\n誠にありがとうございます\n\n２ヶ月に一度開催しております\n不動堂海岸ビーチクリーン\n\n12回目となる今回は、４月１９日（日）に開催となります。\n\nみんなが楽しむ場所を\n少しでも綺麗に繋げていきたいと思います\n誰でもお気軽にご参加いただけると嬉しいです🙇\n\n何卒、ご協力の程よろしくお願い致します\n\n▪︎日時: ４月１９日（日）11:00〜\n▪︎会場: 不動堂海岸\n海に突き当たり北側(左側)の駐車場集合\n\n※ビーチクリーン参加の方駐車場代は無料です\n駐車場🅿️入口受付にて、ビーチクリーン参加とお声がけください\n\n不動堂海岸にて、ビーチクリーン前に\n朝イチ一緒にサーフィンやりましょう！\n\n SURF\n@radixsurf\n@raisesurf\n\nraisesurf レイズサーフ\nご協力よろしくお願いします致します","iw":960},{"k":"DW8lxcPEayI","d":"2026-04-10","c":"ギア・雑貨","b":"RAISE ORIGINAL","t":"今治ビーチタオル","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DW8lxcPEayI/","x":"RAISE ORIGINAL beach towel\n1500mm×800mm\n\nRAISEオリジナルビーチタオルは\n愛媛県今治市で120年以上の歴史を持つ\n国内最大規模の高品質ブランド今治タオルにて製作してます。\n\n肌触りと吸水性が世界に認められた今治タオルの最大の特徴は、\n「5秒ルール」と呼ばれる厳しい吸水性検査をクリアした、\n高い吸水性と肌触りの良さです。\n\n良質な軟水と職人技で、おろしたてでも水を吸い、長く柔らかさが持続します。\n海でも快適なジャパンクオリテーをお楽しみください！\n\n@jam_company","iw":960},{"k":"DWaiYRYEbjh","d":"2026-03-27","c":"アパレル","b":"OBEY","t":"OBEY SPRING 2026","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DWaiYRYEbjh/","x":"OBEY SPRING 2026\nMEN&WOMENS","iw":960},{"k":"DWYIhU-gNXG","d":"2026-03-26","c":"ギア・雑貨","b":"POST GENERAL","t":"セレクト雑貨","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DWYIhU-gNXG/","x":"POST GENERALのセレクト雑貨\n\n①デイリーユースにちょうどいいミニトート\n\n②クーリング機能とUPF50＋（紫外線カット率約98.8％）を備えたフーディタオル\n\n③鍵やIDケースをスマートに携帯できる、リール式キーホルダー\n\n④ジャガード織のクッションカバー","iw":960},{"k":"DWQ5ni_kSSl","d":"2026-03-24","c":"スクール・ライダー","b":"ROCKHOPPER","t":"バリで愛用のタッパー","e":"","v":false,"by":"yuugo2459","u":"https://www.instagram.com/yuugo2459/p/DWQ5ni_kSSl/","x":"今回バリで愛用したロックホッパーのタッパーです。\nすごく調子良くてサーフィンが無限に出来ます！！\nいつも最高なウェットスーツありがとうございます。","iw":900},{"k":"DWNUByHksI3","d":"2026-03-22","c":"スクール・ライダー","b":"RAISE SURF","t":"バリへサーフトリップ","e":"","v":false,"by":"yuugo2459","u":"https://www.instagram.com/yuugo2459/p/DWNUByHksI3/","x":"今日からバリに行ってきます。\n8日間と短い期間しっかりと課題を持ってレベルアップしてきます。！！","iw":901},{"k":"DWDgE78AALM","d":"2026-03-18","c":"サーフボード","b":"CHANNEL ISLANDS","t":"The Solution 登場","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DWDgE78AALM/","x":"【CHANNEL ISLANDS】\n\n\"TheSolution\" （ザ・ソリューション）\n\n小さくショボい波でも、サーフィンがもっと楽しくなるNewモデルが登場！\nBRITT MERRICKがスモールウェープ攻略のために開発した\n次世代ステップダウン・パフォーマンスボード\"TheSolution\" （ザ・ソリューション）\nグライド感、パドルカ、反応の良さを絶妙にミックスし、ブリット・メリックがこれまでに手がけた中で小波へ対して最も適応力の高いデザイン！\nアウトラインとロッカーはCIラインナップの中でも新しいコンセプトを持ち、コンディションに左右されず、どんなスモールウェーブでもライディングの楽しさを最大限に引き出します。\n弱い波でもスピードを逃さず、いざという時にはしっかりとパフォーマンスを引き出します。\n\nフィンは5プラグ仕様でチューニングも自在。スラスターでタイトなターンを楽しむもよし、\nクアッドでトップスピードを追求するもよし。2＋1でツインのようなグライドとフローを味わうのもおすすめ。テール部分には強化パッチを入れ、信頼の耐久性も確保。\n名前の通り、まさに「The Soution」\n\n自分5'6を試乗しましたが、加速スピード早く安定感があり、\nLowロッカーなボードと思えない程トップへのアプローチがしやすかったです。\n今期1番注目されるモデルとなるのは間違いないでしょう！\n\nーDIMENSIONー\n\n• 5'4\" (25.1L)\n• 5'5\" (26.6L)\n• 5'6\" (28L)\n• 5'7\" (29.5L)\n• 5'8\" (31.1L)\n• 5'9\" (32.7L)\n• 5'10\" (34.3L)\n• 5'11\" (36L)\n\n税込¥149,900-\n\n本日5'7、5'8が入荷。\n今期5'6〜5'8のPU、ECT PU入荷予定！\n\nお気軽にご相談ください。","iw":720},{"k":"DWA7H25gMwS","d":"2026-03-17","c":"ギア・雑貨","b":"FCS","t":"Hi-Summer 2026 新作FIN 先行受注","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DWA7H25gMwS/","x":"【FCS Hi-Summer 2026 新作FIN登場】\n\nこの春、FCSより待望の最新FINコレクションが続々リリース。\n\nパフォーマンスを引き上げる最新モデルを、いち早く手に入れるチャンスです。\n\nただいま先行受注受付中。\n期間中は特別に【10%OFF】にてご案内いたします。\n\nシーズンイン前に、ボードのポテンシャルを最大限引き出す1本をぜひ。\n\nスタッフがあなたに合ったFIN選びをしっかりサポートしますので、ぜひこの機会にご相談ください。\n\n■受注締切：3月27日(金)\n■入荷予定：5月〜\n\n数量・期間ともに限定となりますのでお見逃しなく。","iw":960},{"k":"DV5gnbqgDMs","d":"2026-03-15","c":"ウエットスーツ","b":"ROCKHOPPER","t":"1ST キャンペーン スタート","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DV5gnbqgDMs/","x":"いよいよこの季節がやってきました！🏄‍♂️🔥 【Rockhopper】&【Wave Warriors】 待望の『1ST キャンペーン』がスタートします！\n「シーズンに入ってからでいいや…」と思っている方、ちょっと待ってください！ 今オーダーするのが一番賢くて、一番お得なんです。\n\n今回のキャンペーンは、驚きの4大特典。\n\n1.本体価格より10% OFF（最大12,320円引き！）\n2.オーダー料10%が無料（こちらも最大12,320円引き！）\n3.デザインジャージ無料 or 半額（最大16,500円お得！）\n4.RAISE特割りサービス！現金にてお支払いの方、さらに本体価格より10% OFF（最大12,320円引き！）\n（カード＆QR決済でのお支払いは5％オフ）\n\n合計でなんと、最大**【47,960円】**もお得になるチャンス。\n\n浮いたお金で、新しいフィンやリーシュを新調できちゃいますね。\nさらに！先着200名様には限定オリジナルTシャツのプレゼントも🎁 （※無くなり次第終了なのでお早めに！）\n\n海の中で「もっと自由に動けたら…」と感じたことはありませんか？\nウェットスーツは、サーファーにとっての第2の皮膚。\n日本が世界に誇るクオリティ【Rockhopper】と【Wave Warriors】のフルオーダーなら、そのストレスは一気に解消されます。\n\n最高のフィット感を、最高のコスパで手に入れて、最高のシーズンを迎えましょう！\n詳細はDM、または店頭にてお気軽にご相談ください。","iw":899},{"k":"DV29f17gKd7","d":"2026-03-14","c":"アパレル","b":"OBEY","t":"OBEY SPRING 2026","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DV29f17gKd7/","x":"OBEY SPRING 2026\nMen&Womens","iw":960},{"k":"DVviHZykSfI","d":"2026-03-11","c":"サーフボード","b":"RAISE SURFBOARDS","t":"BLACK MANBA カスタムオーダー","e":"","v":true,"by":"","u":"https://www.instagram.com/raisesurf/reel/DVviHZykSfI/","x":"RAISE SURFBOARD\nCUSTOM ORDER\n\nMODEL : BLACK MANBA\nSIZE : 6’00 x 19.5/8 x 2.1/2 (31,48L)\n\nスピード性を重視し、攻撃は素早く正確な毒蛇的モデル「BLACK MANBA」\n\nワイドなアウトラインで、控えめのノーズロッカーに程よくリフトしたテールロッカーで、ボードの反応が良く、スモールウェーブから楽しめる人気のパフォーマンスボード！\n\nサイズ次第で、初めてのサーフボードオーダーにも定評モデルです！\n\nthanx you for your order\n@______nori01","iw":640},{"k":"DVscN7CAPo3","d":"2026-03-09","c":"ウエットスーツ","b":"O'NEILL","t":"早期オーダーキャンペーン","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DVscN7CAPo3/","x":"これから迎える春夏秋へのシーズンを前に\n春、秋に活躍するジャージのフルスーツや、\n夏へ向けたシーガル、スプリング、タッパーなどの\nウェットスーツが年間を通して、“1番お得“に\nオーダーメイドでゲットできる\nO'Neill早期オーダーキャンペーンがスタート！\n\nお安く作りたい方、このチャンスはお見逃しなく！\n\n■開催期間■ 2026年4月19日(日) まで\n\n■対象商品■ 2026年春夏プロパーカタログ掲載商品\n　　※EPICシリーズ、グロメッツは対象外となります\n\n■特典内容■\n★サイズオーダー料金 > > 無料！\n★本体価格 > > 10% OFF！\n★ さらに、RAISE SURF特割りサービス\n現金にてお支払いの方、さらに本体価格より10％オフ\n（カード＆QR決済でのお支払いは5％オフ）\n\n⭐️という事は、最大３０%オフ超お得‼︎!\n\n例：PSYCHO FSC2モデル\n3or2mmのジャーフルをオーダーの場合\n\n（🉐フェア期間中）\n￥106,000オーダー料10％無料ー10％オフ+更に現金値引き10％オフ\n＝￥84,800+税\n税抜差額￥31,800もお得🉐\n\n（通常）\n本体価格￥106,000＋オーダー料 10％￥10,600＝￥116,600+税\n\n@oneill_jpn_tw","iw":899},{"k":"DVnYTZ5EYi9","d":"2026-03-07","c":"ウエットスーツ","b":"SPE-X","t":"春のウェットまつり","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DVnYTZ5EYi9/","x":"SPE-X 春のウェットまつり開催！\n\n暖かくなり、ウェットスーツも2026 最新の春夏モデルがリリース\n\n人気上昇中の@spex_wetsuitsよりウェットスーツオーダーキャンペーン中です！\n\n期間中のオーダーに限り　\nオーダー料10%オフになる他、\nさらに一律¥8000 offとダブルでお買い得！\n\nさらにさらに、RAISE SURF特割りサービス\n現金にてお支払いの方、さらに本体価格より10％オフ\n（カード＆QR決済でのお支払いは5％オフ）\n\nこれから春夏や秋へのシーズンに向け、\nジャーフルやシーガル、スプリング、タッパーなど\n春〜秋ウェットスーツがお得にオーダーできますので\n是非この機会にオーダーをオススメします。\n\n例：The Jonathanモデル  3or2mmのジャーフルをオーダーの場合\n\n（通常）\n本体価格￥94,000＋オーダー料 10％￥9,400＝￥103.400+税\n\n（フェア期間中）\n￥94,000＋オーダー料10％無料ー￥8,000オフ 更に現金値引き10％ー￥9,400\n＝￥77.400+税\n差額￥26.000もお得にGetできます！\n\n一律¥8.000円引きの為\n夏物のスプリングは10%以上お得感マシマシとなっています。\n\n🔳期間 2026年 3月1日〜5月31日\n🔳特典 本体価格より8000円オフ さらにオーダー料 10％オフ＋さらにさらに現金特価で10％オフ\n🔳対象モデル The Jonathan, The HOOK, The BOLT, The ONE\n\n［SPE-Xのオススメポイント］\n・オプション機能を全て標準装備されているお得感\n・開口部も他社よりも大きく広がる為、体型が大きい方や身体の硬い方でも着脱は超楽チン。(The Jonathan)\n・股マチにウェイブカッティング+ノークロッチパネル(股マチパネルが無い構造)に無縫製のテープ仕上げにし\n1番テンションのかかる股マチの耐久性をアップ！浸水しにくい構造\n・無の境地、1ミリのノーシーム(無縫製)もラインナップ","iw":899},{"k":"DVXsT5zEUVY","d":"2026-03-01","c":"サーフボード","b":"RAISE SURFBOARDS","t":"BOOST BURN NARROW（ライダー中村光喜）","e":"","v":true,"by":"","u":"https://www.instagram.com/raisesurf/reel/DVXsT5zEUVY/","x":"RAISESURF RIDER\n\"Mitsuyoshi Nakamura\"\n\nRAISESURFBOSRDS\nHALF CARBON TECNOLOGY\n\nMODEL: BOOST BURN NARROW\n\n@mitsuyoshi.nakamura.5\nSHAPER @shaped_by_kazuhisa_ogawa","iw":640},{"k":"DVTVJO6kYKG","d":"2026-02-28","c":"アパレル","b":"OBEY","t":"OBEY 2026 SPRING","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DVTVJO6kYKG/","x":"OBEY 2026 SPRING","iw":960},{"k":"DVQFZ0hkQqe","d":"2026-02-26","c":"サーフボード","b":"CHANNEL ISLANDS","t":"CUSTOM LIMITED 2026","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DVQFZ0hkQqe/","x":"CHANNEL ISLANDS SURFBOARDS\n-CUSTOM LIMITED 2026-\n\nこの春新しく始まる新企画！\nCHANNEL ISLANDSのサーフボードを\nお手頃価格でカスタムオーダーが可能となりました。\n\n従来カスタムオーダーは価格も高級なUSAのみ展開となっておりましたが、\nリーズナブルな価格展開のライセンスボードでもオーダーが可能となります。\n\n現在USA製PUのカスタムオーダーは¥210.000円〜と円安の影響を受け価格が上がっております。\n\n今回ライセンスボード（ライセンス工場）の生産となり\n価格も衝撃の¥159.900円〜カスタムオーダーが可能です。\nその差はなんと¥50.000円\n\nもちろんカスタムオーダーなので、通常のサイズディメンションではなく、長さ、幅、厚さと調整はもちろん、ディケールのタイプや位置、さらにエアーブラシのオーダーも可能です。\n体重がある方や、身長のわりに軽い方にも嬉しいですね！\n\nただし、\nオーダー期間は３月の１ヶ月間のみとなります。\n納期は７月中旬〜下旬予定です\n\nオーダー可能モデルは2026年の展開のPUのみとなります。\n\n1. THE SOLUTION (5PLUG) < 6ft\n2. MIKEY FEBRUARYSHORTBOARD < 6ft\n3. FEBS FISH < 6ft\n4. BETTER EVERYDAY(5PLUG) < 6ft\n5. DUMPSTER DIVER 2.0 < 6ft\n6. CI 2. PRO < 6ft\n7. CI PRO< 6ft\n8. BIG HAPPY < 6ft\n9.TWO HAPPY < 6ft\n10.HAPPY EVERYDAY < 6ft\n11.HAPPY TRAVELER < 6ft\n12.G-SKATE < 6ft\n13.BOBBY QUAD < 6ft\n14.M23 < 7ft\n15.CI MID 2+1 < 7ft\n16.CI MID TWIN < 7ft\n17.TRI PLANE HULL SINGLE < 7ft\n【LONGBOARDS】\n18.CI NOSERIDER\n19.CI LOG\n（< 6ftは6ftまでです）\n\n『全てのサーファーにもっとサーフィンを好きになってもらいたい』\nそんな思いからの新企画！\n\nこの機会を是非ご利用ください。\n\n■オーダー受付期間: 2026.3/1〜3/31\n■オーダーボード網品予定日: 2026.7月中旬〜下旬\n\n支払いはボード到着時で🆗\n\n気になる方、お気軽にご相談ください\n\n@cisurfboards_japan","iw":960},{"k":"DUuomJZETZC","d":"2026-02-13","c":"アパレル","b":"OBEY","t":"OBEY SPRING 2026 第1弾（レディース開始）","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DUuomJZETZC/","x":"OBEY SPRING 2026\n第1弾の入荷！これから続々入荷予定‼︎\nこの春よりレディスも始まります👯‍♀️\n入荷商品は随時アップしますのでお楽しみに〜！","iw":960},{"k":"DUuleSiEU1N","d":"2026-02-13","c":"アパレル","b":"RAISE ORIGINAL","t":"オリジナルHAT & CAP 製作","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DUuleSiEU1N/","x":"【オリジナルHAT & CAP製作】\n\nギフトやプレゼントで人気殺到の\nオリジナル彫刻ボトルを手がける酒販店\n『喜久屋酒店』様オリジナルHATが完成！\n\nデザインから製作まで、会社やチームのオリジナル製作お気軽にご相談ください♪\n\n@nobby.78","iw":900},{"k":"DUsiXB1EVJj","d":"2026-02-13","c":"イベント・大会","b":"RAISE SURF","t":"不動堂海岸ビーチクリーン 第11回（2/15）","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DUsiXB1EVJj/","x":"【不動産海岸ビーチクリーンのお知らせ】\n\nいつもたくさんの皆さまにご協力いただき\n誠にありがとうございます\n\n２ヶ月に一度開催しております\n不動堂海岸ビーチクリーン\n\n11回目となる今回は、２月１５日（日）に開催となります。\n\n今年度最初のビーチクリーンです。\nみんなが楽しむ場所を\n少しでも綺麗に繋げていきたいと思います\n誰でもお気軽にご参加いただけると嬉しいです🙇\n\n何卒、ご協力の程よろしくお願い致します\n\n▪︎日時: ２月１５日（日）11:00〜\n▪︎会場: 不動堂海岸\n海に突き当たり北側(左側)の駐車場集合\n\n※ビーチクリーン参加の方駐車場代は無料です\n駐車場🅿️入口受付にて、ビーチクリーン参加とお声がけください\n\n不動堂海岸にて、ビーチクリーン前に\n朝イチ一緒にサーフィンやりましょう！\n\n SURF\n@radixsurf\n@raisesurf\n\nraisesurf レイズサーフ\nご協力よろしくお願いします致します","iw":960},{"k":"DUcnQ-IEbkW","d":"2026-02-06","c":"ギア・雑貨","b":"O'NEILL","t":"WINTER SURF ITEM SALE 20%OFF","e":"","v":false,"by":"","u":"https://www.instagram.com/raisesurf/p/DUcnQ-IEbkW/","x":"＼WINTER SURF ITEM SALE／\n\nまだ寒い海だからこそ差が出るアイテム！\nブーツ、グローブ、キャップなどの冬物サーフアイテムが今だけお得🉐！\n\n全品２０%off\n\n在庫限りです。無くなり次第終了！\nお早めにどうぞ。\n\n【在庫状況】2月7日現在\n◆O'NeiLL PSYCHO ARMER SOCKS 4mm\n¥14500➡︎¥11600\n残23cm/25cm/26cm/28cm\n\n◆SOLID SURFBOOTS\n¥14800➡︎¥11840\n残XS(23〜24)/S(24〜25)\n\n◆O'NeiLL PYSCHO ICEGLIPPER 4mm GLOVE.\n¥14000➡︎¥11200\n残. L /XL\n\n◆PYSCHO SL GLOVE 2mm TB-AIR\n¥13000➡︎¥10400\n残. L\n\n◆O'NeiLL COLD WATER HOOD CAP 3mm起毛\n¥8000➡︎¥6400\n残.  S / L / XL\n\n◆O'NeiLL WEST MARMER （腰痛の方必須）\n¥4600➡︎¥3680\n残. XS / S / M / L\n\nなどなど、在庫限りですのでお早めに","iw":900}]</script>
-<script>
-/* shared: data, helpers, header, menu, modal, reveal */
-const CUT=new Date();CUT.setFullYear(CUT.getFullYear()-1);
-const P=JSON.parse(document.getElementById('data').textContent).filter(p=>new Date(p.d)>=CUT).sort((a,b)=>b.d.localeCompare(a.d)).map((p,i)=>({...p,i}));
-const LOGO={"ROCKHOPPER": "img/brand/n/rockhopper.png", "OBEY": "img/brand/n/obey.png", "POLER": "img/brand/n/poler.png", "O'NEILL": "img/brand/n/oneill.png", "4DIMENSIONS": "img/brand/n/4dimensions.png", "SPE-X": "img/brand/n/spex.png", "CHANNEL ISLANDS": "img/brand/n/channelislands.png", "FCS": "img/brand/n/fcs.png", "Db": "img/brand/n/db.png", "POST GENERAL": "img/brand/n/postgeneral.png", "FREEWATERS": "img/brand/n/freewaters.png", "SEXWAX": "img/brand/n/sexwax.png", "AGILITY": "img/brand/n/agility.png", "DECANT": "img/brand/n/decant.png", "STANCE": "img/brand/n/stance.png", "OPTIMISTIC": "img/brand/n/optimistic.png", "RAINBOW SANDALS": "img/brand/n/rainbowsandals.png", "CREATURES": "img/brand/n/creatures.png", "MEVIUS": "img/brand/n/mevius.png", "VIRTURE": "img/brand/n/virture.png", "RAISE SURFBOARDS": "img/brand/n/raiseboard.png", "RAISE WETSUITS": "img/brand/n/raiseboard.png", "RAISE ORIGINAL": "img/brand/n/raise.png"};
-/* ロゴの表示幅（%）：tools/logos.py が面積と濃さから自動計算。個別調整は tools/logos.py の SCALE で */
-const LOGOW={"ROCKHOPPER": 44.5, "OBEY": 70.5, "POLER": 49.7, "O'NEILL": 82.4, "4DIMENSIONS": 45.0, "SPE-X": 88.0, "CHANNEL ISLANDS": 42.6, "FCS": 66.9, "Db": 88.0, "POST GENERAL": 57.9, "FREEWATERS": 44.6, "SEXWAX": 43.6, "AGILITY": 74.5, "DECANT": 88.0, "STANCE": 38.7, "OPTIMISTIC": 88.0, "RAINBOW SANDALS": 62.6, "CREATURES": 48.9, "MEVIUS": 88.0, "VIRTURE": 68.6, "RAISE SURFBOARDS": 39.2, "RAISE WETSUITS": 39.2, "RAISE ORIGINAL": 48.0};
-const PAD=new Set(['ROCKHOPPER','RAISE SURFBOARDS','RAISE WETSUITS']);
-const CATS=[['ウエットスーツ','WETSUITS'],['サーフボード','SURFBOARDS'],['アパレル','APPAREL'],['ギア・雑貨','GEAR & GOODS'],['イベント・大会','EVENTS'],['スクール・ライダー','SCHOOL & RIDERS'],['お知らせ','NEWS']];
-const EN=Object.fromEntries(CATS);
-const RIDERS=[['MITSUYOSHI','mitsuyoshi.nakamura.5','r_mitsu','42% 50%'],['AIRI','airi_surf_','r_airi','62% 40%'],['RAY','ray.surf','r_rei','58% 45%'],['YUGO','yuugo2459','r_yugo','50% 25%']];
-const IG='https://www.instagram.com/raisesurf/',MAP='https://maps.app.goo.gl/u7Rg5p1ma2siDhhj6',SITE='https://reytttg-glitch.github.io/raisesurf-site/';
-const esc=x=>String(x).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const $=id=>document.getElementById(id);
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const today=new Date();today.setHours(0,0,0,0);
-const md=s=>{const[,m,d]=s.split('-');return `${m}.${d}`};
-const dot=s=>s.replace(/-/g,'.');
-const OFF=window.__IMG||null;
-const src=p=>OFF?(OFF[p.k]||''):`img/${p.k}.jpg`;
-const fimg=n=>OFF?(OFF['@'+n]||''):`img/${n}.jpg`;
-const fsrc=n=>OFF?'':`<source type="image/webp" srcset="img/${n}.webp">`;
-/* <picture> with WebP + JPEG fallback (the offline build swaps in embedded JPEGs) */
-const SZ_CARD='(max-width:760px) 46vw, 320px',SZ_BIG='(max-width:760px) 100vw, 56vw';
-const pic=(p,alt='',lazy=true,cls='ld',sz=SZ_CARD)=>{if(OFF)return `<img class="${cls}" src="${src(p)}" alt="${esc(alt)}"${lazy?' loading="lazy"':''} decoding="async">`;const w=p.iw||600;const ss=w>520?`img/${p.k}-480.webp 480w, img/${p.k}.webp ${w}w`:`img/${p.k}.webp ${w}w`;return `<picture><source type="image/webp" srcset="${ss}" sizes="${sz}"><img class="${cls}" src="img/${p.k}.jpg" alt="${esc(alt)}" width="600" height="600"${lazy?' loading="lazy"':''} decoding="async"></picture>`};
-const cut=(s,n)=>{const a=Array.from(s);return a.length>n?a.slice(0,n).join('')+'…':s};
-const ex=p=>{const L=p.x.split('\n').map(s=>s.trim()).filter(Boolean);const w=p.t.split(/[\s　（）()]+/).filter(s=>s.length>2);return((L.length>1&&w.some(x=>L[0].includes(x)))?L.slice(1):L).join(' ').replace(/\s+/g,' ')};
-const live=p=>p.e&&new Date(p.e)>=today;
-const ended=p=>p.e&&new Date(p.e)<today;
-/* 1投稿に複数ブランドがある場合は bs（配列）に追加ブランドを入れる */
-const hasB=(p,b)=>p.b===b||(p.bs||[]).includes(b);
-const days=p=>Math.round((new Date(p.e)-today)/864e5);
-const meta=(p,n)=>`<span class="meta">${n?`<span>${n}</span>`:''}<span>${esc(md(p.d))}</span>${p.b?`<b>${esc(p.b)}</b>`:''}<span>${esc(EN[p.c]||p.c)}</span></span>`;
-const card=(p,ctx='grid')=>`<button class="card hov" data-i="${p.i}" data-ctx="${ctx}"><span class="frame">${pic(p)}${live(p)?'<span class="flag">NOW ON</span>':ended(p)?'<span class="flag end">終了</span>':p.v?'<span class="flag v">VIDEO</span>':''}</span>${meta(p)}<h3>${esc(p.t)}</h3></button>`;
-const bc={};P.forEach(p=>{[p.b,...(p.bs||[])].filter(Boolean).forEach(b=>bc[b]=(bc[b]||0)+1)});
-const BRANDS=Object.keys(bc).sort((a,b)=>bc[b]-bc[a]||a.localeCompare(b));
-const searchURL=o=>{const u=new URLSearchParams();Object.entries(o).forEach(([k,v])=>v&&u.set(k,v));const q=u.toString();return 'search.html'+(q?'?'+q:'')};
-
-/* open status — 月〜土 12:00–21:00 / 日・祝 15:00–20:00（臨時休業・連休は営業スケジュール投稿で案内） */
-/* 日本の祝日（振替休日・国民の休日を含む） */
-const jpHol=(()=>{const b=(y,m,d)=>{const w=new Date(y,m-1,d).getDay(),n=Math.floor((d-1)/7)+1,k=y-1980,v=Math.floor(20.8431+.242194*k-Math.floor(k/4)),a=Math.floor(23.2488+.242194*k-Math.floor(k/4));
- const f={'1-1':1,'2-11':1,'2-23':1,'4-29':1,'5-3':1,'5-4':1,'5-5':1,'8-11':1,'11-3':1,'11-23':1};if(f[m+'-'+d])return true;if(m===3&&d===v||m===9&&d===a)return true;
- if(w===1&&((m===1&&n===2)||(m===7&&n===3)||(m===9&&n===3)||(m===10&&n===2)))return true;return false};
- const ymd=t=>[t.getFullYear(),t.getMonth()+1,t.getDate()];const sh=(t,i)=>new Date(t.getFullYear(),t.getMonth(),t.getDate()+i);
- return t=>{if(b(...ymd(t)))return true;let p=sh(t,-1);while(b(...ymd(p))){if(p.getDay()===0)return true;p=sh(p,-1)}
-  return t.getDay()!==0&&b(...ymd(sh(t,-1)))&&b(...ymd(sh(t,1)))}})();
-const HOURS={0:[15,20],1:[12,21],2:[12,21],3:[12,21],4:[12,21],5:[12,21],6:[12,21]};
-function shopNow(){const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Tokyo'}));const hol=jpHol(d);const dow=hol?0:d.getDay();const[o,c]=HOURS[dow];const h=d.getHours()+d.getMinutes()/60;const open=h>=o&&h<c;return{open,d,o,c,hol,dow,label:open?`OPEN NOW · ${c}:00まで`:(h<o?`本日 ${o}:00 OPEN`:'本日の営業は終了'),short:open?'営業中':(h<o?`${o}:00 OPEN`:'CLOSED')}}
-const SCHED=P.find(p=>/営業スケジュール/.test(p.t));
-
-/* header */
-{const hd=$('hd'),solidAfter=hd.dataset.solid?0:1;if(!solidAfter)hd.classList.add('solid');let ly=scrollY,tk=0;const hero=document.querySelector('[data-hero]');const abar=$('abar');
- const v=$('visitBtn');if(v){const s=shopNow();v.classList.toggle('closed',!s.open);v.querySelector('span').textContent=s.open?'営業中・来店':'来店・アクセス'}
- const upd=()=>{tk=0;const y=scrollY,H=hd.offsetHeight;const past=hero?hero.getBoundingClientRect().bottom<H:y>8;
-  if(solidAfter)hd.classList.toggle('solid',past);
-  const menuOpen=$('menu').classList.contains('open');
-  if(y>ly+4&&y>innerHeight*.9&&!menuOpen)hd.classList.add('hide');else if(y<ly-4||y<innerHeight*.5)hd.classList.remove('hide');
-  document.documentElement.style.setProperty('--hdv',hd.classList.contains('hide')?'0px':H+'px');ly=y;
-  if(abar)abar.classList.toggle('show',y>innerHeight*.6);
-  document.querySelectorAll('.nav [data-s]').forEach(l=>{const s=$(l.dataset.s);if(!s)return;const r=s.getBoundingClientRect();l.classList.toggle('on',r.top<innerHeight*.4&&r.bottom>innerHeight*.4)})};
- addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd();}
-
-/* menu */
-{const m=$('menu'),b=$('burger');const set=o=>{m.classList.toggle('open',o);m.setAttribute('aria-hidden',!o);b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';if(o)setTimeout(()=>$('menuX').focus(),50);else b.focus({preventScroll:true})};
- b.addEventListener('click',()=>set(true));$('menuX').addEventListener('click',()=>set(false));
- m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
- addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('open'))set(false)});}
-
-/* modal */
-let CTX=[],CUR=-1;
-const CTXS={latest:()=>P.slice(0,12),now:()=>P.filter(live),ev:()=>P.filter(p=>p.c==='イベント・大会'),all:()=>P};
-function openPost(i,c){const f=(window.CTXS_EXTRA&&window.CTXS_EXTRA[c])||CTXS[c]||CTXS.all;CTX=f();if(!CTX.some(p=>p.i===i))CTX=P;CUR=CTX.findIndex(p=>p.i===i);showPost();const d=$('dlg');if(!d.open){d.showModal?d.showModal():d.setAttribute('open','')}document.body.style.overflow='hidden'}
-function showPost(){const p=CTX[CUR];if(!p)return;const im=$('dImg');im.src=src(p);im.alt=p.t;$('dT').textContent=p.t;$('dX').textContent=p.x;$('dLink').href=p.u;
- $('dMeta').innerHTML=`<span>${esc(dot(p.d))}</span>${p.b?`<b>${esc(p.b)}</b>`:''}<span>${esc(EN[p.c]||p.c)}</span>${p.by?`<span>@${esc(p.by)}</span>`:''}${p.e?`<span class="per${live(p)?' on':''}">${live(p)?'期間':'終了'}：〜${esc(dot(p.e))}</span>`:''}${p.v?'<span>VIDEO · Instagramで再生</span>':''}`;
- $('dB').innerHTML=p.b?`<a class="chip" href="${searchURL({b:p.b})}">${esc(p.b)} の投稿をすべて見る →</a>`:'';
- $('dCount').textContent=`${String(CUR+1).padStart(2,'0')} / ${String(CTX.length).padStart(2,'0')}`;
- $('dPrev').hidden=CUR<=0;$('dNext').hidden=CUR>=CTX.length-1;document.querySelector('.mt').scrollTop=0}
-function closePost(){if($('dlg').open)$('dlg').close();document.body.style.overflow=''}
-$('dPrev').addEventListener('click',()=>{if(CUR>0){CUR--;showPost()}});
-$('dNext').addEventListener('click',()=>{if(CUR<CTX.length-1){CUR++;showPost()}});
-$('dClose').addEventListener('click',closePost);
-$('mw').addEventListener('click',e=>{if(e.target===$('mw'))closePost()});
-$('dlg').addEventListener('close',()=>{document.body.style.overflow=''});
-document.addEventListener('keydown',e=>{if(!$('dlg').open)return;if(e.key==='ArrowLeft')$('dPrev').click();if(e.key==='ArrowRight')$('dNext').click()});
-{let sx=0,sy=0;const m=document.querySelector('.mimg');m.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});m.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))(dx<0?$('dNext'):$('dPrev')).click()},{passive:true})}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(!t)return;e.preventDefault();openPost(+t.dataset.i,t.dataset.ctx)});
-
-/* image fit (flyers / tall images are shown whole) + fade-in */
-{const fit=i=>{if(!i.naturalWidth)return;i.classList.remove('ld');const r=i.naturalWidth/i.naturalHeight;if(i.closest('.card,.fitme'))i.classList.toggle('fit',r<.7||r>1.05)};
- document.addEventListener('load',e=>{const t=e.target;if(t.tagName==='IMG'&&t.classList.contains('ld'))fit(t)},true);
- document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG')t.classList.remove('ld')},true);
- const sweep=()=>document.querySelectorAll('img.ld').forEach(i=>{if(i.complete)fit(i)});
- new MutationObserver(sweep).observe(document.body,{childList:true,subtree:true});sweep();}
-
-/* reveal */
-function reveal(sel){if(!('IntersectionObserver' in window)||RM)return;const io=window.__io||(window.__io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'}));
- document.querySelectorAll(sel).forEach((el,i)=>{if(el.classList.contains('rv')||el.dataset.rv)return;if(!el.classList.contains('wipe')&&!el.classList.contains('lines'))el.classList.add('rv');el.dataset.rv=1;if(!el.style.transitionDelay)el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)})}
-document.querySelectorAll('.y').forEach(e=>e.textContent=new Date().getFullYear());
-/* トップへ戻る */
-{const t=document.createElement('a');t.href='#top';t.className='totop';t.setAttribute('aria-label','ページの先頭へ戻る');t.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';document.body.appendChild(t);
- t.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:RM?'auto':'smooth'});(document.querySelector('.logo')||document.body).focus({preventScroll:true})});
- const up=()=>t.classList.toggle('show',scrollY>innerHeight*1.6);addEventListener('scroll',up,{passive:true});up();}
-/* メニュー：Tabキーのフォーカスをメニュー内に閉じ込める */
-{const m=$('menu');m.addEventListener('keydown',e=>{if(e.key!=='Tab'||!m.classList.contains('open'))return;const f=[...m.querySelectorAll('a,button')];const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});}
-
-/* ---------- hero film ---------- */
-{const S=[...document.querySelectorAll('.shot')],hero=document.querySelector('.hero'),reel=$('reel');let k=0,tm=0,play=!RM;const DUR=7000;
- reel.innerHTML=RIDERS.map((r,j)=>`<button data-k="${j}" aria-label="${r[0]}の写真を表示"><i></i><small>${String(j+1).padStart(2,'0')}</small></button>`).join('')+`<button class="pp" id="pp" aria-label="スライドの自動再生を一時停止" aria-pressed="false"><svg class="pa" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg><svg class="pl" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></button>`;
- const B=[...reel.querySelectorAll('[data-k]')];reel.style.setProperty('--dur',DUR+'ms');
- const go=n=>{k=(n+S.length)%S.length;S.forEach((s,j)=>{s.classList.toggle('on',j===k);if(j===k){const im=s.querySelector('img');im.loading='eager';im.style.animation='none';im.offsetWidth;im.style.animation=''}});
-  B.forEach((b,j)=>{b.classList.remove('on');b.classList.toggle('done',j<k);b.querySelector('i').offsetWidth;if(j===k)b.classList.add('on');b.setAttribute('aria-current',j===k)});
-  const r=RIDERS[k];$('cName').textContent=r[0];$('cIg').textContent='@'+r[1];$('cred').href='https://www.instagram.com/'+r[1]+'/';$('fNo').textContent=String(k+1).padStart(2,'0');
-  clearTimeout(tm);if(play)tm=setTimeout(()=>go(k+1),DUR)};
- B.forEach(b=>b.addEventListener('click',()=>go(+b.dataset.k)));
- $('pp').addEventListener('click',()=>{play=!play;hero.classList.toggle('paused',!play);$('pp').setAttribute('aria-pressed',!play);$('pp').setAttribute('aria-label',play?'スライドの自動再生を一時停止':'スライドの自動再生を再開');clearTimeout(tm);if(play)tm=setTimeout(()=>go(k+1),DUR/2)});
- if(!play)hero.classList.add('paused');
- {let sx=0;const f=$('film');f.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});f.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)go(k+(dx<0?1:-1))},{passive:true})}
- document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(tm);else if(play){clearTimeout(tm);tm=setTimeout(()=>go(k+1),DUR)}});
- go(0);
- const ck=()=>{const s=shopNow();$('clock').textContent=String(s.d.getHours()).padStart(2,'0')+':'+String(s.d.getMinutes()).padStart(2,'0');$('hState').textContent=s.label};ck();setInterval(ck,30000);}
-
-/* ---------- ticker ---------- */
-{const s=shopNow();const items=[s.open?`Open now — ${s.c}:00まで`:`Today ${s.o}:00–${s.c}:00`,'蘇我駅から徒歩5分','Surf school 受付中','Custom order','Team Raise','Follow @raisesurf'];const h=items.map(t=>`<span>${esc(t)}</span>`).join('');$('tick').innerHTML=h+h;}
-
-/* ---------- campaign ---------- */
-{const L=P.filter(live).sort((a,b)=>a.e.localeCompare(b.e));if(L.length){$('now').hidden=false;$('nowRow').innerHTML=L.map(p=>{const n=days(p);const[,m,d]=p.e.split('-');return `<button class="cp hov" data-i="${p.i}" data-ctx="now"><span class="frame">${pic(p,p.t)}</span><span class="tx"><span class="br">${esc(p.b||'RAISE SURF')}</span><h3>${esc(p.t)}</h3><span class="until"><span><small>UNTIL</small><b>${m}.${d}</b></span><span class="left"><small>${n===0?'LAST DAY':'DAYS LEFT'}</small><b>${n===0?'TODAY':n}</b></span></span></span></button>`}).join('')}}
-
-/* ---------- latest ---------- */
-{const d=new Date();$('issue').textContent=`Issue ${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}`;
- const c=P[0];$('cover').outerHTML=`<button class="cover hov" data-i="${c.i}" data-ctx="latest"><span class="frame">${pic(c,c.t,false,'ld',SZ_BIG)}</span><span class="no" aria-hidden="true">01</span><span class="cap"><span class="lbl">Cover story</span><span>${meta(c)}<h3>${esc(c.t)}</h3><p>${esc(ex(c))}</p><span class="rd">READ →</span></span></span></button>`;
- $('toc').innerHTML=P.slice(1,5).map((p,j)=>`<button class="ti hov" data-i="${p.i}" data-ctx="latest"><span class="n">${String(j+2).padStart(2,'0')}</span><span>${meta(p)}<h3>${esc(p.t)}</h3></span><span class="frame">${pic(p)}</span></button>`).join('');
- $('moreRail').innerHTML=P.slice(5,12).map(p=>card(p,'latest')).join('')+`<a class="card" href="search.html" style="text-decoration:none"><span class="frame" style="display:grid;place-items:center;background:var(--ink);color:#fff;aspect-ratio:4/5"><span style="font:400 clamp(28px,2.6vw,40px)/.95 var(--disp);text-align:center">ALL<br>POSTS<br>→</span></span><span class="meta"><span>${P.length} POSTS</span></span><h3>すべての投稿をさがす</h3></a>`;}
-
-/* ---------- school / custom ---------- */
-{const sp=P.find(p=>/スクール/.test(p.t));if(sp){const b=$('schoolPost');b.hidden=false;b.dataset.i=sp.i;b.dataset.ctx='all'}
- const O=P.filter(p=>/オーダー|カスタム/.test(p.t+p.x.slice(0,80))&&['サーフボード','ウエットスーツ','アパレル'].includes(p.c)).slice(0,10);window.CTXS_EXTRA={orders:()=>O,rider:()=>window.__RP||P};
- $('orderRail').innerHTML=O.map(p=>card(p,'orders')).join('');}
-
-/* ---------- team ---------- */
-{const st=$('stage'),ro=$('roster');let k=0;
- st.innerHTML=RIDERS.map((r,j)=>`<div class="pic${j?'':' on'}"><picture>${fsrc(r[2])}<img src="${fimg(r[2])}" alt="${r[0]}" loading="lazy" style="object-position:${r[3]}"></picture></div>`).join('')+`<p class="big" id="sBig">${RIDERS[0][0]}</p><span class="no" id="sNo">01 / 04</span>`;
- ro.innerHTML=RIDERS.map((r,j)=>`<button class="rr" role="tab" id="rt${j}" aria-selected="${j===0}" data-r="${j}"><small>${String(j+1).padStart(2,'0')}</small><b>${r[0]}</b><span>@${r[1]}</span></button>`).join('');
- const set=j=>{k=j;const r=RIDERS[j];st.querySelectorAll('.pic').forEach((p,i)=>p.classList.toggle('on',i===j));$('sBig').textContent=r[0];$('sNo').textContent=`${String(j+1).padStart(2,'0')} / 04`;
-  ro.querySelectorAll('.rr').forEach((b,i)=>b.setAttribute('aria-selected',i===j));
-  const rp=P.filter(p=>p.x.includes('@'+r[1])||p.by===r[1]);window.__RP=rp;
-  $('rinfo').innerHTML=`<a class="ig" href="https://www.instagram.com/${r[1]}/">@${esc(r[1])} ↗</a><h4>Latest appearances — ${rp.length} posts</h4>${rp.length?`<div class="rposts">${rp.slice(0,3).map(p=>`<button data-i="${p.i}" data-ctx="rider" aria-label="${esc(p.t)}"><span class="frame">${pic(p)}</span></button>`).join('')}</div><a class="arw" href="${searchURL({q:'@'+r[1]})}">${r[0]} の投稿をすべて見る<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>`:'<p class="none">直近1年の投稿には登場していません。</p>'}`};
- ro.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)set(+b.dataset.r)});
- ro.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft'&&e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;e.preventDefault();const n=(k+(e.key==='ArrowRight'||e.key==='ArrowDown'?1:-1)+4)%4;set(n);$('rt'+n).focus()});
- ro.addEventListener('mouseover',e=>{const b=e.target.closest('[data-r]');if(b&&matchMedia('(hover:hover)').matches&&+b.dataset.r!==k)set(+b.dataset.r)});
- set(0);}
-
-/* ---------- index + brands ---------- */
-{const PICK={'ウエットスーツ':'DYjSGockfDX','サーフボード':'DWDgE78AALM','アパレル':'DZJ6XcgkTz7','ギア・雑貨':'DdBNsQhH_ZQ','イベント・大会':'Dd2lYdPH-3n','スクール・ライダー':'DYZj9m6RezT','お知らせ':''};
- $('idx').innerHTML=CATS.map(([c,en],j)=>{const ps=P.filter(p=>p.c===c);if(!ps.length)return'';const im=ps.find(p=>p.k===PICK[c])||ps.find(p=>!p.v)||ps[0];return `<li><a href="${searchURL({c})}" data-peek="${esc(src(im))}"><small>${String(j+1).padStart(2,'0')}</small><b>${esc(en)}</b><span><em>${ps.length}</em>${esc(c)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>`}).join('');
- const pk=$('peek'),pi=pk.querySelector('img');let tx=0,ty=0,cx=0,cy=0,raf=0;
- const loop=()=>{cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;pk.style.left=cx+'px';pk.style.top=cy+'px';raf=Math.abs(tx-cx)+Math.abs(ty-cy)>.5?requestAnimationFrame(loop):0};
- $('idx').addEventListener('mousemove',e=>{tx=e.clientX+150;ty=e.clientY;if(!raf)raf=requestAnimationFrame(loop)});
- $('idx').addEventListener('mouseover',e=>{const a=e.target.closest('[data-peek]');if(!a)return;if(pi.getAttribute('src')!==a.dataset.peek)pi.src=a.dataset.peek;pk.classList.add('on')});
- $('idx').addEventListener('mouseleave',()=>pk.classList.remove('on'));
- const G={'ウエットスーツ':[],'サーフボード':[],'アパレル':[],'ギア・雑貨':[]};const GE={'ウエットスーツ':'WETSUITS','サーフボード':'SURFBOARDS','アパレル':'APPAREL','ギア・雑貨':'GEAR'};
- BRANDS.forEach(b=>{if(b==='RAISE SURF')return;const cnt={};P.filter(p=>hasB(p,b)).forEach(p=>cnt[p.c]=(cnt[p.c]||0)+1);const top=Object.keys(cnt).sort((a,c)=>cnt[c]-cnt[a]).find(c=>G[c])||'ギア・雑貨';G[top].push(b)});
- const groups=Object.entries(G).filter(([,v])=>v.length);let cur='';
- const item=b=>{const lg=LOGO[b];return `<a class="bt" href="${searchURL({b})}" aria-label="${esc(b)}（${bc[b]}件の投稿）"><span class="lg">${lg?`<img loading="lazy" src="${lg}" alt="" style="--w:${LOGOW[b]||60}%">`:`<span class="tx">${esc(b)}</span>`}</span><span class="nm"><span>${esc(b)}</span><span>${bc[b]}</span></span></a>`};
- const draw=()=>{$('btabs').innerHTML=[['','ALL'],...groups.map(([g])=>[g,GE[g]])].map(([g,l])=>`<button data-bg="${esc(g)}" aria-pressed="${cur===g}">${l}</button>`).join('');const L=cur?G[cur]:groups.flatMap(([,v])=>v);$('wall').innerHTML=L.map(item).join('');$('wallMore').parentElement.hidden=L.length<=12||!$('wall').classList.contains('clip')};
- draw();$('btabs').addEventListener('click',e=>{const t=e.target.closest('[data-bg]');if(!t)return;cur=t.dataset.bg;draw()});
- $('wallMore').addEventListener('click',()=>{$('wall').classList.remove('clip');$('wallMore').setAttribute('aria-expanded','true');$('wallMore').parentElement.hidden=true});}
-
-/* ---------- events ---------- */
-{const ev=P.filter(p=>p.c==='イベント・大会');const f=ev.find(p=>p.k==='Dd38wG4H5mP')||ev[0];const rest=ev.filter(p=>p!==f).slice(0,6);
- if(f){const[y,m,d]=f.d.split('-');$('evf').innerHTML=`<button class="evf hov" data-i="${f.i}" data-ctx="ev"><span class="frame">${pic(f,f.t,true,'ld',SZ_BIG)}</span><span><span class="dt"><small>Featured — ${y}</small>${m}.${d}</span><h3>${esc(f.t)}</h3><p>${esc(cut(ex(f),110))}</p></span></button>`}
- $('evl').innerHTML=rest.map(p=>{const[y,m,d]=p.d.split('-');return `<li><button class="hov" data-i="${p.i}" data-ctx="ev"><span class="d"><small>${y}</small>${m}.${d}</span><span><strong>${esc(p.t)}</strong><p>${esc(cut(ex(p),80))}</p></span><span class="frame">${pic(p)}</span></button></li>`}).join('');}
-
-/* ---------- visit + instagram ---------- */
-{const s=shopNow();const vs=$('vStatus');vs.classList.toggle('closed',!s.open);vs.querySelector('span').textContent=s.open?`Open now — ${s.c}:00まで`:(s.label);
- document.querySelectorAll('#hours tr').forEach(tr=>{if(tr.dataset.d.split(',').includes(String(s.dow)))tr.classList.add('today')});
- if(SCHED){const b=$('schedBtn');b.hidden=false;b.dataset.i=SCHED.i;b.dataset.ctx='all';b.textContent=`${SCHED.t}を見る`}
- $('igg').innerHTML=P.filter(p=>!p.by).slice(0,6).map(p=>`<a href="${esc(p.u)}" aria-label="Instagramで見る：${esc(p.t)}"><span class="frame">${pic(p)}</span></a>`).join('');}
-
-/* ---------- rails ---------- */
-document.querySelectorAll('[data-rail-prev],[data-rail-next]').forEach(b=>b.addEventListener('click',()=>{const r=$(b.dataset.railPrev||b.dataset.railNext);r.scrollBy({left:(b.dataset.railPrev?-1:1)*r.clientWidth*.75,behavior:RM?'auto':'smooth'})}));
-document.querySelectorAll('[data-prog]').forEach(f=>{const r=$(f.dataset.prog),i=f.querySelector('i');const up=()=>{const sw=r.scrollWidth,cw=r.clientWidth;f.hidden=sw<=cw+4;if(f.hidden)return;const w=cw/sw;i.style.width=w*100+'%';i.style.transform=`translateX(${r.scrollLeft/(sw-cw)*(1/w-1)*100}%)`};r.addEventListener('scroll',up,{passive:true});addEventListener('resize',up);setTimeout(up,200)});
-
-reveal('.sh,.cover,.ti,.rail>*,.mos figure,.chap li,.andy,.sc-txt>*,.cu article,.cu-head>*,.tm,.idx li,.bt,.evf,.evl li,.vg>div>*,.igg a,.cp,.st-head p');
-reveal('.wipe');reveal('.lines');
-</script>
+<script src="assets/posts.js?v=0be89e94"></script>
+<script src="assets/site.js?v=3656e3cb"></script>
 </body>
 </html>
