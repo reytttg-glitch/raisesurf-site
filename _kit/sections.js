@@ -23,6 +23,7 @@ if($('tick')){const s=shopNow();const items=[s.open?`Open now — ${s.c}:00ま�
 if($('now')){const L=P.filter(live).sort((a,b)=>a.e.localeCompare(b.e));if(L.length){$('now').hidden=false;$('nowRow').innerHTML=L.map(p=>{const n=days(p);const[,m,d]=p.e.split('-');return `<button class="cp hov" data-i="${p.i}" data-ctx="now"><span class="frame">${pic(p,p.t)}</span><span class="tx"><span class="br">${esc(p.b||'RAISE SURF')}</span><h3>${esc(p.t)}</h3><span class="until"><span><small>UNTIL</small><b>${m}.${d}</b></span><span class="left"><small>${n===0?'LAST DAY':'DAYS LEFT'}</small><b>${n===0?'TODAY':n}</b></span></span></span></button>`}).join('')}}
 
 /* ---------- latest（トップ：最新4件） ---------- */
+if(RS_FAIL)document.querySelectorAll('#latest4,#schoolGrid,#igg').forEach(e=>e.innerHTML='<p class="loaderr">投稿を読み込めませんでした。<a href="https://www.instagram.com/raisesurf/">Instagram</a>でご覧ください。</p>');
 if($('latest4')){const d=new Date();const is=$('issue');if(is)is.textContent=`Issue ${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}`;
  $('latest4').innerHTML=P.slice(0,4).map((p,j)=>`<button class="lc hov" data-i="${p.i}" data-ctx="latest"><span class="frame">${pic(p,p.t,j>1,'ld',j===0?SZ_BIG:SZ_CARD)}${live(p)?'<span class="flag">NOW ON</span>':p.v?'<span class="flag v">VIDEO</span>':''}</span><span class="no">${String(j+1).padStart(2,'0')}</span>${meta(p)}<h3>${esc(p.t)}</h3>${j===0?`<p>${esc(cut(ex(p),90))}</p>`:''}</button>`).join('');}
 

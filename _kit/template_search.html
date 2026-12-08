@@ -29,7 +29,8 @@
 <div class="wrap">
  <div id="bp"></div>
  <section class="res" aria-label="検索結果">
-  <div class="status" id="status" role="status" aria-live="polite"></div>
+  <div class="status" id="status" role="status" aria-live="polite">読み込み中…</div>
+  <div class="empty loaderr" id="loaderr" hidden><b>LOAD ERROR</b>投稿データを読み込めませんでした。時間をおいて再読み込みするか、<a href="https://www.instagram.com/raisesurf/">Instagram</a>でご覧ください。<br><button class="btn ink" type="button" onclick="location.reload()" style="margin-top:22px">再読み込み</button></div>
   <div id="out"></div>
   <div class="empty" id="empty" hidden><b>NO POSTS</b>条件に合う投稿がありません。<br><button class="btn ink" id="reset" style="margin-top:22px">条件をリセット</button></div>
   <div class="morebox"><button class="btn ink" id="moreBtn" hidden>もっと見る</button></div>
@@ -43,7 +44,7 @@
 <!--FOOTER-->
 <!--ASSETS-->
 <script>
-{const PAGE=24;let shown=PAGE,list=[];
+if(RS_FAIL){$("status").textContent="";$("loaderr").hidden=false;$("total").textContent="—"}else{const PAGE=24;let shown=PAGE,list=[];
  const fromURL=()=>{const U=new URLSearchParams(location.search);const o={c:U.get('c')||'',b:U.get('b')||'',q:U.get('q')||'',s:U.get('s')==='old'?'old':'new'};if(o.b&&!bc[o.b])o.b='';if(o.c&&!CATS.some(x=>x[0]===o.c))o.c='';return o};
  const st=fromURL();let first=true,push=false;
  $('total').textContent=P.length;
@@ -85,6 +86,9 @@
  $('sort').addEventListener('change',e=>set({s:e.target.value}));
  $('reset').addEventListener('click',()=>set({c:'',b:'',q:''}));
  $('moreBtn').addEventListener('click',()=>{shown+=PAGE;render()});
+ /* 戻ったときに件数と位置を復元 */
+ const SK='rs_search_'+location.search;try{const v=JSON.parse(sessionStorage.getItem(SK)||'null');if(v&&v.n>shown)shown=v.n;if(v)history.scrollRestoration='manual',requestAnimationFrame(()=>requestAnimationFrame(()=>scrollTo(0,v.y)))}catch(e){}
+ addEventListener('pagehide',()=>{try{sessionStorage.setItem('rs_search_'+location.search,JSON.stringify({y:scrollY,n:shown}))}catch(e){}});
  render();
  addEventListener('popstate',()=>{Object.assign(st,fromURL());shown=PAGE;render()});
  const fb=$('fbar');addEventListener('scroll',()=>fb.style.boxShadow=fb.getBoundingClientRect().top<=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdv'))+1?'0 6px 20px #0000000f':'',{passive:true});}

@@ -70,7 +70,7 @@
 .rlg .rl:nth-child(4n+1),.rlg .rl:nth-child(4n+2),.rlg .rl:nth-child(4n+3){border-right:1px solid #cfcabf}
 .rlg .rl:not(:nth-child(4n+1)){padding-left:18px}
 @media(max-width:1023px){.rlg{grid-template-columns:repeat(2,minmax(0,1fr))}.rlg .rl{border-right:0!important;padding-left:0!important}.rlg .rl:nth-child(odd){border-right:1px solid #cfcabf!important;padding-right:14px}.rlg .rl:nth-child(even){padding-left:14px!important}}
-@media(max-width:520px){.rl{padding:16px 10px 16px 0;column-gap:10px}.rl b{font-size:19px}.rl span{font-size:11.5px}.rl small{display:none}.rl svg{width:16px}}
+@media(max-width:520px){.rl{grid-template-columns:minmax(0,1fr) auto;padding:16px 10px 16px 0;column-gap:10px}.rl b{grid-column:1;grid-row:1}.rl span{grid-column:1;grid-row:2}.rl svg{grid-column:2}.rl b{font-size:19px}.rl span{font-size:11.5px}.rl small{display:none}.rl svg{width:16px}}
 
 /* ---- トップ：最新4件 ---- */
 .l4{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:clamp(16px,2vw,28px)}
