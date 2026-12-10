@@ -1,142 +1,142 @@
 {
  "ROCKHOPPER": {
   "src": "img/brand/n/rockhopper.png",
-  "w": 48.3,
+  "w": 39.6,
   "r": 0.855,
-  "cov": 0.277
+  "cov": 0.275
  },
  "OBEY": {
   "src": "img/brand/n/obey.png",
-  "w": 61.9,
+  "w": 63.2,
   "r": 3.6,
-  "cov": 0.663
+  "cov": 0.661
  },
  "POLER": {
   "src": "img/brand/n/poler.png",
-  "w": 48.9,
+  "w": 38.8,
   "r": 1.095,
-  "cov": 0.522
+  "cov": 0.52
  },
  "O'NEILL": {
   "src": "img/brand/n/oneill.png",
-  "w": 80.7,
+  "w": 70.8,
   "r": 2.975,
-  "cov": 0.302
+  "cov": 0.3
  },
  "4DIMENSIONS": {
   "src": "img/brand/n/4dimensions.png",
-  "w": 41.8,
+  "w": 36.8,
   "r": 1.4,
-  "cov": 0.632
+  "cov": 0.63
  },
  "SPE-X": {
   "src": "img/brand/n/spex.png",
-  "w": 88.0,
+  "w": 86.0,
   "r": 5.217,
-  "cov": 0.525
+  "cov": 0.522
  },
  "CHANNEL ISLANDS": {
   "src": "img/brand/n/channelislands.png",
-  "w": 39.0,
+  "w": 34.1,
   "r": 1.025,
-  "cov": 0.566
+  "cov": 0.564
  },
  "FCS": {
   "src": "img/brand/n/fcs.png",
-  "w": 62.4,
+  "w": 59.6,
   "r": 3.364,
-  "cov": 0.735
+  "cov": 0.732
  },
  "Db": {
   "src": "img/brand/n/db.png",
-  "w": 70.4,
+  "w": 80.8,
   "r": 4.8,
-  "cov": 0.263
+  "cov": 0.262
  },
  "POST GENERAL": {
   "src": "img/brand/n/postgeneral.png",
-  "w": 46.6,
+  "w": 47.2,
   "r": 1.495,
-  "cov": 0.313
+  "cov": 0.311
  },
  "FREEWATERS": {
   "src": "img/brand/n/freewaters.png",
-  "w": 43.3,
+  "w": 34.8,
   "r": 1.005,
-  "cov": 0.475,
+  "cov": 0.472,
   "c": "img/brand/c/freewaters.png"
  },
  "SEXWAX": {
   "src": "img/brand/n/sexwax.png",
-  "w": 42.6,
+  "w": 34.2,
   "r": 1.0,
-  "cov": 0.514
+  "cov": 0.511
  },
  "AGILITY": {
   "src": "img/brand/n/agility.png",
-  "w": 72.7,
+  "w": 62.9,
   "r": 2.483,
-  "cov": 0.328
+  "cov": 0.326
  },
  "DECANT": {
   "src": "img/brand/n/decant.png",
-  "w": 88.0,
+  "w": 91.2,
   "r": 15.0,
-  "cov": 0.361
+  "cov": 0.358
  },
  "STANCE": {
   "src": "img/brand/n/stance.png",
-  "w": 36.5,
+  "w": 30.9,
   "r": 1.0,
-  "cov": 0.681
+  "cov": 0.678
  },
  "OPTIMISTIC": {
   "src": "img/brand/n/optimistic.png",
-  "w": 88.0,
+  "w": 86.0,
   "r": 5.902,
-  "cov": 0.265
+  "cov": 0.262
  },
  "RAINBOW SANDALS": {
   "src": "img/brand/n/rainbowsandals.png",
-  "w": 60.9,
+  "w": 51.3,
   "r": 1.775,
-  "cov": 0.344,
+  "cov": 0.342,
   "c": "img/brand/c/rainbowsandals.png"
  },
  "CREATURES": {
   "src": "img/brand/n/creatures.png",
-  "w": 48.4,
+  "w": 41.6,
   "r": 1.21,
-  "cov": 0.322
+  "cov": 0.321
  },
  "MEVIUS": {
   "src": "img/brand/n/mevius.png",
-  "w": 81.0,
+  "w": 86.0,
   "r": 3.913,
-  "cov": 0.239
+  "cov": 0.237
  },
  "VIRTURE": {
   "src": "img/brand/n/virture.png",
-  "w": 60.7,
+  "w": 53.0,
   "r": 2.951,
-  "cov": 0.821
+  "cov": 0.819
  },
  "RAISE SURFBOARDS": {
   "src": "img/brand/n/raiseboard.png",
-  "w": 39.1,
+  "w": 31.0,
   "r": 0.88,
-  "cov": 0.584
+  "cov": 0.582
  },
  "RAISE WETSUITS": {
   "src": "img/brand/n/raiseboard.png",
-  "w": 39.1,
+  "w": 31.0,
   "r": 0.88,
-  "cov": 0.584
+  "cov": 0.582
  },
  "RAISE ORIGINAL": {
   "src": "img/brand/n/raise.png",
-  "w": 48.0,
+  "w": 38.0,
   "r": 1.0,
-  "cov": 0.262
+  "cov": 0.261
  }
 }

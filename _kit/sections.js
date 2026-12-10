@@ -14,10 +14,7 @@ if($('film')){const S=[...document.querySelectorAll('.shot')],hero=document.quer
  {let sx=0;const f=$('film');f.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});f.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)go(k+(dx<0?1:-1))},{passive:true})}
  document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(tm);else if(play){clearTimeout(tm);tm=setTimeout(()=>go(k+1),DUR)}});
  go(0);
- const ck=()=>{const s=shopNow();$('clock').textContent=String(s.d.getHours()).padStart(2,'0')+':'+String(s.d.getMinutes()).padStart(2,'0');$('hState').textContent=s.label};ck();setInterval(ck,30000);}
-
-/* ---------- ticker ---------- */
-if($('tick')){const s=shopNow();const items=[s.open?`Open now — ${s.c}:00まで`:`Today ${s.o}:00–${s.c}:00`,'蘇我駅から徒歩5分','Surf school 受付中','Custom order','Team Raise','Follow @raisesurf'];const h=items.map(t=>`<span>${esc(t)}</span>`).join('');$('tick').innerHTML=h+h;}
+ const ck=()=>{const s=shopNow();$('clock').textContent=String(s.d.getHours()).padStart(2,'0')+':'+String(s.d.getMinutes()).padStart(2,'0');const hs=$('hState');hs.textContent=s.open?`営業中 · ${s.c}:00まで`:(s.label.replace('本日の営業は終了','本日の営業は終了'));hs.closest('a').classList.toggle('open',s.open)};ck();setInterval(ck,30000);}
 
 /* ---------- campaign ---------- */
 if($('now')){const L=P.filter(live).sort((a,b)=>a.e.localeCompare(b.e));if(L.length){$('now').hidden=false;$('nowRow').innerHTML=L.map(p=>{const n=days(p);const[,m,d]=p.e.split('-');return `<button class="cp hov" data-i="${p.i}" data-ctx="now"><span class="frame">${pic(p,p.t)}</span><span class="tx"><span class="br">${esc(p.b||'RAISE SURF')}</span><h3>${esc(p.t)}</h3><span class="until"><span><small>UNTIL</small><b>${m}.${d}</b></span><span class="left"><small>${n===0?'LAST DAY':'DAYS LEFT'}</small><b>${n===0?'TODAY':n}</b></span></span></span></button>`}).join('')}}
@@ -61,9 +58,9 @@ if($('stage')){const st=$('stage'),ro=$('roster');let k=0;
  $('idx').addEventListener('mouseover',e=>{const a=e.target.closest('[data-peek]');if(!a)return;if(pi.getAttribute('src')!==a.dataset.peek)pi.src=a.dataset.peek;pk.classList.add('on')});
  $('idx').addEventListener('mouseleave',()=>pk.classList.remove('on'));}
  const G={'ウエットスーツ':[],'サーフボード':[],'アパレル':[],'ギア・雑貨':[]};const GE={'ウエットスーツ':'WETSUITS','サーフボード':'SURFBOARDS','アパレル':'APPAREL','ギア・雑貨':'GEAR'};
- BRANDS.forEach(b=>{if(b==='RAISE SURF')return;const cnt={};P.filter(p=>hasB(p,b)).forEach(p=>cnt[p.c]=(cnt[p.c]||0)+1);const top=Object.keys(cnt).sort((a,c)=>cnt[c]-cnt[a]).find(c=>G[c])||'ギア・雑貨';G[top].push(b)});
+ const BTOP={};BRANDS.forEach(b=>{if(b==='RAISE SURF')return;const cnt={};P.filter(p=>hasB(p,b)).forEach(p=>cnt[p.c]=(cnt[p.c]||0)+1);const top=Object.keys(cnt).sort((a,c)=>cnt[c]-cnt[a]).find(c=>G[c])||'ギア・雑貨';G[top].push(b);BTOP[b]=GE[top]});
  const groups=Object.entries(G).filter(([,v])=>v.length);let cur='';
- const item=b=>{const lg=LOGO[b],c=LOGOC[b],w=`--w:${LOGOW[b]||60}%`;return `<a class="bt${c?' hc':''}" href="${searchURL({b})}" aria-label="${esc(b)}（${bc[b]}件の投稿）"><span class="lg">${lg?`<img loading="lazy" src="${lg}" alt="" style="${w}">${c?`<img class="c" loading="lazy" src="${c}" alt="" style="${w}">`:''}`:`<span class="tx">${esc(b)}</span>`}</span><span class="nm"><span>${esc(b)}</span><span>${bc[b]}</span></span></a>`};
+ const item=b=>{const lg=LOGO[b],c=LOGOC[b],w=`--w:${LOGOW[b]||60}%`;return `<a class="bt${c?' hc':''}" href="${searchURL({b})}" aria-label="${esc(b)}（${bc[b]}件の投稿）"><span class="lg">${lg?`<img loading="lazy" src="${lg}" alt="" style="${w}">${c?`<img class="c" loading="lazy" src="${c}" alt="" style="${w}">`:''}`:`<span class="tx">${esc(b)}</span>`}</span><span class="nm"><b>${esc(b)}</b><span class="ct">${esc(BTOP[b]||'')}</span><span class="n">${bc[b]}<small> post${bc[b]>1?'s':''}</small></span></span></a>`};
  const draw=()=>{$('btabs').innerHTML=[['','ALL'],...groups.map(([g])=>[g,GE[g]])].map(([g,l])=>`<button data-bg="${esc(g)}" aria-pressed="${cur===g}">${l}</button>`).join('');const L=cur?G[cur]:groups.flatMap(([,v])=>v);$('wall').innerHTML=L.map(item).join('');};
  if($('nB')){$('nB').textContent=BRANDS.filter(b=>b!=='RAISE SURF').length;$('nC').textContent=CATS.filter(([c])=>P.some(p=>p.c===c)).length;$('nP').textContent=P.length}
  if($('bhome')){const L=groups.flatMap(([,v])=>v).sort((a,c)=>bc[c]-bc[a]).slice(0,12);$('bhome').innerHTML=L.map(item).join('')}
@@ -75,6 +72,14 @@ if($('evl')){const ev=P.filter(p=>p.c==='イベント・大会');const f=ev.find
  if(f){const[y,m,d]=f.d.split('-');$('evf').innerHTML=`<button class="evf hov" data-i="${f.i}" data-ctx="ev"><span class="frame">${pic(f,f.t,true,'ld',SZ_BIG)}</span><span><span class="dt"><small>Featured — ${y}</small>${m}.${d}</span><h3>${esc(f.t)}</h3><p>${esc(cut(ex(f),110))}</p></span></button>`}
  $('evl').innerHTML=rest.map(p=>{const[y,m,d]=p.d.split('-');return `<li><button class="hov" data-i="${p.i}" data-ctx="ev"><span class="d"><small>${y}</small>${m}.${d}</span><span><strong>${esc(p.t)}</strong><p>${esc(cut(ex(p),80))}</p></span><span class="frame">${pic(p)}</span></button></li>`}).join('');}
 
+/* ---------- events：件数 ---------- */
+if($('evN'))$('evN').textContent=P.filter(p=>p.c==='イベント・大会').length;
+/* ---------- access：今の営業状況（30秒ごとに更新） ---------- */
+if($('aBig')){const box=$('aBig').closest('.now');const up=()=>{const s=shopNow();box.classList.toggle('open',s.open);$('aBig').textContent=s.open?'Open now':'Closed';
+  const h=s.d.getHours()+s.d.getMinutes()/60;$('aSub').textContent=s.open?`本日は ${s.c}:00 まで営業しています`:(h<s.o?`本日は ${s.o}:00 からの営業です`:`本日の営業は終了しました（${s.dow===6||jpHol(new Date(s.d.getFullYear(),s.d.getMonth(),s.d.getDate()+1))||new Date(s.d.getFullYear(),s.d.getMonth(),s.d.getDate()+1).getDay()===0?'明日は 15:00':'明日は 12:00'} から）`);
+  if(s.open)$('aBig').textContent='Open now';$('aClock').textContent=String(s.d.getHours()).padStart(2,'0')+':'+String(s.d.getMinutes()).padStart(2,'0');
+  box.querySelectorAll('[data-d]').forEach(d=>d.classList.toggle('today',d.dataset.d.split(',').includes(String(s.dow))))};up();setInterval(up,30000)}
+document.querySelectorAll('[data-sched]').forEach(b=>{if(SCHED){b.hidden=false;b.dataset.i=SCHED.i;b.dataset.ctx='all'}});
 /* ---------- visit + instagram ---------- */
 if($('vStatus')){const s=shopNow();const vs=$('vStatus');vs.classList.toggle('closed',!s.open);vs.querySelector('span').textContent=s.open?`Open now — ${s.c}:00まで`:(s.label);
  document.querySelectorAll('#hours tr').forEach(tr=>{if(tr.dataset.d.split(',').includes(String(s.dow)))tr.classList.add('today')});

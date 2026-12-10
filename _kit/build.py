@@ -55,7 +55,7 @@ def nxt(pid):
     if pid not in NEXT: return ''
     a=''.join(f'<a class="nxa hov" href="{PG[n][0]}"><span class="frame"><picture><source type="image/webp" srcset="img/{PG[n][3]}.webp"><img src="img/{PG[n][3]}.jpg" alt="" loading="lazy"></picture></span><span class="t"><small>Next {i+1:02d}</small><b>{PG[n][1]}</b><span>{PG[n][2]}</span></span>{ARW}</a>' for i,n in enumerate(NEXT[pid]))
     return f'<nav class="nx" aria-label="次に見るページ"><div class="wrap"><div class="nxg">{a}</div></div></nav>'
-LIGHT={'school','brands'}  # ファーストビューが明るいページ（ヘッダーを墨色で表示）
+LIGHT={'school','brands','about'}  # ファーストビューが明るいページ（ヘッダーを墨色で表示）
 def page(tpl,pid):
     t=open(P(tpl),encoding='utf-8').read()
     hdr=parts['header'].replace('__HDATTR__',' data-solid="1"' if pid=='news' else (' data-light="1"' if pid in LIGHT else '')).replace(f'data-p="{pid}"',f'data-p="{pid}" aria-current="page"')
@@ -95,6 +95,7 @@ def b64(rel,maxw=None):
     b=io.BytesIO();im.save(b,'JPEG',quality=78,optimize=True)
     return 'data:image/jpeg;base64,'+base64.b64encode(b.getvalue()).decode()
 s=top.replace(ASSET_CSS,'<style>'+CSS+'</style>').replace(ASSET_JS,'<script>'+POSTS+'</script>\n<script>'+JS+'</script>')
+s=re.sub(r'<div class="mpic" aria-hidden="true">.*?</div>','',s,flags=re.S)  # 単体ファイルではメニューの写真を省いて軽く
 s=re.sub(r'<source type="image/webp" srcset="[^"]+">','',s)
 s=re.sub(r'<link rel="preload"[^>]*>\n','',s)
 s=re.sub(r'src="(img/[\w/.-]+\.(?:jpg|png))"',lambda m:'src="'+b64(m.group(1))+'"',s)

@@ -5,7 +5,7 @@ const RS_FAIL=!Array.isArray(window.RS_DATA);
 const P=(window.RS_DATA||[]).filter(p=>new Date(p.d)>=CUT).sort((a,b)=>b.d.localeCompare(a.d)).map((p,i)=>({...p,i}));
 const LOGO={"ROCKHOPPER": "img/brand/n/rockhopper.png", "OBEY": "img/brand/n/obey.png", "POLER": "img/brand/n/poler.png", "O'NEILL": "img/brand/n/oneill.png", "4DIMENSIONS": "img/brand/n/4dimensions.png", "SPE-X": "img/brand/n/spex.png", "CHANNEL ISLANDS": "img/brand/n/channelislands.png", "FCS": "img/brand/n/fcs.png", "Db": "img/brand/n/db.png", "POST GENERAL": "img/brand/n/postgeneral.png", "FREEWATERS": "img/brand/n/freewaters.png", "SEXWAX": "img/brand/n/sexwax.png", "AGILITY": "img/brand/n/agility.png", "DECANT": "img/brand/n/decant.png", "STANCE": "img/brand/n/stance.png", "OPTIMISTIC": "img/brand/n/optimistic.png", "RAINBOW SANDALS": "img/brand/n/rainbowsandals.png", "CREATURES": "img/brand/n/creatures.png", "MEVIUS": "img/brand/n/mevius.png", "VIRTURE": "img/brand/n/virture.png", "RAISE SURFBOARDS": "img/brand/n/raiseboard.png", "RAISE WETSUITS": "img/brand/n/raiseboard.png", "RAISE ORIGINAL": "img/brand/n/raise.png"};
 /* ロゴの表示幅（%）：tools/logos.py が面積と濃さから自動計算。個別調整は tools/logos.py の SCALE で */
-const LOGOW={"ROCKHOPPER": 48.3, "OBEY": 61.9, "POLER": 48.9, "O'NEILL": 80.7, "4DIMENSIONS": 41.8, "SPE-X": 88.0, "CHANNEL ISLANDS": 39.0, "FCS": 62.4, "Db": 70.4, "POST GENERAL": 46.6, "FREEWATERS": 43.3, "SEXWAX": 42.6, "AGILITY": 72.7, "DECANT": 88.0, "STANCE": 36.5, "OPTIMISTIC": 88.0, "RAINBOW SANDALS": 60.9, "CREATURES": 48.4, "MEVIUS": 81.0, "VIRTURE": 60.7, "RAISE SURFBOARDS": 39.1, "RAISE WETSUITS": 39.1, "RAISE ORIGINAL": 48.0};
+const LOGOW={"ROCKHOPPER": 39.6, "OBEY": 63.2, "POLER": 38.8, "O'NEILL": 70.8, "4DIMENSIONS": 36.8, "SPE-X": 86.0, "CHANNEL ISLANDS": 34.1, "FCS": 59.6, "Db": 80.8, "POST GENERAL": 47.2, "FREEWATERS": 34.8, "SEXWAX": 34.2, "AGILITY": 62.9, "DECANT": 91.2, "STANCE": 30.9, "OPTIMISTIC": 86.0, "RAINBOW SANDALS": 51.3, "CREATURES": 41.6, "MEVIUS": 86.0, "VIRTURE": 53.0, "RAISE SURFBOARDS": 31.0, "RAISE WETSUITS": 31.0, "RAISE ORIGINAL": 38.0};
 /* ホバー時に本来の色で見せるロゴ（tools/logos.py が自動更新） */
 const LOGOC={"FREEWATERS": "img/brand/c/freewaters.png", "RAINBOW SANDALS": "img/brand/c/rainbowsandals.png"};
 const CATS=[['ウエットスーツ','WETSUITS'],['サーフボード','SURFBOARDS'],['アパレル','APPAREL'],['ギア・雑貨','GEAR & GOODS'],['イベント・大会','EVENTS'],['スクール・ライダー','SCHOOL & RIDERS'],['お知らせ','NEWS']];
@@ -63,15 +63,23 @@ const SCHED=P.find(p=>/営業スケジュール/.test(p.t));
   const menuOpen=$('menu').classList.contains('open');
   if(y>ly+4&&y>innerHeight*.9&&!menuOpen)hd.classList.add('hide');else if(y<ly-4||y<innerHeight*.5)hd.classList.remove('hide');
   document.documentElement.style.setProperty('--hdv',hd.classList.contains('hide')?'0px':H+'px');ly=y;
+  const sm=document.documentElement.scrollHeight-innerHeight;hd.style.setProperty('--sp',sm>0?Math.min(1,y/sm).toFixed(4):0);
   if(abar)abar.classList.toggle('show',y>innerHeight*.6);
   document.querySelectorAll('.nav [data-s]').forEach(l=>{const s=$(l.dataset.s);if(!s)return;const r=s.getBoundingClientRect();l.classList.toggle('on',r.top<innerHeight*.4&&r.bottom>innerHeight*.4)})};
  addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd();}
 
 /* menu */
-{const m=$('menu'),b=$('burger');const set=o=>{m.classList.toggle('open',o);m.setAttribute('aria-hidden',!o);b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';if(o)setTimeout(()=>$('menuX').focus(),50);else b.focus({preventScroll:true})};
+{const m=$('menu'),b=$('burger');const set=o=>{m.classList.toggle('open',o);m.setAttribute('aria-hidden',!o);b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';if(o)setTimeout(()=>$('menuX').focus({preventScroll:true}),60);else b.focus({preventScroll:true})};
  b.addEventListener('click',()=>set(true));$('menuX').addEventListener('click',()=>set(false));
- m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
- addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('open'))set(false)});}
+ m.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;/* 同じページ内のリンクは閉じるだけ */const u=new URL(a.href,location.href);if(u.pathname===location.pathname&&!u.hash){e.preventDefault()}set(false)});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('open'))set(false)});
+ /* PC：ホバー中のページの写真を右に表示。最初は現在のページ */
+ const pics=[...m.querySelectorAll('.mp-i')];const show=n=>pics.forEach(p=>{const on=p.dataset.n===String(n);p.classList.toggle('on',on);if(on){const i=p.querySelector('img');i.loading='eager'}});
+ const cur=m.querySelector('.mnav a[aria-current=page]');const home=cur?cur.dataset.n:0;show(home);
+ m.querySelector('.mnav').addEventListener('mouseover',e=>{const a=e.target.closest('[data-n]');if(a)show(a.dataset.n)});
+ m.querySelector('.mnav').addEventListener('focusin',e=>{const a=e.target.closest('[data-n]');if(a)show(a.dataset.n)});
+ m.querySelector('.mnav').addEventListener('mouseleave',()=>show(home));
+ const ms=$('mStat');if(ms){const s=shopNow();ms.classList.toggle('closed',!s.open);ms.querySelector('span').textContent=s.open?`Open now — ${s.c}:00まで`:s.label}}
 
 /* modal */
 let CTX=[],CUR=-1;
@@ -92,15 +100,28 @@ document.addEventListener('keydown',e=>{if(!$('dlg').open)return;if(e.key==='Arr
 {let sx=0,sy=0;const m=document.querySelector('.mimg');m.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});m.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))(dx<0?$('dNext'):$('dPrev')).click()},{passive:true})}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(!t)return;e.preventDefault();openPost(+t.dataset.i,t.dataset.ctx)});
 
-/* 写真の拡大：data-zoom を付けた写真と、投稿詳細の写真をクリックすると画面いっぱいに表示 */
-{const z=$('zm'),zi=$('zImg');let back=null;
- const open=(s,alt)=>{if(!z||!s)return;back=document.activeElement;zi.src=s;zi.alt=alt||'';z.showModal?z.showModal():z.setAttribute('open','');document.body.style.overflow='hidden'};
+/* 写真の拡大（ギャラリー）：data-zoom の写真をクリックで全画面表示。
+   同じ [data-gal] の中の写真は ← → ・スワイプ・矢印ボタンで切り替え。data-zoom="a.jpg|b.jpg" で1点に複数枚 */
+{const z=$('zm'),zi=$('zImg');let back=null,L=[],n=0;
+ const capOf=f=>f.dataset.cap||(f.querySelector('figcaption')?f.querySelector('figcaption').textContent.trim():'')||(f.querySelector('img')?f.querySelector('img').alt:'');
+ const entries=f=>{const im=f.querySelector('img');const ss=OFF&&im?[im.src]:f.dataset.zoom.split('|');const c=capOf(f);return ss.map((s,i)=>({s,c,alt:im?im.alt:'',k:ss.length>1?`${i+1}/${ss.length}`:''}))};
+ const draw=d=>{const e=L[n];if(!e)return;zi.classList.remove('sw');void zi.offsetWidth;zi.style.setProperty('--dx',(d||0)*24+'px');zi.src=e.s;zi.alt=e.alt||e.c;zi.classList.add('sw');
+  $('zCap').textContent=e.c+(e.k?`（${e.k}）`:'');$('zCap').hidden=!e.c;$('zNo').textContent=L.length>1?`${String(n+1).padStart(2,'0')} / ${String(L.length).padStart(2,'0')}`:'';
+  $('zPrev').hidden=$('zNext').hidden=L.length<2;
+  [L[n+1],L[n-1]].forEach(x=>{if(x){const p=new Image();p.src=x.s}})};
+ const open=(list,i)=>{if(!z||!list.length)return;back=document.activeElement;L=list;n=i;draw(0);z.showModal?z.showModal():z.setAttribute('open','');document.body.style.overflow='hidden'};
+ const go=d=>{if(L.length<2)return;n=(n+d+L.length)%L.length;draw(d)};
  const close=()=>{if(z.open)z.close()};
- if(z){z.addEventListener('click',close);z.addEventListener('close',()=>{if(!$('dlg').open)document.body.style.overflow='';zi.removeAttribute('src');if(back)back.focus({preventScroll:true})});}
- document.addEventListener('click',e=>{const f=e.target.closest('[data-zoom]');if(!f||e.target.closest('a'))return;e.preventDefault();const im=f.querySelector('img');open(OFF&&im?im.src:f.dataset.zoom,im&&im.alt)});
+ window.RS_ZOOM=open;
+ if(z){z.addEventListener('click',e=>{if(e.target===z||e.target.id==='zSt')close()});$('zClose').addEventListener('click',close);$('zPrev').addEventListener('click',()=>go(-1));$('zNext').addEventListener('click',()=>go(1));
+  z.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
+  let sx=0,sy=0;$('zSt').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});$('zSt').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))go(dx<0?1:-1);else if(dy>90&&Math.abs(dy)>Math.abs(dx)*1.5)close()},{passive:true});
+  z.addEventListener('close',()=>{if(!$('dlg').open)document.body.style.overflow='';zi.removeAttribute('src');if(back)back.focus({preventScroll:true})});}
+ document.addEventListener('click',e=>{const f=e.target.closest('[data-zoom]');if(!f||e.target.closest('a'))return;e.preventDefault();
+  const g=f.closest('[data-gal]');const fs=g?[...g.querySelectorAll('[data-zoom]')]:[f];let list=[],at=0;fs.forEach(x=>{if(x===f)at=list.length;list=list.concat(entries(x))});open(list,at)});
  document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-zoom]')){e.preventDefault();e.target.click()}});
- document.querySelectorAll('[data-zoom]').forEach(f=>{f.tabIndex=0;f.setAttribute('role','button');if(!f.getAttribute('aria-label'))f.setAttribute('aria-label','写真を拡大する')});
- const dz=()=>{const p=CTX[CUR];if(p)open(src(p),p.t)};$('dImg').addEventListener('click',dz);if($('dZoom'))$('dZoom').addEventListener('click',dz);}
+ document.querySelectorAll('[data-zoom]').forEach(f=>{if(f.tagName!=='BUTTON'){f.tabIndex=0;f.setAttribute('role','button')}if(!f.getAttribute('aria-label'))f.setAttribute('aria-label','写真を拡大する')});
+ const dz=()=>{const p=CTX[CUR];if(p)open([{s:src(p),c:p.t,alt:p.t,k:''}],0)};$('dImg').addEventListener('click',dz);if($('dZoom'))$('dZoom').addEventListener('click',dz);}
 
 /* image fit (flyers / tall images are shown whole) + fade-in */
 {const fit=i=>{if(!i.naturalWidth)return;i.classList.remove('ld');const r=i.naturalWidth/i.naturalHeight;if(i.closest('.card,.fitme'))i.classList.toggle('fit',r<.7||r>1.05)};
@@ -111,7 +132,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(!t
 
 /* reveal */
 function reveal(sel){if(!('IntersectionObserver' in window)||RM||SEEN)return;const io=window.__io||(window.__io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'}));
- document.querySelectorAll(sel).forEach((el,i)=>{if(el.classList.contains('rv')||el.dataset.rv)return;if(!el.classList.contains('wipe')&&!el.classList.contains('lines'))el.classList.add('rv');el.dataset.rv=1;if(!el.style.transitionDelay)el.style.transitionDelay=(i%4)*50+'ms';io.observe(el)})}
+ document.querySelectorAll(sel).forEach((el,i)=>{if(el.classList.contains('rv')||el.dataset.rv)return;if(!el.classList.contains('wipe')&&!el.classList.contains('lines')&&!el.classList.contains('mask'))el.classList.add('rv');el.dataset.rv=1;if(!el.style.transitionDelay)el.style.transitionDelay=(i%4)*50+'ms';io.observe(el)})}
 document.querySelectorAll('.y').forEach(e=>e.textContent=new Date().getFullYear());
 /* トップへ戻る */
 {const t=document.createElement('a');t.href='#top';t.className='totop';t.setAttribute('aria-label','ページの先頭へ戻る');t.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';document.body.appendChild(t);
@@ -122,6 +143,11 @@ document.querySelectorAll('.y').forEach(e=>e.textContent=new Date().getFullYear(
 
 /* パララックス（控えめ）：data-par を付けた画像を、スクロールに合わせて少しだけ動かす */
 if(!RM&&matchMedia('(min-width:761px)').matches){const els=[...document.querySelectorAll('[data-par]')];if(els.length){let tk=0;const run=()=>{tk=0;const h=innerHeight;els.forEach(el=>{const r=el.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>h)return;const k=((r.top+r.height/2)-h/2)/h;el.style.transform=`translate3d(0,${(k*-(+el.dataset.par||40)).toFixed(1)}px,0) scale(1.08)`})};addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(run)},{passive:true});run()}}
+
+/* 写真のスクロール連動：data-sc の写真は、画面に入るにつれて少し寄り（1.1→1.02）、ゆっくり上下に動く */
+if(!RM){const els=[...document.querySelectorAll('[data-sc]')];if(els.length){let tk=0;const run=()=>{tk=0;const h=innerHeight;els.forEach(el=>{const r=el.parentElement.getBoundingClientRect();if(r.bottom<-50||r.top>h+50)return;const p=Math.min(1,Math.max(0,(h-r.top)/(h+r.height)));el.style.transform=`translate3d(0,${((p-.5)*-5).toFixed(2)}%,0) scale(${(1.1-.08*Math.min(1,p*1.7)).toFixed(3)})`})};addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(run)},{passive:true});addEventListener('resize',run);run()}}
+/* 見出しのマスク・リビール（初回の表示のみ） */
+if(!RM&&!SEEN&&'IntersectionObserver' in window){document.querySelectorAll('.sh h2,.bh h2,.du-h,.vt h2,.shp2 h3,.cus h3,.cu-head h2,.sc h2,.vg h2,.st-head h2,.igh h2,.goods b,.ah h1').forEach(h=>h.classList.add('mask'));reveal('.mask')}
 
 /* 旧URL（トップのページ内リンク）を新しいページへ転送：共有済みリンク対策 */
 if(document.body.classList.contains('home')&&location.hash){const M={'#story':'about.html','#school':'school.html','#custom':'custom.html','#team':'team.html','#brands':'brands.html','#events':'events.html','#visit':'access.html','#follow':'about.html#follow'};const to=M[location.hash];if(to)location.replace(to)}
@@ -139,10 +165,7 @@ if($('film')){const S=[...document.querySelectorAll('.shot')],hero=document.quer
  {let sx=0;const f=$('film');f.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});f.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)go(k+(dx<0?1:-1))},{passive:true})}
  document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(tm);else if(play){clearTimeout(tm);tm=setTimeout(()=>go(k+1),DUR)}});
  go(0);
- const ck=()=>{const s=shopNow();$('clock').textContent=String(s.d.getHours()).padStart(2,'0')+':'+String(s.d.getMinutes()).padStart(2,'0');$('hState').textContent=s.label};ck();setInterval(ck,30000);}
-
-/* ---------- ticker ---------- */
-if($('tick')){const s=shopNow();const items=[s.open?`Open now — ${s.c}:00まで`:`Today ${s.o}:00–${s.c}:00`,'蘇我駅から徒歩5分','Surf school 受付中','Custom order','Team Raise','Follow @raisesurf'];const h=items.map(t=>`<span>${esc(t)}</span>`).join('');$('tick').innerHTML=h+h;}
+ const ck=()=>{const s=shopNow();$('clock').textContent=String(s.d.getHours()).padStart(2,'0')+':'+String(s.d.getMinutes()).padStart(2,'0');const hs=$('hState');hs.textContent=s.open?`営業中 · ${s.c}:00まで`:(s.label.replace('本日の営業は終了','本日の営業は終了'));hs.closest('a').classList.toggle('open',s.open)};ck();setInterval(ck,30000);}
 
 /* ---------- campaign ---------- */
 if($('now')){const L=P.filter(live).sort((a,b)=>a.e.localeCompare(b.e));if(L.length){$('now').hidden=false;$('nowRow').innerHTML=L.map(p=>{const n=days(p);const[,m,d]=p.e.split('-');return `<button class="cp hov" data-i="${p.i}" data-ctx="now"><span class="frame">${pic(p,p.t)}</span><span class="tx"><span class="br">${esc(p.b||'RAISE SURF')}</span><h3>${esc(p.t)}</h3><span class="until"><span><small>UNTIL</small><b>${m}.${d}</b></span><span class="left"><small>${n===0?'LAST DAY':'DAYS LEFT'}</small><b>${n===0?'TODAY':n}</b></span></span></span></button>`}).join('')}}
@@ -186,9 +209,9 @@ if($('stage')){const st=$('stage'),ro=$('roster');let k=0;
  $('idx').addEventListener('mouseover',e=>{const a=e.target.closest('[data-peek]');if(!a)return;if(pi.getAttribute('src')!==a.dataset.peek)pi.src=a.dataset.peek;pk.classList.add('on')});
  $('idx').addEventListener('mouseleave',()=>pk.classList.remove('on'));}
  const G={'ウエットスーツ':[],'サーフボード':[],'アパレル':[],'ギア・雑貨':[]};const GE={'ウエットスーツ':'WETSUITS','サーフボード':'SURFBOARDS','アパレル':'APPAREL','ギア・雑貨':'GEAR'};
- BRANDS.forEach(b=>{if(b==='RAISE SURF')return;const cnt={};P.filter(p=>hasB(p,b)).forEach(p=>cnt[p.c]=(cnt[p.c]||0)+1);const top=Object.keys(cnt).sort((a,c)=>cnt[c]-cnt[a]).find(c=>G[c])||'ギア・雑貨';G[top].push(b)});
+ const BTOP={};BRANDS.forEach(b=>{if(b==='RAISE SURF')return;const cnt={};P.filter(p=>hasB(p,b)).forEach(p=>cnt[p.c]=(cnt[p.c]||0)+1);const top=Object.keys(cnt).sort((a,c)=>cnt[c]-cnt[a]).find(c=>G[c])||'ギア・雑貨';G[top].push(b);BTOP[b]=GE[top]});
  const groups=Object.entries(G).filter(([,v])=>v.length);let cur='';
- const item=b=>{const lg=LOGO[b],c=LOGOC[b],w=`--w:${LOGOW[b]||60}%`;return `<a class="bt${c?' hc':''}" href="${searchURL({b})}" aria-label="${esc(b)}（${bc[b]}件の投稿）"><span class="lg">${lg?`<img loading="lazy" src="${lg}" alt="" style="${w}">${c?`<img class="c" loading="lazy" src="${c}" alt="" style="${w}">`:''}`:`<span class="tx">${esc(b)}</span>`}</span><span class="nm"><span>${esc(b)}</span><span>${bc[b]}</span></span></a>`};
+ const item=b=>{const lg=LOGO[b],c=LOGOC[b],w=`--w:${LOGOW[b]||60}%`;return `<a class="bt${c?' hc':''}" href="${searchURL({b})}" aria-label="${esc(b)}（${bc[b]}件の投稿）"><span class="lg">${lg?`<img loading="lazy" src="${lg}" alt="" style="${w}">${c?`<img class="c" loading="lazy" src="${c}" alt="" style="${w}">`:''}`:`<span class="tx">${esc(b)}</span>`}</span><span class="nm"><b>${esc(b)}</b><span class="ct">${esc(BTOP[b]||'')}</span><span class="n">${bc[b]}<small> post${bc[b]>1?'s':''}</small></span></span></a>`};
  const draw=()=>{$('btabs').innerHTML=[['','ALL'],...groups.map(([g])=>[g,GE[g]])].map(([g,l])=>`<button data-bg="${esc(g)}" aria-pressed="${cur===g}">${l}</button>`).join('');const L=cur?G[cur]:groups.flatMap(([,v])=>v);$('wall').innerHTML=L.map(item).join('');};
  if($('nB')){$('nB').textContent=BRANDS.filter(b=>b!=='RAISE SURF').length;$('nC').textContent=CATS.filter(([c])=>P.some(p=>p.c===c)).length;$('nP').textContent=P.length}
  if($('bhome')){const L=groups.flatMap(([,v])=>v).sort((a,c)=>bc[c]-bc[a]).slice(0,12);$('bhome').innerHTML=L.map(item).join('')}
@@ -200,6 +223,14 @@ if($('evl')){const ev=P.filter(p=>p.c==='イベント・大会');const f=ev.find
  if(f){const[y,m,d]=f.d.split('-');$('evf').innerHTML=`<button class="evf hov" data-i="${f.i}" data-ctx="ev"><span class="frame">${pic(f,f.t,true,'ld',SZ_BIG)}</span><span><span class="dt"><small>Featured — ${y}</small>${m}.${d}</span><h3>${esc(f.t)}</h3><p>${esc(cut(ex(f),110))}</p></span></button>`}
  $('evl').innerHTML=rest.map(p=>{const[y,m,d]=p.d.split('-');return `<li><button class="hov" data-i="${p.i}" data-ctx="ev"><span class="d"><small>${y}</small>${m}.${d}</span><span><strong>${esc(p.t)}</strong><p>${esc(cut(ex(p),80))}</p></span><span class="frame">${pic(p)}</span></button></li>`}).join('');}
 
+/* ---------- events：件数 ---------- */
+if($('evN'))$('evN').textContent=P.filter(p=>p.c==='イベント・大会').length;
+/* ---------- access：今の営業状況（30秒ごとに更新） ---------- */
+if($('aBig')){const box=$('aBig').closest('.now');const up=()=>{const s=shopNow();box.classList.toggle('open',s.open);$('aBig').textContent=s.open?'Open now':'Closed';
+  const h=s.d.getHours()+s.d.getMinutes()/60;$('aSub').textContent=s.open?`本日は ${s.c}:00 まで営業しています`:(h<s.o?`本日は ${s.o}:00 からの営業です`:`本日の営業は終了しました（${s.dow===6||jpHol(new Date(s.d.getFullYear(),s.d.getMonth(),s.d.getDate()+1))||new Date(s.d.getFullYear(),s.d.getMonth(),s.d.getDate()+1).getDay()===0?'明日は 15:00':'明日は 12:00'} から）`);
+  if(s.open)$('aBig').textContent='Open now';$('aClock').textContent=String(s.d.getHours()).padStart(2,'0')+':'+String(s.d.getMinutes()).padStart(2,'0');
+  box.querySelectorAll('[data-d]').forEach(d=>d.classList.toggle('today',d.dataset.d.split(',').includes(String(s.dow))))};up();setInterval(up,30000)}
+document.querySelectorAll('[data-sched]').forEach(b=>{if(SCHED){b.hidden=false;b.dataset.i=SCHED.i;b.dataset.ctx='all'}});
 /* ---------- visit + instagram ---------- */
 if($('vStatus')){const s=shopNow();const vs=$('vStatus');vs.classList.toggle('closed',!s.open);vs.querySelector('span').textContent=s.open?`Open now — ${s.c}:00まで`:(s.label);
  document.querySelectorAll('#hours tr').forEach(tr=>{if(tr.dataset.d.split(',').includes(String(s.dow)))tr.classList.add('today')});
