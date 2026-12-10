@@ -24,7 +24,7 @@
 画像（リポジトリ直下の img/）
 - `img/<k>.jpg`：投稿の写真（幅960px・高さ1200pxに収まるJPEG、品質80程度。元画像が小さければそのまま）。`<k>.webp` と一覧用の `<k>-480.webp` はビルドで自動生成
   - 写真はプロフィールのグリッドの img の src（原寸に近い高解像度）から取る
-- 固定の写真：r_*.jpg（ライダー）、about.jpg、andy.jpg、andy_2.jpg、logo.jpg、story_*.jpg、school_*.jpg、custom_*.jpg、brand/
+- 固定の写真：r_*.jpg（ライダー。r_mitsu_2 のような追加写真は site.js の RIDERS の5番目に [ファイル名, 位置] で並べるとチームページで切り替え表示）、hero_1.jpg（トップの最初のスライド。スライドの並びは site.js の HERO と template.html の .shot）、about.jpg、andy.jpg、andy_2.jpg、logo.jpg、story_*.jpg、school_*.jpg、custom_*.jpg、brand/
 
 ## 手順
 1. 作業フォルダに _kit/ の全ファイルと、リポジトリ直下の img/ 一式をコピーする。

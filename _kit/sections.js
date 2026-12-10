@@ -2,11 +2,11 @@
 if(document.body.classList.contains('home')&&location.hash){const M={'#story':'about.html','#school':'school.html','#custom':'custom.html','#team':'team.html','#brands':'brands.html','#events':'events.html','#visit':'access.html','#follow':'about.html#follow'};const to=M[location.hash];if(to)location.replace(to)}
 /* ---------- hero film（トップ） ---------- */
 if($('film')){const S=[...document.querySelectorAll('.shot')],hero=document.querySelector('.hero'),reel=$('reel');let k=0,tm=0,play=!RM;const DUR=7000;
- reel.innerHTML=RIDERS.map((r,j)=>`<button data-k="${j}" aria-label="${r[0]}の写真を表示"><i></i><small>${String(j+1).padStart(2,'0')}</small></button>`).join('')+`<button class="pp" id="pp" aria-label="スライドの自動再生を一時停止" aria-pressed="false"><svg class="pa" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg><svg class="pl" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></button>`;
+ reel.innerHTML=HERO.map((r,j)=>`<button data-k="${j}" aria-label="${r[0]}の写真を表示"><i></i><small>${String(j+1).padStart(2,'0')}</small></button>`).join('')+`<button class="pp" id="pp" aria-label="スライドの自動再生を一時停止" aria-pressed="false"><svg class="pa" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg><svg class="pl" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></button>`;
  const B=[...reel.querySelectorAll('[data-k]')];reel.style.setProperty('--dur',DUR+'ms');
  const go=n=>{k=(n+S.length)%S.length;S.forEach((s,j)=>{s.classList.toggle('on',j===k);if(j===k){const im=s.querySelector('img');im.loading='eager';im.style.animation='none';im.offsetWidth;im.style.animation=''}});
   B.forEach((b,j)=>{b.classList.remove('on');b.classList.toggle('done',j<k);b.querySelector('i').offsetWidth;if(j===k)b.classList.add('on');b.setAttribute('aria-current',j===k)});
-  const r=RIDERS[k];$('cName').textContent=r[0];$('cIg').textContent='@'+r[1];$('cred').href='https://www.instagram.com/'+r[1]+'/';$('fNo').textContent=String(k+1).padStart(2,'0');
+  const r=HERO[k];$('cLab').textContent=r[2];$('cName').textContent=r[0];$('cIg').textContent='@'+r[1];$('cred').href='https://www.instagram.com/'+r[1]+'/';$('fNo').textContent=String(k+1).padStart(2,'0');
   clearTimeout(tm);if(play)tm=setTimeout(()=>go(k+1),DUR)};
  B.forEach(b=>b.addEventListener('click',()=>go(+b.dataset.k)));
  $('pp').addEventListener('click',()=>{play=!play;hero.classList.toggle('paused',!play);$('pp').setAttribute('aria-pressed',!play);$('pp').setAttribute('aria-label',play?'スライドの自動再生を一時停止':'スライドの自動再生を再開');clearTimeout(tm);if(play)tm=setTimeout(()=>go(k+1),DUR/2)});
@@ -35,12 +35,16 @@ if($('latest4')){const d=new Date();const is=$('issue');if(is)is.textContent=`Is
 
 /* ---------- team ---------- */
 if($('stage')){const st=$('stage'),ro=$('roster');let k=0;
- st.innerHTML=RIDERS.map((r,j)=>`<div class="pic${j?'':' on'}"><picture>${fsrc(r[2])}<img src="${fimg(r[2])}" alt="${r[0]}" loading="lazy" style="object-position:${r[3]}"></picture></div>`).join('')+`<p class="big" id="sBig">${RIDERS[0][0]}</p><span class="no" id="sNo">01 / 04</span>`;
+ const PH=r=>[[r[2],r[3]],...(r[4]||[])];
+ st.innerHTML=RIDERS.map((r,j)=>PH(r).map((f,n)=>`<div class="pic${j||n?'':' on'}" data-r="${j}" data-p="${n}"><picture>${fsrc(f[0])}<img src="${fimg(f[0])}" alt="${r[0]}${n?` の写真 ${n+1}`:''}" loading="lazy" style="object-position:${f[1]}"></picture></div>`).join('')).join('')+`<p class="big" id="sBig">${RIDERS[0][0]}</p><span class="no" id="sNo">01 / 04</span>`;
  ro.innerHTML=RIDERS.map((r,j)=>`<button class="rr" role="tab" id="rt${j}" aria-selected="${j===0}" data-r="${j}"><small>${String(j+1).padStart(2,'0')}</small><b>${r[0]}</b><span>@${r[1]}</span></button>`).join('');
- const set=j=>{k=j;const r=RIDERS[j];st.querySelectorAll('.pic').forEach((p,i)=>p.classList.toggle('on',i===j));$('sBig').textContent=r[0];$('sNo').textContent=`${String(j+1).padStart(2,'0')} / 04`;
+ const set=j=>{k=j;const r=RIDERS[j];$('sBig').textContent=r[0];$('sNo').textContent=`${String(j+1).padStart(2,'0')} / 04`;
   ro.querySelectorAll('.rr').forEach((b,i)=>b.setAttribute('aria-selected',i===j));
   const rp=P.filter(p=>p.x.includes('@'+r[1])||p.by===r[1]);window.__RP=rp;
-  $('rinfo')&&($('rinfo').innerHTML=`<a class="ig" href="https://www.instagram.com/${r[1]}/">@${esc(r[1])} ↗</a><h4>Latest appearances — ${rp.length} posts</h4>${rp.length?`<div class="rposts">${rp.slice(0,3).map(p=>`<button data-i="${p.i}" data-ctx="rider" aria-label="${esc(p.t)}"><span class="frame">${pic(p)}</span></button>`).join('')}</div><a class="arw" href="${searchURL({q:'@'+r[1]})}">${r[0]} の投稿をすべて見る<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>`:'<p class="none">直近1年の投稿には登場していません。</p>'}`)};
+  const ph=PH(r);$('rinfo')&&($('rinfo').innerHTML=`<a class="ig" href="https://www.instagram.com/${r[1]}/">@${esc(r[1])} ↗</a>${ph.length>1?`<h4>Photos — ${ph.length}</h4><div class="rphotos">${ph.map((f,n)=>`<button data-p="${n}" aria-label="${r[0]} の写真 ${n+1} を表示" aria-pressed="${!n}"><span class="frame"><picture>${fsrc(f[0])}<img src="${fimg(f[0])}" alt="" loading="lazy" style="object-position:${f[1]}"></picture></span></button>`).join('')}</div>`:''}<h4>Latest appearances — ${rp.length} posts</h4>${rp.length?`<div class="rposts">${rp.slice(0,3).map(p=>`<button data-i="${p.i}" data-ctx="rider" aria-label="${esc(p.t)}"><span class="frame">${pic(p)}</span></button>`).join('')}</div><a class="arw" href="${searchURL({q:'@'+r[1]})}">${r[0]} の投稿をすべて見る<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>`:'<p class="none">直近1年の投稿には登場していません。</p>'}`);show(0)};
+ /* 追加写真の切り替え */
+ const show=n=>{st.querySelectorAll('.pic').forEach(p=>p.classList.toggle('on',+p.dataset.r===k&&+p.dataset.p===n));$('rinfo')&&$('rinfo').querySelectorAll('.rphotos button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n))};
+ $('rinfo')&&$('rinfo').addEventListener('click',e=>{const b=e.target.closest('.rphotos [data-p]');if(b)show(+b.dataset.p)});
  ro.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)set(+b.dataset.r)});
  ro.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft'&&e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;e.preventDefault();const n=(k+(e.key==='ArrowRight'||e.key==='ArrowDown'?1:-1)+4)%4;set(n);$('rt'+n).focus()});
  ro.addEventListener('mouseover',e=>{const b=e.target.closest('[data-r]');if(b&&matchMedia('(hover:hover)').matches&&+b.dataset.r!==k)set(+b.dataset.r)});

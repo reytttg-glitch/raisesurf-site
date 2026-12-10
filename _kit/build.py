@@ -87,7 +87,7 @@ open(os.path.join(site,'.nojekyll'),'w').write('')
 # offline single file (top page, images embedded)
 import io
 def b64(rel,maxw=None):
-    if maxw is None: maxw=1280 if os.path.basename(rel).startswith(('r_','shaper','about','story_','school_','custom_')) else 640
+    if maxw is None: maxw=1280 if os.path.basename(rel).startswith(('r_','hero_','shaper','about','story_','school_','custom_')) else 640
     if rel.endswith('png'):
         return 'data:image/png;base64,'+base64.b64encode(open(P(rel),'rb').read()).decode()
     im=Image.open(P(rel)).convert('RGB')  # 単体ファイルは軽さ優先で縮小して埋め込む
@@ -99,7 +99,7 @@ s=re.sub(r'<source type="image/webp" srcset="[^"]+">','',s)
 s=re.sub(r'<link rel="preload"[^>]*>\n','',s)
 s=re.sub(r'src="(img/[\w/.-]+\.(?:jpg|png))"',lambda m:'src="'+b64(m.group(1))+'"',s)
 m={p['k']:b64(f"img/{p['k']}.jpg") for p in keep if os.path.exists(P('img',p['k']+'.jpg'))}
-for n in ['r_mitsu','r_airi','r_rei','r_yugo']: m['@'+n]=b64(f'img/{n}.jpg')
+for n in ['r_mitsu','r_airi','r_rei','r_yugo','r_mitsu_2','r_mitsu_3','r_rei_2']: m['@'+n]=b64(f'img/{n}.jpg')
 s=s.replace('<script>'+POSTS,'<script>window.__IMG='+json.dumps(m)+';'+POSTS,1)
 s=re.sub(r'"(img/brand/[\w./-]+\.(?:png|jpg))"',lambda mm:'"'+b64(mm.group(1))+'"',s)
 for o,_,_ in PAGES[1:]: s=s.replace(f'href="{o}',f'href="{SITE}{o}').replace(f"'{o}",f"'{SITE}{o}")
