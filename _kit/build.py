@@ -100,7 +100,7 @@ s=re.sub(r'<source type="image/webp" srcset="[^"]+">','',s)
 s=re.sub(r'<link rel="preload"[^>]*>\n','',s)
 s=re.sub(r'src="(img/[\w/.-]+\.(?:jpg|png))"',lambda m:'src="'+b64(m.group(1))+'"',s)
 m={p['k']:b64(f"img/{p['k']}.jpg") for p in keep if os.path.exists(P('img',p['k']+'.jpg'))}
-for n in ['r_mitsu','r_airi','r_rei','r_yugo','r_mitsu_2','r_mitsu_3','r_rei_2']: m['@'+n]=b64(f'img/{n}.jpg')
+for n in ['r_mitsu','r_airi','r_rei','r_yugo','r_mitsu_2','r_mitsu_3','r_rei_2','r_rei_3','r_airi_2','r_yugo_2','r_yugo_3','r_yugo_4']: m['@'+n]=b64(f'img/{n}.jpg')
 s=s.replace('<script>'+POSTS,'<script>window.__IMG='+json.dumps(m)+';'+POSTS,1)
 s=re.sub(r'"(img/brand/[\w./-]+\.(?:png|jpg))"',lambda mm:'"'+b64(mm.group(1))+'"',s)
 for o,_,_ in PAGES[1:]: s=s.replace(f'href="{o}',f'href="{SITE}{o}').replace(f"'{o}",f"'{SITE}{o}")
