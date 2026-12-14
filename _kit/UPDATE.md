@@ -28,9 +28,16 @@
 - 動画：_kit/media/*.mp4（ビルドで assets/ にコピー）。チームページの映像は media/team_riders.mp4、ポスター画像は img/team_movie.jpg
 - 固定の写真：r_*.jpg（ライダー。r_mitsu_2 のような追加写真は site.js の RIDERS の5番目に [ファイル名, 位置] で並べるとチームページで切り替え表示）、hero_1.jpg（トップの最初のスライド。スライドの並びは site.js の HERO と template.html の .shot）、about.jpg、andy.jpg、andy_2.jpg、logo.jpg、story_*.jpg、school_*.jpg、custom_*.jpg、brand/
 
+## 営業時間（毎月の営業スケジュール）
+- `_kit/schedule.json` の months に、月ごとの休業日（closed）と通常と違う営業時間の日（hours: {"YYYY-MM-DD":[開店,閉店]}）を書く。post はその月の営業スケジュール投稿の k
+- 中身は Instagram の「◯月の営業スケジュール」投稿のカレンダー画像を見て書く（CLOSED の日＝closed、OPEN 15:00 など通常と違う時間の日＝hours。通常どおりの日は書かない）。カレンダーに載っている前後の月の日（例：12月の画像の 1/1 CLOSED）も書いてよい
+- サイトはこれを見て「今日は営業中か」「次の営業日」「今月の休業日（Access）」を表示する。その月の分がないとき（当月になっても投稿がないとき）は、今までどおり 月〜土 12:00–21:00／日・祝 15:00–20:00 で表示する
+- 架空の休業日は書かない。画像が読み取れないときは書かずに報告する
+
 ## 手順
 1. 作業フォルダに _kit/ の全ファイルと、リポジトリ直下の img/ 一式をコピーする。
 2. 新しい投稿（posts.json にない k）を上の形式で posts.json に追加し、写真を img/<k>.jpg に保存する。リールは埋め込みの HTML を調べて、サイト内で再生できるものだけ pe: true を付ける。
+2b. 新しい「◯月の営業スケジュール」投稿があれば、カレンダー画像（img/<k>.jpg）を見て schedule.json にその月を追加する。
 3. `python3 build.py` を実行する。
 4. リポジトリ直下の *.html（9ページ）・assets/・robots.txt・sitemap.xml・img/ を out/site/ のもので置き換える（assets/ と img/ は丸ごと入れ替え）。_kit/posts.json を作業フォルダのものに置き換える。
 5. commit して push する。

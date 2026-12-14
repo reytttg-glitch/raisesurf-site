@@ -35,7 +35,8 @@ for i in range(1,len(_s),2): parts[_s[i]]=_s[i+1]
 import hashlib
 CSS=''.join(open(P(f),encoding='utf-8').read()+'\n' for f in ('site.css','sections.css','pages.css','search.css'))
 JS=open(P('site.js'),encoding='utf-8').read()+'\n'+open(P('sections.js'),encoding='utf-8').read()
-POSTS='window.RS_DATA='+data+';'
+_sch=json.load(open(P('schedule.json'),encoding='utf-8')) if os.path.exists(P('schedule.json')) else {}
+POSTS='window.RS_DATA='+data+';window.RS_SCHED='+json.dumps({'months':_sch.get('months',{})},ensure_ascii=False,separators=(',',':'))+';'
 ver=lambda t:hashlib.md5(t.encode()).hexdigest()[:8]
 ASSET_CSS=f'<link rel="stylesheet" href="assets/site.css?v={ver(CSS)}">'
 ASSET_JS=f'<script src="assets/posts.js?v={ver(POSTS)}"></script>\n<script src="assets/site.js?v={ver(JS)}"></script>'

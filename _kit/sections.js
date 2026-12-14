@@ -76,7 +76,8 @@ if($('evl')){const ev=P.filter(p=>p.c==='イベント・大会');const f=ev.find
 if($('evN'))$('evN').textContent=P.filter(p=>p.c==='イベント・大会').length;
 /* ---------- access：今の営業状況（30秒ごとに更新） ---------- */
 if($('aBig')){const box=$('aBig').closest('.now');const up=()=>{const s=shopNow();box.classList.toggle('open',s.open);$('aBig').textContent=s.open?'Open now':'Closed';
-  const h=s.d.getHours()+s.d.getMinutes()/60;$('aSub').textContent=s.open?`本日は ${s.c}:00 まで営業しています`:(h<s.o?`本日は ${s.o}:00 からの営業です`:`本日の営業は終了しました（${s.dow===6||jpHol(new Date(s.d.getFullYear(),s.d.getMonth(),s.d.getDate()+1))||new Date(s.d.getFullYear(),s.d.getMonth(),s.d.getDate()+1).getDay()===0?'明日は 15:00':'明日は 12:00'} から）`);
+  const h=s.d.getHours()+s.d.getMinutes()/60;const nx=nextOpen(s.d);$('aSub').textContent=s.off?`本日は休業日です（${nx.txt} から）`:s.open?`本日は ${s.c}:00 まで営業しています`:(h<s.o?`本日は ${s.o}:00 からの営業です`:`本日の営業は終了しました（${nx.txt} から）`);
+  const off=$('aOff');if(off){const ym=s.d.getFullYear()+'-'+String(s.d.getMonth()+1).padStart(2,'0');const mm=SD.m[ym];if(mm){const ds=[...SD.c].filter(k=>k.startsWith(ym)).sort().map(k=>+k.slice(8));const sp=Object.keys(SD.h).filter(k=>k.startsWith(ym)).sort().map(k=>`${+k.slice(8)}日 ${SD.h[k][0]}:00–${SD.h[k][1]}:00`);off.textContent=`${s.d.getMonth()+1}月の休業日：${ds.length?ds.join('・')+'日':'なし'}${sp.length?'／特別営業：'+sp.join('、'):''}`;off.hidden=false}}
   if(s.open)$('aBig').textContent='Open now';$('aClock').textContent=String(s.d.getHours()).padStart(2,'0')+':'+String(s.d.getMinutes()).padStart(2,'0');
   box.querySelectorAll('[data-d]').forEach(d=>d.classList.toggle('today',d.dataset.d.split(',').includes(String(s.dow))))};up();setInterval(up,30000)}
 document.querySelectorAll('[data-sched]').forEach(b=>{if(SCHED){b.hidden=false;b.dataset.i=SCHED.i;b.dataset.ctx='all'}});

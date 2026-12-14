@@ -52,7 +52,15 @@ const jpHol=(()=>{const b=(y,m,d)=>{const w=new Date(y,m-1,d).getDay(),n=Math.fl
  return t=>{if(b(...ymd(t)))return true;let p=sh(t,-1);while(b(...ymd(p))){if(p.getDay()===0)return true;p=sh(p,-1)}
   return t.getDay()!==0&&b(...ymd(sh(t,-1)))&&b(...ymd(sh(t,1)))}})();
 const HOURS={0:[15,20],1:[12,21],2:[12,21],3:[12,21],4:[12,21],5:[12,21],6:[12,21]};
-function shopNow(){const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Tokyo'}));const hol=jpHol(d);const dow=hol?0:d.getDay();const[o,c]=HOURS[dow];const h=d.getHours()+d.getMinutes()/60;const open=h>=o&&h<c;return{open,d,o,c,hol,dow,label:open?`OPEN NOW · ${c}:00まで`:(h<o?`本日 ${o}:00 OPEN`:'本日の営業は終了'),short:open?'営業中':(h<o?`${o}:00 OPEN`:'CLOSED')}}
+/* 毎月の営業スケジュール（_kit/schedule.json）：休業日と特別な営業時間。その月の分がなければ通常の営業時間 */
+const SD=(()=>{const c=new Set(),h={},m=(window.RS_SCHED||{}).months||{};Object.values(m).forEach(x=>{(x.closed||[]).forEach(d=>c.add(d));Object.assign(h,x.hours||{})});return{c,h,m}})();
+const ymdS=t=>t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+const WD='日月火水木金土';
+function dayInfo(t){const k=ymdS(t);if(SD.c.has(k))return{closed:true,dow:-1};const hol=jpHol(t);const dow=hol?0:t.getDay();const[o,c]=SD.h[k]||HOURS[dow];return{closed:false,o,c,dow,hol}}
+function nextOpen(d){for(let i=1;i<60;i++){const t=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);const x=dayInfo(t);if(!x.closed)return{t,o:x.o,i,txt:i===1?`明日は ${x.o}:00`:`次の営業は ${t.getMonth()+1}/${t.getDate()}(${WD[t.getDay()]}) ${x.o}:00`}}return{txt:''}}
+function shopNow(){const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Tokyo'}));const di=dayInfo(d);const h=d.getHours()+d.getMinutes()/60;
+ if(di.closed)return{open:false,off:true,d,o:0,c:0,hol:false,dow:-1,label:'本日は休業日',short:'CLOSED'};
+ const{o,c,hol,dow}=di;const open=h>=o&&h<c;return{open,off:false,d,o,c,hol,dow,label:open?`OPEN NOW · ${c}:00まで`:(h<o?`本日 ${o}:00 OPEN`:'本日の営業は終了'),short:open?'営業中':(h<o?`${o}:00 OPEN`:'CLOSED')}}
 const SCHED=P.find(p=>/営業スケジュール/.test(p.t));
 
 /* header */

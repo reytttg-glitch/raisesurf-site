@@ -396,6 +396,7 @@
 .now-h{margin:6px 0 4px;border-top:1px solid #ffffff26}
 .now-h div{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-bottom:1px solid #ffffff1a;color:#a9a59c}
 .now-h dt{font-size:13px;font-weight:700;letter-spacing:.06em}.now-h dd{margin:0;font:400 22px/1 var(--disp);letter-spacing:.03em}
+.now-off{margin:4px 0 0;font-size:13px;font-weight:700;color:#fff;line-height:1.7}
 .now-h div.today{color:#fff}.now-h div.today dt::after{content:"TODAY";margin-left:10px;background:var(--red);color:#fff;font:400 9.5px/1 var(--mono);letter-spacing:.14em;padding:4px 6px;vertical-align:2px}
 .now .btn{margin-top:6px}
 @media(max-width:900px){.ph-access .phd-in{grid-template-columns:1fr}}
