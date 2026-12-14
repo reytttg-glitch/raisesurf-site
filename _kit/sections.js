@@ -93,3 +93,6 @@ document.querySelectorAll('[data-prog]').forEach(f=>{const r=$(f.dataset.prog),i
 
 reveal('.sh,.bh,.cover,.ti,.rail>*,.mos figure,.chap li,.andy,.sc-txt>*,.cu article,.tm,.idx li,.bt,.evf,.evl li,.vg>div>*,.igg a,.cp,.st-head p,.lc,.sv,.bd figure,.cus>div,.goods,.pg>*');
 reveal('.wipe');reveal('.lines');
+
+/* チームの映像：画面に入ったら自動再生（音なし）、外れたら一時停止。動きを減らす設定では自動再生しない */
+if($('tmvid')&&!RM&&'IntersectionObserver' in window){const v=$('tmvid');new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.35}).observe(v)}

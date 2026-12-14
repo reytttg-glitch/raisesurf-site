@@ -80,6 +80,9 @@ os.makedirs(os.path.join(site,'assets'))
 open(os.path.join(site,'assets','site.css'),'w',encoding='utf-8').write(CSS)
 open(os.path.join(site,'assets','site.js'),'w',encoding='utf-8').write(JS)
 open(os.path.join(site,'assets','posts.js'),'w',encoding='utf-8').write(POSTS)
+# 動画（_kit/media/ → assets/。チームページの映像など）
+if os.path.isdir(P('media')):
+    for f in os.listdir(P('media')): shutil.copy(P('media',f),os.path.join(site,'assets',f))
 open(os.path.join(site,'robots.txt'),'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n')
 open(os.path.join(site,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{"" if o=="index.html" else o}</loc><lastmod>{today}</lastmod></url>' for o,_,_ in PAGES)+'</urlset>\n')
 open(os.path.join(site,'.nojekyll'),'w').write('')
