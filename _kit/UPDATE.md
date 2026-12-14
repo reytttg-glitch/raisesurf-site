@@ -41,6 +41,7 @@
 - カスタムオーダーのギャラリー（tpl_custom.html の #gal）：1点＝ figure.gi。data-zoom に写真（"a.jpg|b.jpg" で複数枚）、data-cap に説明。ボードはノーズからテールまで見えるよう contain で表示
   - 投稿の写真を使うときは img/custom_*.jpg として固定の写真にコピーする（投稿の写真は1年で自動削除されるため）
 - 写真の拡大：data-zoom の写真は、同じ [data-gal] の中で ← → ・スワイプで切り替え
+- リール（v: true）：投稿の詳細を開くと、写真の代わりに Instagram の埋め込み（https://www.instagram.com/reel/<k>/embed/）を表示してその場で再生（site.js の vid()）。市販の曲を使ったリールは Instagram の制限でサイト上では再生できず、埋め込み内の「Instagramで見る」から Instagram に移る（オリジナル音源のリールはサイト内で再生できる）。閉じると埋め込みを外して再生を止める
 - 見出しのマスク表示・写真のスクロール連動（data-sc）は初回の表示だけ。動きを減らす設定では出さない
 - About／Events／Access のファーストビューはページごとに別デザイン（ph-about／ph-events／ph-access）。Access は今の営業状況を表示（臨時休業は営業スケジュール投稿を案内）
 - ブランドロゴの大きさ：`python3 tools/logos.py --sizes` で画像はそのまま表示サイズだけ計算し直せる。式と個別スケールは tools/logos.py
