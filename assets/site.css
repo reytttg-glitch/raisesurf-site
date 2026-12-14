@@ -208,8 +208,10 @@ dialog::backdrop{background:#000000e0}
 .mb:hover{background:var(--ink);color:var(--paper)}
 .mb[hidden]{display:none}.mb svg{width:20px;height:20px}
 .mx{right:0;top:0}.mp{left:0;top:50%;margin-top:-26px}.mn{right:0;top:50%;margin-top:-26px}
+.mimg.vid img,.mimg.vid .mzoom,.mimg.vid .mcount{display:none}
+.mimg iframe{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,420px);height:100%;border:0;background:#fff}
 .mcount{position:absolute;left:16px;bottom:14px;z-index:4;color:#fff;font:400 12px/1 var(--mono);letter-spacing:.1em;text-shadow:0 1px 6px #000}
-@media(max-width:760px){.mw{padding:0;place-items:end stretch}.md{grid-template-columns:1fr;height:auto;max-height:94svh;overflow:auto}.mimg{aspect-ratio:1}.mt{padding:24px var(--gut) calc(28px + env(safe-area-inset-bottom))}.mp,.mn{top:calc(50vw - 26px);margin-top:0}}
+@media(max-width:760px){.mw{padding:0;place-items:end stretch}.md{grid-template-columns:1fr;height:auto;max-height:94svh;overflow:auto}.mimg{aspect-ratio:1}.mimg.vid{aspect-ratio:auto;height:min(72svh,620px)}.mimg.vid .mp,.mimg.vid .mn{top:50%;margin-top:-26px}.mt{padding:24px var(--gut) calc(28px + env(safe-area-inset-bottom))}.mp,.mn{top:calc(50vw - 26px);margin-top:0}}
 @media(prefers-reduced-motion:no-preference){dialog[open] .md{animation:pop .3s var(--ease)}@keyframes pop{from{opacity:0;transform:translateY(16px)}}}
 
 /* ---------- footer ---------- */

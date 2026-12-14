@@ -85,17 +85,21 @@ const SCHED=P.find(p=>/営業スケジュール/.test(p.t));
 let CTX=[],CUR=-1;
 const CTXS={latest:()=>P.slice(0,12),now:()=>P.filter(live),ev:()=>P.filter(p=>p.c==='イベント・大会'),all:()=>P};
 function openPost(i,c){const f=(window.CTXS_EXTRA&&window.CTXS_EXTRA[c])||CTXS[c]||CTXS.all;CTX=f();if(!CTX.some(p=>p.i===i))CTX=P;CUR=CTX.findIndex(p=>p.i===i);showPost();const d=$('dlg');if(!d.open){d.showModal?d.showModal():d.setAttribute('open','')}document.body.style.overflow='hidden'}
-function showPost(){const p=CTX[CUR];if(!p)return;const im=$('dImg');im.src=src(p);im.alt=p.t;$('dT').textContent=p.t;$('dX').textContent=p.x;$('dLink').href=p.u;
- $('dMeta').innerHTML=`<span>${esc(dot(p.d))}</span>${p.b?`<b>${esc(p.b)}</b>`:''}<span>${esc(EN[p.c]||p.c)}</span>${p.by?`<span>@${esc(p.by)}</span>`:''}${p.e?`<span class="per${live(p)?' on':''}">${live(p)?'期間':'終了'}：〜${esc(dot(p.e))}</span>`:''}${p.v?'<span>VIDEO · Instagramで再生</span>':''}`;
+function showPost(){const p=CTX[CUR];if(!p)return;const im=$('dImg');im.src=src(p);im.alt=p.t;vid(p);$('dT').textContent=p.t;$('dX').textContent=p.x;$('dLink').href=p.u;
+ $('dMeta').innerHTML=`<span>${esc(dot(p.d))}</span>${p.b?`<b>${esc(p.b)}</b>`:''}<span>${esc(EN[p.c]||p.c)}</span>${p.by?`<span>@${esc(p.by)}</span>`:''}${p.e?`<span class="per${live(p)?' on':''}">${live(p)?'期間':'終了'}：〜${esc(dot(p.e))}</span>`:''}${p.v?'<span>VIDEO</span>':''}`;
  $('dB').innerHTML=p.b?`<a class="chip" href="${searchURL({b:p.b})}">${esc(p.b)} の投稿をすべて見る →</a>`:'';
  $('dCount').textContent=`${String(CUR+1).padStart(2,'0')} / ${String(CTX.length).padStart(2,'0')}`;
  $('dPrev').hidden=CUR<=0;$('dNext').hidden=CUR>=CTX.length-1;document.querySelector('.mt').scrollTop=0}
+/* reels: Instagram embed in the detail view (reels with licensed music fall back to "watch on Instagram" inside the embed) */
+function vid(p){const box=document.querySelector('.mimg');let f=$('dVid');if(f)f.remove();box.classList.toggle('vid',!!p.v);if(!p.v)return;
+ f=document.createElement('iframe');f.id='dVid';f.title=p.t+'（Instagramのリール）';f.loading='lazy';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.referrerPolicy='strict-origin-when-cross-origin';
+ f.src='https://www.instagram.com/reel/'+encodeURIComponent(p.k)+'/embed/';box.appendChild(f)}
 function closePost(){if($('dlg').open)$('dlg').close();document.body.style.overflow=''}
 $('dPrev').addEventListener('click',()=>{if(CUR>0){CUR--;showPost()}});
 $('dNext').addEventListener('click',()=>{if(CUR<CTX.length-1){CUR++;showPost()}});
 $('dClose').addEventListener('click',closePost);
 $('mw').addEventListener('click',e=>{if(e.target===$('mw'))closePost()});
-$('dlg').addEventListener('close',()=>{document.body.style.overflow=''});
+$('dlg').addEventListener('close',()=>{document.body.style.overflow='';const f=$('dVid');if(f)f.remove()});
 document.addEventListener('keydown',e=>{if(!$('dlg').open)return;if(e.key==='ArrowLeft')$('dPrev').click();if(e.key==='ArrowRight')$('dNext').click()});
 {let sx=0,sy=0;const m=document.querySelector('.mimg');m.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});m.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))(dx<0?$('dNext'):$('dPrev')).click()},{passive:true})}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(!t)return;e.preventDefault();openPost(+t.dataset.i,t.dataset.ctx)});
