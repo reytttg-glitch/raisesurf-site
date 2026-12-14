@@ -15,6 +15,7 @@
   - by: 投稿者が raisesurf 以外ならそのID、raisesurf なら空文字
   - u: 投稿URL
   - x: キャプション本文（ハッシュタグと「NEW ARRIVALS」の飾り行を除いたもの）
+  - pe:（リールのみ）サイト内で再生できるリールなら true。ログイン済みのInstagramのタブで fetch('/reel/<k>/embed/') した HTML に `.mp4` が含まれていれば再生できる（オリジナル音源）。含まれない（市販の曲を使っている）場合は pe を付けない＝今までどおり写真と「Instagramで見る」リンク
   - bs:（任意）1投稿に複数ブランドが写っている場合の追加ブランド名の配列。例 ["O'NEILL","FCS"]。ブランド一覧・検索の件数に含まれる
 - `template.html`（トップ）、`template_search.html`（検索ページ）、`tpl_*.html`（各ページ）、`parts.html`（ヘッダー・メニュー・フッター・投稿詳細・写真の拡大表示）
   - ページ下部の「次に見るページ」（2件）は build.py の NEXT で指定。全ページの一覧はフッターにある
@@ -28,7 +29,7 @@
 
 ## 手順
 1. 作業フォルダに _kit/ の全ファイルと、リポジトリ直下の img/ 一式をコピーする。
-2. 新しい投稿（posts.json にない k）を上の形式で posts.json に追加し、写真を img/<k>.jpg に保存する。
+2. 新しい投稿（posts.json にない k）を上の形式で posts.json に追加し、写真を img/<k>.jpg に保存する。リールは埋め込みの HTML を調べて、サイト内で再生できるものだけ pe: true を付ける。
 3. `python3 build.py` を実行する。
 4. リポジトリ直下の *.html（9ページ）・assets/・robots.txt・sitemap.xml・img/ を out/site/ のもので置き換える（assets/ と img/ は丸ごと入れ替え）。_kit/posts.json を作業フォルダのものに置き換える。
 5. commit して push する。
@@ -41,7 +42,7 @@
 - カスタムオーダーのギャラリー（tpl_custom.html の #gal）：1点＝ figure.gi。data-zoom に写真（"a.jpg|b.jpg" で複数枚）、data-cap に説明。ボードはノーズからテールまで見えるよう contain で表示
   - 投稿の写真を使うときは img/custom_*.jpg として固定の写真にコピーする（投稿の写真は1年で自動削除されるため）
 - 写真の拡大：data-zoom の写真は、同じ [data-gal] の中で ← → ・スワイプで切り替え
-- リール（v: true）：投稿の詳細を開くと、写真の代わりに Instagram の埋め込み（https://www.instagram.com/reel/<k>/embed/）を表示してその場で再生（site.js の vid()）。市販の曲を使ったリールは Instagram の制限でサイト上では再生できず、埋め込み内の「Instagramで見る」から Instagram に移る（オリジナル音源のリールはサイト内で再生できる）。閉じると埋め込みを外して再生を止める
+- リール（pe: true のもの）：投稿の詳細を開くと、写真の代わりに Instagram の埋め込み（https://www.instagram.com/reel/<k>/embed/）を表示してその場で再生（site.js の vid()）。閉じると埋め込みを外して再生を止める。pe のないリール（市販の曲を使ったもの。外部サイトでは再生できない）は今までどおり写真とInstagramへのリンク
 - 見出しのマスク表示・写真のスクロール連動（data-sc）は初回の表示だけ。動きを減らす設定では出さない
 - About／Events／Access のファーストビューはページごとに別デザイン（ph-about／ph-events／ph-access）。Access は今の営業状況を表示（臨時休業は営業スケジュール投稿を案内）
 - ブランドロゴの大きさ：`python3 tools/logos.py --sizes` で画像はそのまま表示サイズだけ計算し直せる。式と個別スケールは tools/logos.py

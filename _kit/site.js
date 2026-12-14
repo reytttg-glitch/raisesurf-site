@@ -86,12 +86,12 @@ let CTX=[],CUR=-1;
 const CTXS={latest:()=>P.slice(0,12),now:()=>P.filter(live),ev:()=>P.filter(p=>p.c==='イベント・大会'),all:()=>P};
 function openPost(i,c){const f=(window.CTXS_EXTRA&&window.CTXS_EXTRA[c])||CTXS[c]||CTXS.all;CTX=f();if(!CTX.some(p=>p.i===i))CTX=P;CUR=CTX.findIndex(p=>p.i===i);showPost();const d=$('dlg');if(!d.open){d.showModal?d.showModal():d.setAttribute('open','')}document.body.style.overflow='hidden'}
 function showPost(){const p=CTX[CUR];if(!p)return;const im=$('dImg');im.src=src(p);im.alt=p.t;vid(p);$('dT').textContent=p.t;$('dX').textContent=p.x;$('dLink').href=p.u;
- $('dMeta').innerHTML=`<span>${esc(dot(p.d))}</span>${p.b?`<b>${esc(p.b)}</b>`:''}<span>${esc(EN[p.c]||p.c)}</span>${p.by?`<span>@${esc(p.by)}</span>`:''}${p.e?`<span class="per${live(p)?' on':''}">${live(p)?'期間':'終了'}：〜${esc(dot(p.e))}</span>`:''}${p.v?'<span>VIDEO</span>':''}`;
+ $('dMeta').innerHTML=`<span>${esc(dot(p.d))}</span>${p.b?`<b>${esc(p.b)}</b>`:''}<span>${esc(EN[p.c]||p.c)}</span>${p.by?`<span>@${esc(p.by)}</span>`:''}${p.e?`<span class="per${live(p)?' on':''}">${live(p)?'期間':'終了'}：〜${esc(dot(p.e))}</span>`:''}${p.v?(p.pe?'<span>VIDEO</span>':'<span>VIDEO · Instagramで再生</span>'):''}`;
  $('dB').innerHTML=p.b?`<a class="chip" href="${searchURL({b:p.b})}">${esc(p.b)} の投稿をすべて見る →</a>`:'';
  $('dCount').textContent=`${String(CUR+1).padStart(2,'0')} / ${String(CTX.length).padStart(2,'0')}`;
  $('dPrev').hidden=CUR<=0;$('dNext').hidden=CUR>=CTX.length-1;document.querySelector('.mt').scrollTop=0}
-/* reels: Instagram embed in the detail view (reels with licensed music fall back to "watch on Instagram" inside the embed) */
-function vid(p){const box=document.querySelector('.mimg');let f=$('dVid');if(f)f.remove();box.classList.toggle('vid',!!p.v);if(!p.v)return;
+/* reels playable outside Instagram (pe: true): Instagram embed in the detail view; other reels keep the photo + link */
+function vid(p){const box=document.querySelector('.mimg');let f=$('dVid');if(f)f.remove();box.classList.toggle('vid',!!p.pe);if(!p.pe)return;
  f=document.createElement('iframe');f.id='dVid';f.title=p.t+'（Instagramのリール）';f.loading='lazy';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.referrerPolicy='strict-origin-when-cross-origin';
  f.src='https://www.instagram.com/reel/'+encodeURIComponent(p.k)+'/embed/';box.appendChild(f)}
 function closePost(){if($('dlg').open)$('dlg').close();document.body.style.overflow=''}
