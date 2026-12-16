@@ -66,3 +66,19 @@
 .cta .btn{background:#fff;color:var(--ink)}.cta .btn::before{background:var(--ink)}.cta .btn:hover{color:#fff}
 .cta .btn.ghost{background:transparent;color:#fff}.cta .btn.ghost::before{background:#fff}.cta .btn.ghost:hover{color:var(--red)}
 @media(max-width:760px){.cta .wrap{grid-template-columns:1fr}.cta .btn{flex:1 1 100%}}
+/* 誌面のようなメリハリ：月ごとの先頭の投稿（4件以上の月）を大きく */
+.card.lead{grid-column:span 2;grid-row:span 2}
+.card.lead .frame{aspect-ratio:auto;flex:1 1 auto;min-height:320px}
+.card.lead .frame img{position:absolute;inset:0}
+.card.lead h3{font-size:clamp(17px,1.5vw,22px);line-height:1.5;font-weight:900}
+.card.lead .ex{margin:-4px 0 0;font-size:13px;line-height:1.8;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:700px){.card.lead{grid-row:auto}.card.lead .frame{flex:none;aspect-ratio:4/3;min-height:0}.card.lead h3{font-size:16px}}
+/* アーカイブの見出しは低めに：検索欄と最初の投稿を早く見せる */
+.ah{padding:calc(var(--hd) + clamp(28px,4.4vw,72px)) 0 clamp(28px,3vw,44px)}
+.ah h1{font-size:clamp(60px,8.6vw,148px)}
+.q{margin-top:clamp(24px,3vw,44px)}
+.ah .row{margin-top:clamp(20px,2.6vw,36px)}
+@media(max-width:700px){.ah .row p{display:none}.ah .cnt{display:flex;align-items:baseline;gap:10px}.ah .cnt b{font-size:40px;margin:0}.sugg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1 * var(--gut));padding-right:var(--gut)}.sugg::-webkit-scrollbar{display:none}.sugg button{flex:none}}
+.q button[hidden]{display:none}
+.sugg span{flex:none}
+@media(max-width:700px){.card.lead .ex{display:none}}

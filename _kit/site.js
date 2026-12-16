@@ -20,7 +20,9 @@ const $=id=>document.getElementById(id);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* 一度見たページ（ブラウザの戻る・再訪問）：<head> の判定で html.seen が付く。導入・スクロール表示のアニメーションを省略 */
 const SEEN=document.documentElement.classList.contains('seen');
-const today=new Date();today.setHours(0,0,0,0);
+/* 今日（日本時間の日付）。キャンペーンの期間などは日本時間で判定 */
+const today=(()=>{const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Tokyo'}));d.setHours(0,0,0,0);return d})();
+const dl=s=>new Date(s+'T00:00:00');
 const md=s=>{const[,m,d]=s.split('-');return `${m}.${d}`};
 const dot=s=>s.replace(/-/g,'.');
 const OFF=window.__IMG||null;
@@ -32,13 +34,16 @@ const SZ_CARD='(max-width:760px) 46vw, 320px',SZ_BIG='(max-width:760px) 100vw, 5
 const pic=(p,alt='',lazy=true,cls='ld',sz=SZ_CARD)=>{if(OFF)return `<img class="${cls}" src="${src(p)}" alt="${esc(alt)}"${lazy?' loading="lazy"':''} decoding="async">`;const w=p.iw||600;const ss=w>520?`img/${p.k}-480.webp 480w, img/${p.k}.webp ${w}w`:`img/${p.k}.webp ${w}w`;return `<picture><source type="image/webp" srcset="${ss}" sizes="${sz}"><img class="${cls}" src="img/${p.k}.jpg" alt="${esc(alt)}" width="600" height="600"${lazy?' loading="lazy"':''} decoding="async"></picture>`};
 const cut=(s,n)=>{const a=Array.from(s);return a.length>n?a.slice(0,n).join('')+'…':s};
 const ex=p=>{const L=p.x.split('\n').map(s=>s.trim()).filter(Boolean);const w=p.t.split(/[\s　（）()]+/).filter(s=>s.length>2);return((L.length>1&&w.some(x=>L[0].includes(x)))?L.slice(1):L).join(' ').replace(/\s+/g,' ')};
-const live=p=>p.e&&new Date(p.e)>=today;
-const ended=p=>p.e&&new Date(p.e)<today;
+const live=p=>p.e&&dl(p.e)>=today;
+const ended=p=>p.e&&dl(p.e)<today;
 /* 1投稿に複数ブランドがある場合は bs（配列）に追加ブランドを入れる */
 const hasB=(p,b)=>p.b===b||(p.bs||[]).includes(b);
-const days=p=>Math.round((new Date(p.e)-today)/864e5);
+const days=p=>Math.round((dl(p.e)-today)/864e5);
 const meta=(p,n)=>`<span class="meta">${n?`<span>${n}</span>`:''}<span>${esc(md(p.d))}</span>${p.b?`<b>${esc(p.b)}</b>`:''}<span>${esc(EN[p.c]||p.c)}</span></span>`;
-const card=(p,ctx='grid')=>`<button class="card hov" data-i="${p.i}" data-ctx="${ctx}"><span class="frame">${pic(p)}${live(p)?'<span class="flag">NOW ON</span>':ended(p)?'<span class="flag end">終了</span>':p.v?'<span class="flag v">VIDEO</span>':''}</span>${meta(p)}<h3>${esc(p.t)}</h3></button>`;
+/* 動画の投稿：再生アイコン付きのラベル。サイト内で再生できるリール（pe）は PLAY */
+const VFLAG=p=>`<span class="flag v"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.8v14.4L19 12z"/></svg>${p.pe?'PLAY':'VIDEO'}</span>`;
+const SZ_LEAD='(max-width:700px) 92vw, (max-width:1080px) 64vw, 640px';
+const card=(p,ctx='grid',lead=false)=>`<button class="card hov${lead?' lead':''}" data-i="${p.i}" data-ctx="${ctx}"><span class="frame">${pic(p,'',true,'ld',lead?SZ_LEAD:SZ_CARD)}${live(p)?'<span class="flag">NOW ON</span>':ended(p)?'<span class="flag end">終了</span>':p.v?VFLAG(p):''}</span>${meta(p)}<h3>${esc(p.t)}</h3>${lead?`<p class="ex">${esc(cut(ex(p),120))}</p>`:''}</button>`;
 const bc={};P.forEach(p=>{[p.b,...(p.bs||[])].filter(Boolean).forEach(b=>bc[b]=(bc[b]||0)+1)});
 const BRANDS=Object.keys(bc).sort((a,b)=>bc[b]-bc[a]||a.localeCompare(b));
 const searchURL=o=>{const u=new URLSearchParams();Object.entries(o).forEach(([k,v])=>v&&u.set(k,v));const q=u.toString();return 'search.html'+(q?'?'+q:'')};
@@ -160,3 +165,30 @@ if(!RM&&matchMedia('(min-width:761px)').matches){const els=[...document.querySel
 if(!RM){const els=[...document.querySelectorAll('[data-sc]')];if(els.length){let tk=0;const run=()=>{tk=0;const h=innerHeight;els.forEach(el=>{const r=el.parentElement.getBoundingClientRect();if(r.bottom<-50||r.top>h+50)return;const p=Math.min(1,Math.max(0,(h-r.top)/(h+r.height)));el.style.transform=`translate3d(0,${((p-.5)*-5).toFixed(2)}%,0) scale(${(1.1-.08*Math.min(1,p*1.7)).toFixed(3)})`})};addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(run)},{passive:true});addEventListener('resize',run);run()}}
 /* 見出しのマスク・リビール（初回の表示のみ） */
 if(!RM&&!SEEN&&'IntersectionObserver' in window){document.querySelectorAll('.sh h2,.bh h2,.du-h,.vt h2,.shp2 h3,.cus h3,.cu-head h2,.sc h2,.vg h2,.st-head h2,.igh h2,.goods b,.ah h1').forEach(h=>h.classList.add('mask'));reveal('.mask')}
+
+/* ---------- 映像（data-vc）：写真が動いているように見せる補助的な映像 ----------
+   画面に入ったら音なしで自動再生・外れたら一時停止・ループ。読み込みは画面に近づいてから（preload="none"）。
+   同時に再生・読み込みする映像は1本だけ。最初のフレームが出てからフェードイン。
+   動きを減らす設定・データセーバーでは自動再生せず、小さな再生ボタンで再生できる。読み込みに失敗したらポスター画像のまま */
+{const V=[...document.querySelectorAll('[data-vc]')];
+ if(V.length){const sd=!!(navigator.connection&&navigator.connection.saveData);const AUTO=!RM&&!sd&&'IntersectionObserver' in window;
+  const ICON='<svg class="pa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14"/><rect x="13.9" y="5" width="3.6" height="14"/></svg><svg class="pl" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.8v14.4L19 12z"/></svg>';
+  const vis=w=>{const r=w.getBoundingClientRect();return r.bottom>innerHeight*.2&&r.top<innerHeight*.8};
+  V.forEach(w=>{const v=w.querySelector('video');let b=w.querySelector('.vc-t');
+   if(!b){b=document.createElement('button');b.type='button';b.className='vc-t';w.appendChild(b)}b.innerHTML=ICON;
+   v.muted=true;v.playsInline=true;v.loop=true;v.removeAttribute('controls');
+   const load=()=>{if(v.dataset.on)return;v.dataset.on='1';const sm=v.dataset.srcSm&&matchMedia('(max-width:760px)').matches;v.src=sm?v.dataset.srcSm:v.dataset.src};
+   const ui=()=>{const p=!v.paused;w.classList.toggle('playing',p);b.setAttribute('aria-label',p?'映像を一時停止':'映像を再生');b.setAttribute('aria-pressed',String(p))};
+   w._play=()=>{if(w.classList.contains('err'))return;load();V.forEach(x=>{if(x!==w){const o=x.querySelector('video');if(!o.paused)o.pause()}});const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{w.classList.add('blocked');ui()})};
+   w._pause=()=>{if(!v.paused)v.pause()};
+   v.addEventListener('playing',()=>{w.classList.add('ready');w.classList.remove('blocked');ui()});
+   v.addEventListener('pause',ui);
+   v.addEventListener('error',()=>{w.classList.add('err');w.classList.remove('playing')});
+   b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(v.paused){w.dataset.user='';w._play()}else{w.dataset.user='paused';v.pause()}});
+   ui()});
+  if(AUTO){const io=new IntersectionObserver(es=>es.forEach(e=>{const w=e.target;if(e.isIntersecting&&e.intersectionRatio>=.35){if(w.dataset.user!=='paused')w._play()}else w._pause()}),{threshold:[0,.35]});V.forEach(w=>io.observe(w))}
+  else V.forEach(w=>w.classList.add('manual'));
+  document.addEventListener('visibilitychange',()=>V.forEach(w=>{if(document.hidden)w._pause();else if(AUTO&&w.dataset.user!=='paused'&&vis(w))w._play()}));
+  window.RS_VC=V}}
+/* フッターの営業状況 */
+{const f=$('fSt');if(f){const s=shopNow();f.classList.toggle('closed',!s.open);f.querySelector('span').textContent=s.open?`Open now — ${s.c}:00まで`:s.label}}

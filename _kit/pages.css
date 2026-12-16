@@ -415,3 +415,41 @@
  .gal::-webkit-scrollbar{display:none}.gi{scroll-snap-align:start}.galp{display:block;margin-top:18px}
 }
 @media(min-width:1024px){.gi .ct{aspect-ratio:1/1}.ab-cover{max-width:clamp(380px,27vw,520px)}}
+/* ---- トップ：チーム（短いライディング映像）とイベント ----
+   映像は 640px の短いループ。全面には広げず、写真と同じ扱いで枠の中に置く */
+.tx2{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:clamp(10px,1.4vw,20px);align-items:stretch}
+.tteam{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);background:var(--ink);color:#fff}
+.tteam .vc{align-self:center;width:100%}
+.vc-a{position:absolute;inset:0;z-index:2}
+.tt-tx{display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:clamp(18px,2vw,30px);text-decoration:none}
+.tt-tx small{font:400 11px/1 var(--mono);letter-spacing:.14em;color:#ff5a5f;text-transform:uppercase}
+.tt-tx b{display:block;font:400 clamp(34px,3.6vw,60px)/.88 var(--disp);text-transform:uppercase;margin-top:auto;transition:color .2s}
+.tt-tx .d{font-size:13px;line-height:1.85;color:#cfcac0}
+.tt-tx .arw{align-self:flex-start;font-size:13px;padding:10px 0}
+.tt-tx:hover b{color:var(--red)}
+.tt-tx:hover .arw::after{transform:scaleX(1);transform-origin:left}.tt-tx:hover .arw svg{transform:translateX(6px)}
+.tt-tx:focus-visible{outline:2px solid var(--red);outline-offset:-4px}
+.ds-ev{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;align-items:stretch;padding:10px 10px 18px;position:relative}
+.ds-ev .frame{aspect-ratio:auto;min-height:140px}.ds-ev .frame img{position:absolute;inset:0}
+.ds-ev .t{padding:4px 8px 0}
+.ds-ev>svg{position:absolute;right:18px;bottom:22px}
+@media(max-width:1100px){.tteam{grid-template-columns:1fr}.tt-tx b br{display:none}.tt-tx b{margin-top:0}}
+@media(max-width:760px){
+ .tx2{grid-template-columns:1fr;gap:8px}
+
+ .tt-tx{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:6px 14px;padding:16px}
+ .tt-tx small{grid-column:1/-1}.tt-tx b{font-size:30px}.tt-tx .d{display:none}.tt-tx .arw{grid-row:2;grid-column:2;font-size:12px;padding:6px 0}
+ .duo-sub .ds-ev,.ds-ev{grid-template-columns:110px minmax(0,1fr) auto;grid-template-rows:auto;padding:8px 14px 8px 8px;gap:14px;align-items:center}
+ .ds-ev .frame{min-height:0;aspect-ratio:4/3}.ds-ev .frame img{position:static}.ds-ev .t{padding:0}.ds-ev b{font-size:24px}.ds-ev>svg{display:block;position:static;width:20px}
+}
+/* スマホ：スクールとオーダーの写真を少し低くして、チームの映像を加えた分の縦の長さを相殺 */
+@media(max-width:760px){.du{height:clamp(340px,92vw,430px)}}
+/* 2行以上になる英字の大見出し：行が重ならない行送り（Anton の字面の高さに合わせて .9） */
+.du-h,.vt h2,.shp2 h3,.goods b,.sc h2,.cu-head h2,.vg h2,.andy h3,.sh h2,.tmv-h,.cu .tile b,.igh h2,.cta h2,.pt,.ah h1,.stage .big,.cus h3,.bp h2{line-height:.9}
+/* 大きな画面：全幅の写真の上の文字・ヘッダーも、本文（.wrap）と同じ左端にそろえる */
+:root{--edge:max(var(--gut),calc((100vw - 1440px) / 2 + var(--gut)))}
+@media(min-width:1760px){:root{--edge:max(var(--gut),calc((100vw - 1600px) / 2 + var(--gut)))}}
+.hd .in,.menu .top{padding-left:var(--edge);padding-right:var(--edge)}
+.hin{padding-left:var(--edge);padding-right:var(--edge)}
+.du:first-child .du-tx{padding-left:var(--edge)}
+.hq{padding:0 calc(var(--edge) - var(--gut))}.hq a:first-child{border-left:0}

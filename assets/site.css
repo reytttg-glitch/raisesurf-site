@@ -20,6 +20,7 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdv) + 8px);-webkit-te
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.85 var(--jp);font-feature-settings:"palt";letter-spacing:.02em;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 a{color:inherit}img{display:block;max-width:100%;height:auto}picture{display:contents}button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
+[hidden]{display:none!important}
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:fixed;left:12px;top:12px;transform:translateY(-200%);z-index:200;background:var(--red);color:#fff;padding:12px 18px;font-weight:700;text-decoration:none;transition:top .2s}
 .skip:focus{transform:none}
@@ -133,7 +134,7 @@ a{color:inherit}img{display:block;max-width:100%;height:auto}picture{display:con
 .mnav a:hover b span,.mnav a:focus-visible b span{transform:translateX(10px);color:var(--red)}
 .mnav a:hover small,.mnav a:hover .ja{color:#fff}
 .mnav a[aria-current=page] b span{color:var(--red)}
-.mnav a[aria-current=page] small::after{content:" ●";color:var(--red)}
+.mnav a[aria-current=page] small::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--red);margin-left:5px;vertical-align:2px}
 .mside{display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:18px;max-height:calc(100svh - var(--hd) - 120px);align-content:stretch;min-height:0}
 .mpic{position:relative;overflow:hidden;background:#161616;min-height:220px}
 .mp-i{position:absolute;inset:0;opacity:0;transition:opacity .4s var(--ease)}
@@ -179,7 +180,7 @@ a{color:inherit}img{display:block;max-width:100%;height:auto}picture{display:con
 img.ld{opacity:0}
 .hov:hover .frame img{transform:scale(1.04)}
 .flag{position:absolute;left:0;top:0;z-index:2;background:var(--red);color:#fff;font:400 10.5px/1 var(--mono);letter-spacing:.14em;padding:7px 9px}
-.flag.v{background:#0b0b0bcc}
+.flag.v{background:#0b0b0bcc;display:inline-flex;align-items:center;gap:6px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}.flag.v svg{width:10px;height:10px}
 .flag.end{background:#f6f4ef;color:var(--ink)}
 #dMeta .per{color:var(--sub)}#dMeta .per.on{color:var(--red)}
 
@@ -252,6 +253,35 @@ dialog::backdrop{background:#000000e0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
+/* ---------- 映像（data-vc） ----------
+   元の縦横比のまま、粗さが目立たない大きさで。ポスター画像の上に、再生が始まってからフェードイン */
+.vc{position:relative;display:block;overflow:hidden;background:#161616;aspect-ratio:var(--ar,960/528)}
+.vc>img,.vc>picture>img,.vc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vc video{opacity:0;transition:opacity .8s var(--ease)}
+.vc.ready video{opacity:1}
+.vc.err video{display:none}
+.vc-t{all:unset;cursor:pointer;position:absolute;right:10px;bottom:10px;z-index:3;width:40px;height:40px;display:grid;place-items:center;color:#fff;background:#0b0b0b8c;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .25s var(--ease),background .2s}
+.vc-t svg{width:16px;height:16px}.vc-t .pl{display:none}.vc:not(.playing) .vc-t .pl{display:block}.vc:not(.playing) .vc-t .pa{display:none}
+.vc:hover .vc-t,.vc-t:focus-visible,.vc.blocked .vc-t,.vc.manual .vc-t,.vc:not(.playing).ready .vc-t{opacity:1}
+.vc-t:hover{background:var(--red)}
+.vc-t:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.vc.err .vc-t{display:none}
+@media(hover:none){.vc-t{opacity:.9;width:44px;height:44px;right:8px;bottom:8px}}
+/* フッター：誌面の奥付のように、大きな店名と3つの列 */
+.fmark{margin:0 0 clamp(36px,4.4vw,64px);font:400 clamp(56px,9.2vw,168px)/.78 var(--disp);letter-spacing:-.012em;text-transform:uppercase;color:#fff;white-space:nowrap;display:flex;justify-content:flex-start;gap:.2em;padding-bottom:clamp(20px,2.4vw,36px);border-bottom:1px solid #ffffff1c;margin-left:-.03em}
+.fmark i{font-style:normal;color:var(--red)}
+.fst{display:inline-flex;align-items:center;gap:10px;margin-top:16px;font:400 11.5px/1 var(--mono);letter-spacing:.12em;color:#cfcac0;text-transform:uppercase}
+.fst i{width:8px;height:8px;border-radius:50%;background:#3ccf6e;box-shadow:0 0 0 4px #3ccf6e26}
+.fst.closed i{background:#77746d;box-shadow:none}
+.fst:empty,.fst span:empty{display:none}
+@media(max-width:600px){.fmark{font-size:clamp(44px,14vw,80px);justify-content:flex-start;gap:.2em}}
+.fcols .lg .lgt{display:block;font:400 italic 22px/1.1 var(--serif);letter-spacing:0;text-transform:none}
+.fcols .lg .lgt small{display:block;margin-top:6px;font:400 11px/1 var(--mono);font-style:normal;letter-spacing:.14em;color:#a9a59c;text-transform:uppercase}
+@media(max-width:760px){.fbot{padding-right:56px}}
+.home .fmark{display:none}
+/* スマホ：下のアクションバーとボタンが重ならないよう、トップへ戻るボタンは出さない（画面上端のタップで戻れる） */
+@media(max-width:760px){.totop{display:none}}
+
 /* セクション（トップ・各ページ共通）のスタイル */
 /* ================= HERO (film) =================
    PC：写真（ズーム＋クロスフェード）の下に4つの入口を並べた帯。スマホ：写真の上に店名、下に2×2の入口 */
@@ -318,7 +348,9 @@ dialog::backdrop{background:#000000e0}
  @keyframes kb{from{transform:scale(1.14) translate3d(var(--kx,0),0,0)}to{transform:scale(1.02)}}
  .mast .w>span{animation:rise .8s var(--ease) both .05s}.mast .w+.w>span{animation-delay:.12s}
  @keyframes rise{from{transform:translateY(102%)}}
- .hmeta,.kick,.hsub,.hside{animation:fadeup .6s var(--ease) both .3s}
+ .hmeta{animation:fadeup .6s var(--ease) both .15s}.kick{animation:fadeup .6s var(--ease) both .02s}.hsub{animation:fadeup .6s var(--ease) both .42s}.hside{animation:fadeup .6s var(--ease) both .55s}
+ /* ライダー情報の切り替え：名前を下から差し替える */
+ .cred.sw small,.cred.sw b,.cred.sw span{animation:fadeup .5s var(--ease) both}.cred.sw b{animation-delay:.05s}.cred.sw span{animation-delay:.1s}
  .hq a{animation:fadeup .6s var(--ease) both calc(.35s + var(--d,0s))}.hq a:nth-child(2){--d:.05s}.hq a:nth-child(3){--d:.1s}.hq a:nth-child(4){--d:.15s}
  @keyframes fadeup{from{opacity:0;transform:translateY(10px)}}
  .seen .mast .w>span,.seen .hmeta,.seen .kick,.seen .hsub,.seen .hside,.seen .hq a{animation:none}
@@ -513,9 +545,29 @@ dialog::backdrop{background:#000000e0}
 /* ================= TEAM ================= */
 .team{background:var(--ink);color:#fff;overflow:hidden}
 /* チームの映像（tpl_team.html の .tmv。動画は media/ → assets/ にコピー） */
-.tmv{margin:clamp(48px,6vw,88px) 0 0}
-.tmv video{display:block;width:100%;aspect-ratio:960/618;background:#161616;object-fit:cover}
-@media(max-width:900px){.tmv video{width:calc(100% + 2 * var(--gut));margin:0 calc(-1 * var(--gut))}}
+.tmv{margin:clamp(64px,8vw,128px) 0 0;padding-top:clamp(28px,3vw,44px);border-top:1px solid #ffffff22;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,4vw,72px);align-items:end}
+/* 映像は元の大きさ（960px）を超えて拡大しない。PCでは右側の7/11、文字は左に */
+.tmv-v{margin:0;width:100%;max-width:880px;justify-self:end}
+.tmv-v figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font:400 11px/1.4 var(--mono);letter-spacing:.12em;color:#8f8b82;text-transform:uppercase}
+.tmv-h{margin:18px 0 0;font:400 clamp(48px,5.4vw,92px)/.86 var(--disp);text-transform:uppercase;letter-spacing:-.005em}
+.tmv-h .r{color:var(--red)}
+.tmv-tx>p{margin:18px 0 0;font-size:14px;line-height:1.95;color:#cfcac0;max-width:26em}
+.tmv-ch{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid #ffffff22}
+.tmv-ch button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:48px;padding:6px 0;border-bottom:1px solid #ffffff22;position:relative}
+.tmv-ch small{font:400 11px/1 var(--mono);color:#77746d}
+.tmv-ch b{font:400 22px/1 var(--disp);letter-spacing:.04em;color:#a9a59c;transition:color .2s,transform .25s var(--ease)}
+.tmv-ch span{font:400 12px/1 var(--mono);color:#77746d}
+.tmv-ch button::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.tmv-ch button:hover b,.tmv-ch button.on b{color:#fff}.tmv-ch button:hover b{transform:translateX(6px)}
+.tmv-ch button.on::after{transform:scaleX(1)}.tmv-ch button.on span{color:var(--red)}
+.tmv-ch button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.tmv-now{display:flex;align-items:baseline;gap:14px;margin:20px 0 0}
+.tmv-now small{font:400 11px/1 var(--mono);letter-spacing:.16em;color:#77746d;text-transform:uppercase}
+.tmv-now b{font:400 15px/1 var(--disp);letter-spacing:.12em;color:#fff}
+.rlinks{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center}
+.rinfo .rmv{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font:400 13px/1 var(--mono);border-bottom:1.5px solid #ffffff66;padding:14px 0 6px;transition:color .2s,border-color .2s}
+.rinfo .rmv svg{width:11px;height:11px}.rinfo .rmv:hover{color:var(--red);border-color:var(--red)}
+@media(max-width:900px){.tmv{grid-template-columns:1fr;align-items:start;gap:24px}.tmv-v{max-width:none}.tmv-h{font-size:clamp(44px,12vw,64px)}.tmv-ch{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;margin-top:20px}.tmv-now{display:none}}
 .tm{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(24px,3vw,56px);align-items:stretch}
 .stage{position:relative;aspect-ratio:4/3;overflow:hidden;background:#161616}
 .stage .pic{position:absolute;inset:0;opacity:0;transition:opacity .45s var(--ease)}
@@ -654,6 +706,23 @@ dialog::backdrop{background:#000000e0}
 .igb .btn{background:#fff;color:var(--ink)}.igb .btn::before{background:var(--ink)}.igb .btn:hover{color:#fff}
 .igb .btn.ghost{background:transparent;color:#fff}.igb .btn.ghost::before{background:#fff}.igb .btn.ghost:hover{color:var(--red)}
 @media(max-width:760px){.igg{grid-template-columns:repeat(3,minmax(0,1fr))}.igb .acts .btn{flex:1 1 100%}}
+/* EVENTS：開催予定（タイトルの開催日が今日以降のもの）と、それ以外（開催済み・レポート）を分ける */
+.evu{margin:0 0 clamp(40px,5vw,72px)}
+.evu-h{display:flex;align-items:baseline;gap:16px;margin-bottom:18px}.evu-h b{font-size:15px;letter-spacing:.1em}
+.evu-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:clamp(12px,1.6vw,24px)}
+.evu-c{all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);background:var(--ink);color:#fff;box-sizing:border-box}
+.evu-c .frame{aspect-ratio:1}
+.evu-t{display:flex;flex-direction:column;gap:10px;padding:clamp(16px,2vw,28px)}
+.evu-t .dd{font:400 clamp(48px,4.6vw,72px)/.85 var(--disp)}.evu-t .dd small{font:400 12px/1 var(--mono);letter-spacing:.14em;margin-left:10px;color:#ff5a5f}
+.evu-t .cd{align-self:flex-start;background:var(--red);font:400 11px/1 var(--mono);letter-spacing:.12em;padding:6px 8px}
+.evu-t strong{margin-top:auto;font-size:15px;line-height:1.6;transition:color .2s}
+.evu-c:hover strong{color:#ff8a8d}.evu-c:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.evu-none{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:0;padding:16px 0;border-block:1px solid var(--line);font-size:13.5px;color:var(--sub)}
+.evu-none .ul{margin-left:auto;font:400 12.5px/1 var(--mono);color:var(--ink);text-decoration:none;padding:8px 0}
+.evl .tg{display:inline-block;margin:0 0 6px;font:400 10.5px/1 var(--mono);font-style:normal;letter-spacing:.1em;color:var(--mute);border:1px solid var(--line);padding:5px 7px}
+.evl .tg.on{color:#fff;background:var(--red);border-color:var(--red)}
+@media(max-width:700px){.evu-none .ul{margin-left:0}.evl .tg{font-size:10px;margin-bottom:4px}}
+@media(max-width:900px){.tmv-ch button{grid-template-columns:minmax(0,1fr) auto;gap:8px}.tmv-ch small{display:none}.tmv-ch b{font-size:19px}}
 
 /* ================= マルチページ用の共通スタイル ================= */
 /* アニメーションの時間は site.css 冒頭の基準に合わせる */
@@ -1072,6 +1141,44 @@ dialog::backdrop{background:#000000e0}
  .gal::-webkit-scrollbar{display:none}.gi{scroll-snap-align:start}.galp{display:block;margin-top:18px}
 }
 @media(min-width:1024px){.gi .ct{aspect-ratio:1/1}.ab-cover{max-width:clamp(380px,27vw,520px)}}
+/* ---- トップ：チーム（短いライディング映像）とイベント ----
+   映像は 640px の短いループ。全面には広げず、写真と同じ扱いで枠の中に置く */
+.tx2{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:clamp(10px,1.4vw,20px);align-items:stretch}
+.tteam{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);background:var(--ink);color:#fff}
+.tteam .vc{align-self:center;width:100%}
+.vc-a{position:absolute;inset:0;z-index:2}
+.tt-tx{display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:clamp(18px,2vw,30px);text-decoration:none}
+.tt-tx small{font:400 11px/1 var(--mono);letter-spacing:.14em;color:#ff5a5f;text-transform:uppercase}
+.tt-tx b{display:block;font:400 clamp(34px,3.6vw,60px)/.88 var(--disp);text-transform:uppercase;margin-top:auto;transition:color .2s}
+.tt-tx .d{font-size:13px;line-height:1.85;color:#cfcac0}
+.tt-tx .arw{align-self:flex-start;font-size:13px;padding:10px 0}
+.tt-tx:hover b{color:var(--red)}
+.tt-tx:hover .arw::after{transform:scaleX(1);transform-origin:left}.tt-tx:hover .arw svg{transform:translateX(6px)}
+.tt-tx:focus-visible{outline:2px solid var(--red);outline-offset:-4px}
+.ds-ev{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;align-items:stretch;padding:10px 10px 18px;position:relative}
+.ds-ev .frame{aspect-ratio:auto;min-height:140px}.ds-ev .frame img{position:absolute;inset:0}
+.ds-ev .t{padding:4px 8px 0}
+.ds-ev>svg{position:absolute;right:18px;bottom:22px}
+@media(max-width:1100px){.tteam{grid-template-columns:1fr}.tt-tx b br{display:none}.tt-tx b{margin-top:0}}
+@media(max-width:760px){
+ .tx2{grid-template-columns:1fr;gap:8px}
+
+ .tt-tx{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:6px 14px;padding:16px}
+ .tt-tx small{grid-column:1/-1}.tt-tx b{font-size:30px}.tt-tx .d{display:none}.tt-tx .arw{grid-row:2;grid-column:2;font-size:12px;padding:6px 0}
+ .duo-sub .ds-ev,.ds-ev{grid-template-columns:110px minmax(0,1fr) auto;grid-template-rows:auto;padding:8px 14px 8px 8px;gap:14px;align-items:center}
+ .ds-ev .frame{min-height:0;aspect-ratio:4/3}.ds-ev .frame img{position:static}.ds-ev .t{padding:0}.ds-ev b{font-size:24px}.ds-ev>svg{display:block;position:static;width:20px}
+}
+/* スマホ：スクールとオーダーの写真を少し低くして、チームの映像を加えた分の縦の長さを相殺 */
+@media(max-width:760px){.du{height:clamp(340px,92vw,430px)}}
+/* 2行以上になる英字の大見出し：行が重ならない行送り（Anton の字面の高さに合わせて .9） */
+.du-h,.vt h2,.shp2 h3,.goods b,.sc h2,.cu-head h2,.vg h2,.andy h3,.sh h2,.tmv-h,.cu .tile b,.igh h2,.cta h2,.pt,.ah h1,.stage .big,.cus h3,.bp h2{line-height:.9}
+/* 大きな画面：全幅の写真の上の文字・ヘッダーも、本文（.wrap）と同じ左端にそろえる */
+:root{--edge:max(var(--gut),calc((100vw - 1440px) / 2 + var(--gut)))}
+@media(min-width:1760px){:root{--edge:max(var(--gut),calc((100vw - 1600px) / 2 + var(--gut)))}}
+.hd .in,.menu .top{padding-left:var(--edge);padding-right:var(--edge)}
+.hin{padding-left:var(--edge);padding-right:var(--edge)}
+.du:first-child .du-tx{padding-left:var(--edge)}
+.hq{padding:0 calc(var(--edge) - var(--gut))}.hq a:first-child{border-left:0}
 
 /* 投稿検索ページ（search.html）のスタイル */
 .ah{background:var(--ink);color:#fff;padding:calc(var(--hd) + clamp(48px,7vw,104px)) 0 clamp(36px,4vw,56px);position:relative;overflow:hidden}
@@ -1141,4 +1248,20 @@ dialog::backdrop{background:#000000e0}
 .cta .btn{background:#fff;color:var(--ink)}.cta .btn::before{background:var(--ink)}.cta .btn:hover{color:#fff}
 .cta .btn.ghost{background:transparent;color:#fff}.cta .btn.ghost::before{background:#fff}.cta .btn.ghost:hover{color:var(--red)}
 @media(max-width:760px){.cta .wrap{grid-template-columns:1fr}.cta .btn{flex:1 1 100%}}
+/* 誌面のようなメリハリ：月ごとの先頭の投稿（4件以上の月）を大きく */
+.card.lead{grid-column:span 2;grid-row:span 2}
+.card.lead .frame{aspect-ratio:auto;flex:1 1 auto;min-height:320px}
+.card.lead .frame img{position:absolute;inset:0}
+.card.lead h3{font-size:clamp(17px,1.5vw,22px);line-height:1.5;font-weight:900}
+.card.lead .ex{margin:-4px 0 0;font-size:13px;line-height:1.8;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:700px){.card.lead{grid-row:auto}.card.lead .frame{flex:none;aspect-ratio:4/3;min-height:0}.card.lead h3{font-size:16px}}
+/* アーカイブの見出しは低めに：検索欄と最初の投稿を早く見せる */
+.ah{padding:calc(var(--hd) + clamp(28px,4.4vw,72px)) 0 clamp(28px,3vw,44px)}
+.ah h1{font-size:clamp(60px,8.6vw,148px)}
+.q{margin-top:clamp(24px,3vw,44px)}
+.ah .row{margin-top:clamp(20px,2.6vw,36px)}
+@media(max-width:700px){.ah .row p{display:none}.ah .cnt{display:flex;align-items:baseline;gap:10px}.ah .cnt b{font-size:40px;margin:0}.sugg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1 * var(--gut));padding-right:var(--gut)}.sugg::-webkit-scrollbar{display:none}.sugg button{flex:none}}
+.q button[hidden]{display:none}
+.sugg span{flex:none}
+@media(max-width:700px){.card.lead .ex{display:none}}
 

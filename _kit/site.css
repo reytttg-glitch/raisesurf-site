@@ -20,6 +20,7 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdv) + 8px);-webkit-te
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.85 var(--jp);font-feature-settings:"palt";letter-spacing:.02em;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 a{color:inherit}img{display:block;max-width:100%;height:auto}picture{display:contents}button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
+[hidden]{display:none!important}
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:fixed;left:12px;top:12px;transform:translateY(-200%);z-index:200;background:var(--red);color:#fff;padding:12px 18px;font-weight:700;text-decoration:none;transition:top .2s}
 .skip:focus{transform:none}
@@ -133,7 +134,7 @@ a{color:inherit}img{display:block;max-width:100%;height:auto}picture{display:con
 .mnav a:hover b span,.mnav a:focus-visible b span{transform:translateX(10px);color:var(--red)}
 .mnav a:hover small,.mnav a:hover .ja{color:#fff}
 .mnav a[aria-current=page] b span{color:var(--red)}
-.mnav a[aria-current=page] small::after{content:" ●";color:var(--red)}
+.mnav a[aria-current=page] small::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--red);margin-left:5px;vertical-align:2px}
 .mside{display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:18px;max-height:calc(100svh - var(--hd) - 120px);align-content:stretch;min-height:0}
 .mpic{position:relative;overflow:hidden;background:#161616;min-height:220px}
 .mp-i{position:absolute;inset:0;opacity:0;transition:opacity .4s var(--ease)}
@@ -179,7 +180,7 @@ a{color:inherit}img{display:block;max-width:100%;height:auto}picture{display:con
 img.ld{opacity:0}
 .hov:hover .frame img{transform:scale(1.04)}
 .flag{position:absolute;left:0;top:0;z-index:2;background:var(--red);color:#fff;font:400 10.5px/1 var(--mono);letter-spacing:.14em;padding:7px 9px}
-.flag.v{background:#0b0b0bcc}
+.flag.v{background:#0b0b0bcc;display:inline-flex;align-items:center;gap:6px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}.flag.v svg{width:10px;height:10px}
 .flag.end{background:#f6f4ef;color:var(--ink)}
 #dMeta .per{color:var(--sub)}#dMeta .per.on{color:var(--red)}
 
@@ -251,3 +252,32 @@ dialog::backdrop{background:#000000e0}
  .seen .rv,.seen .wipe,.seen .lines>*>span{opacity:1;transform:none;clip-path:none;transition:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ---------- 映像（data-vc） ----------
+   元の縦横比のまま、粗さが目立たない大きさで。ポスター画像の上に、再生が始まってからフェードイン */
+.vc{position:relative;display:block;overflow:hidden;background:#161616;aspect-ratio:var(--ar,960/528)}
+.vc>img,.vc>picture>img,.vc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vc video{opacity:0;transition:opacity .8s var(--ease)}
+.vc.ready video{opacity:1}
+.vc.err video{display:none}
+.vc-t{all:unset;cursor:pointer;position:absolute;right:10px;bottom:10px;z-index:3;width:40px;height:40px;display:grid;place-items:center;color:#fff;background:#0b0b0b8c;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .25s var(--ease),background .2s}
+.vc-t svg{width:16px;height:16px}.vc-t .pl{display:none}.vc:not(.playing) .vc-t .pl{display:block}.vc:not(.playing) .vc-t .pa{display:none}
+.vc:hover .vc-t,.vc-t:focus-visible,.vc.blocked .vc-t,.vc.manual .vc-t,.vc:not(.playing).ready .vc-t{opacity:1}
+.vc-t:hover{background:var(--red)}
+.vc-t:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.vc.err .vc-t{display:none}
+@media(hover:none){.vc-t{opacity:.9;width:44px;height:44px;right:8px;bottom:8px}}
+/* フッター：誌面の奥付のように、大きな店名と3つの列 */
+.fmark{margin:0 0 clamp(36px,4.4vw,64px);font:400 clamp(56px,9.2vw,168px)/.78 var(--disp);letter-spacing:-.012em;text-transform:uppercase;color:#fff;white-space:nowrap;display:flex;justify-content:flex-start;gap:.2em;padding-bottom:clamp(20px,2.4vw,36px);border-bottom:1px solid #ffffff1c;margin-left:-.03em}
+.fmark i{font-style:normal;color:var(--red)}
+.fst{display:inline-flex;align-items:center;gap:10px;margin-top:16px;font:400 11.5px/1 var(--mono);letter-spacing:.12em;color:#cfcac0;text-transform:uppercase}
+.fst i{width:8px;height:8px;border-radius:50%;background:#3ccf6e;box-shadow:0 0 0 4px #3ccf6e26}
+.fst.closed i{background:#77746d;box-shadow:none}
+.fst:empty,.fst span:empty{display:none}
+@media(max-width:600px){.fmark{font-size:clamp(44px,14vw,80px);justify-content:flex-start;gap:.2em}}
+.fcols .lg .lgt{display:block;font:400 italic 22px/1.1 var(--serif);letter-spacing:0;text-transform:none}
+.fcols .lg .lgt small{display:block;margin-top:6px;font:400 11px/1 var(--mono);font-style:normal;letter-spacing:.14em;color:#a9a59c;text-transform:uppercase}
+@media(max-width:760px){.fbot{padding-right:56px}}
+.home .fmark{display:none}
+/* スマホ：下のアクションバーとボタンが重ならないよう、トップへ戻るボタンは出さない（画面上端のタップで戻れる） */
+@media(max-width:760px){.totop{display:none}}

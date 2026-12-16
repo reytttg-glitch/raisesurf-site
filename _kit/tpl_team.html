@@ -36,10 +36,19 @@
    <div class="rinfo" id="rinfo"></div>
   </div>
  </div>
- <figure class="tmv">
-  <p class="lede"><span class="k">Movie</span>チームライダーのライディング映像（MITSUYOSHI・RAY・AIRI・YUGO）</p>
-  <video id="tmvid" src="assets/team_riders.mp4?v=20261215" poster="img/team_movie.jpg?v=20261215" muted loop playsinline controls preload="none" aria-label="チームライダーのライディング映像"></video>
- </figure>
+ <section class="tmv" id="movie" aria-labelledby="tmvH">
+  <div class="tmv-tx">
+   <span class="k">Movie — Session</span>
+   <h2 class="tmv-h" id="tmvH">In the<br>water<span class="r">.</span></h2>
+   <p>チームライダー4名の、いつもの海でのライディング。名前を選ぶと、そのライダーの場面から再生します。</p>
+   <ol class="tmv-ch" id="tmvCh" aria-label="ライダーの場面へ移動"></ol>
+   <p class="tmv-now"><small>Now riding</small><b id="tmvNow">—</b></p>
+  </div>
+  <figure class="tmv-v">
+   <div class="vc" data-vc id="tmvc"><picture><source type="image/webp" srcset="img/team_movie.webp"><img src="img/team_movie.jpg" alt="" loading="lazy" width="960" height="528"></picture><video id="tmvid" muted loop playsinline preload="none" data-src="assets/team_riders.mp4?v=20261216" data-src-sm="assets/team_riders_640.mp4?v=20261216" aria-label="チームライダーのライディング映像（音声なし）"></video></div>
+   <figcaption><span>Team Raise — 0:40</span><span>音声なし・ループ再生</span></figcaption>
+  </figure>
+ </section>
 </div></section>
 
 </main>
