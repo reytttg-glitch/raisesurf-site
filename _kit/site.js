@@ -14,7 +14,7 @@ const EN=Object.fromEntries(CATS);
 const RIDERS=[['MITSUYOSHI','mitsuyoshi.nakamura.5','r_mitsu','42% 45%',[['r_mitsu_2','45% 32%'],['r_mitsu_3','56% 45%']]],['AIRI','airi_surf_','r_airi','62% 40%',[['r_airi_2','42% 35%']]],['RAY','ray.surf','r_rei','55% 40%',[['r_rei_2','58% 45%'],['r_rei_3','50% 40%']]],['YUGO','yuugo2459','r_yugo_2','55% 55%',[['r_yugo_3','66% 45%'],['r_yugo_4','62% 45%'],['r_yugo','50% 25%']]]];
 /* トップの写真スライド：先頭はお店の写真、そのあとライダー */
 const HERO=[['RAISE SURF','raisesurf','SHOP'],...RIDERS.map(r=>[r[0],r[1],'RIDER'])];
-const IG='https://www.instagram.com/raisesurf/',MAP='https://maps.app.goo.gl/u7Rg5p1ma2siDhhj6',SITE='https://reytttg-glitch.github.io/raisesurf-site/';
+const IG='https://www.instagram.com/raisesurf/',MAP='https://maps.app.goo.gl/u7Rg5p1ma2siDhhj6',SITE='https://www.raisesurf.com/';
 const esc=x=>String(x).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const $=id=>document.getElementById(id);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;

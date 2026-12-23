@@ -1,6 +1,7 @@
 # RAISE SURF サイト 更新手順（定期実行用）
 
 公開先：GitHub Pages（リポジトリ reytttg-glitch/raisesurf-site の main 直下）
+独自ドメイン：https://www.raisesurf.com/（お名前.com の DNS で www を reytttg-glitch.github.io に CNAME。リポジトリ直下の CNAME ファイルは消さないこと）
 公開ファイル：index.html（トップ）、search.html（投稿検索）、about/school/custom/brands/team/events/access.html、assets/（共通CSS・JS・投稿データ）、img/、robots.txt、sitemap.xml、.nojekyll
 
 ## _kit/ の中身

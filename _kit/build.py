@@ -9,7 +9,7 @@ import json,re,base64,os,shutil,datetime
 from PIL import Image
 H=os.path.dirname(os.path.abspath(__file__))
 P=lambda *a:os.path.join(H,*a)
-SITE='https://reytttg-glitch.github.io/raisesurf-site/'
+SITE='https://www.raisesurf.com/'
 today=datetime.date.today()
 cut=today.replace(year=today.year-1)
 posts=json.load(open(P('posts.json'),encoding='utf-8'))
